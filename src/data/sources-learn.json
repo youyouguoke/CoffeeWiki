@@ -14,7 +14,8 @@
       "brew ratio",
       "brewing control chart"
     ],
-    "reliability_notes": "SCA magazine article by UC Davis Coffee Center researchers (Frost, Batali, Guinard, Ristenpart); peer-reviewed research summarized for industry audience."
+    "reliability_notes": "SCA magazine article by UC Davis Coffee Center researchers (Frost, Batali, Guinard, Ristenpart); peer-reviewed research summarized for industry audience.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-coffearium-extraction",
@@ -31,7 +32,8 @@
       "brew ratio",
       "refractometry"
     ],
-    "reliability_notes": "Source-checked reference entry citing tiered primary literature (SCA standards, peer-reviewed studies); community-verified wiki format with dated verification pass."
+    "reliability_notes": "Source-checked reference entry citing tiered primary literature (SCA standards, peer-reviewed studies); community-verified wiki format with dated verification pass.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-foodnetwork-pourover",
@@ -46,7 +48,8 @@
       "brew ratio",
       "bloom"
     ],
-    "reliability_notes": "Mainstream food media brewing guide; used only for commonly cited ratio ranges (1:15-1:17) and bloom timing, not for scientific claims."
+    "reliability_notes": "Mainstream food media brewing guide; used only for commonly cited ratio ranges (1:15-1:17) and bloom timing, not for scientific claims.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-honest-grind-chart",
@@ -63,7 +66,8 @@
       "pour over",
       "French press"
     ],
-    "reliability_notes": "Independent coffee education site; grind ranges based on hands-on research across 200+ grinders; updated Nov 2025."
+    "reliability_notes": "Independent coffee education site; grind ranges based on hands-on research across 200+ grinders; updated Nov 2025.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-prima-grind-guide",
@@ -79,7 +83,8 @@
       "pour over",
       "immersion brewing"
     ],
-    "reliability_notes": "Specialty coffee retailer education guide; practical dose/grind relationships across brewers."
+    "reliability_notes": "Specialty coffee retailer education guide; practical dose/grind relationships across brewers.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-batali-2020-temperature",
@@ -96,7 +101,8 @@
       "extraction yield",
       "SCA brewing standards"
     ],
-    "reliability_notes": "Peer-reviewed study by Batali, Ristenpart, and Guinard (UC Davis); documents the SCA 92-96C handbook range and tests 87/90/93C brews at fixed TDS and extraction."
+    "reliability_notes": "Peer-reviewed study by Batali, Ristenpart, and Guinard (UC Davis); documents the SCA 92-96C handbook range and tests 87/90/93C brews at fixed TDS and extraction.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-pdg-water-2022",
@@ -112,7 +118,8 @@
       "water hardness",
       "filtration"
     ],
-    "reliability_notes": "Established specialty coffee publication interviewing named industry experts (Jennifer Yeatts, Maxwell Colonna-Dashwood)."
+    "reliability_notes": "Established specialty coffee publication interviewing named industry experts (Jennifer Yeatts, Maxwell Colonna-Dashwood).",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-nca-processes",
@@ -129,7 +136,8 @@
       "fermentation",
       "drying"
     ],
-    "reliability_notes": "US coffee industry trade association consumer-education page; process steps and moisture targets consistent with other industry sources."
+    "reliability_notes": "US coffee industry trade association consumer-education page; process steps and moisture targets consistent with other industry sources.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-sca-green-training",
@@ -145,7 +153,8 @@
       "natural process",
       "processing sensory differences"
     ],
-    "reliability_notes": "Official SCA training curriculum notes; documents the industry's standard framing of washed vs natural sensory profiles."
+    "reliability_notes": "Official SCA training curriculum notes; documents the industry's standard framing of washed vs natural sensory profiles.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-coffeeinsurrection-processing",
@@ -162,7 +171,8 @@
       "anaerobic processing",
       "flavor profiles"
     ],
-    "reliability_notes": "Specialty coffee education site; used for the processing methods overview table and anaerobic description."
+    "reliability_notes": "Specialty coffee education site; used for the processing methods overview table and anaerobic description.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-sca-water-acidity",
@@ -179,7 +189,8 @@
       "espresso water",
       "filter water"
     ],
-    "reliability_notes": "SCA magazine article by Marco Wellinger (ZHAW coffee research center); alkalinity-vs-pH argument and ratio-dependent water advice."
+    "reliability_notes": "SCA magazine article by Marco Wellinger (ZHAW coffee research center); alkalinity-vs-pH argument and ratio-dependent water advice.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-tww-sca-water",
@@ -197,7 +208,8 @@
       "pH",
       "chlorine"
     ],
-    "reliability_notes": "Water-treatment manufacturer summarizing published SCA water parameters (75-250 ppm TDS, pH ~7, alkalinity 40-70 ppm); commercial interest disclosed by nature of publisher; figures cross-checked against SCA-affiliated sources."
+    "reliability_notes": "Water-treatment manufacturer summarizing published SCA water parameters (75-250 ppm TDS, pH ~7, alkalinity 40-70 ppm); commercial interest disclosed by nature of publisher; figures cross-checked against SCA-affiliated sources.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-starbucks-pourover",
@@ -212,7 +224,8 @@
       "bloom",
       "coffee dose"
     ],
-    "reliability_notes": "Major roaster's consumer brewing guide; bloom timing of 15-30 seconds used as one of several published references."
+    "reliability_notes": "Major roaster's consumer brewing guide; bloom timing of 15-30 seconds used as one of several published references.",
+    "source_tier": "primary"
   },
   {
     "source_id": "src-altonbrown-pourover",
@@ -227,7 +240,8 @@
       "bloom",
       "brew ratio"
     ],
-    "reliability_notes": "Food science communicator's tested recipe; 45-second bloom with 60 g water used as one published reference point."
+    "reliability_notes": "Food science communicator's tested recipe; 45-second bloom with 60 g water used as one published reference point.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-sca-fresh-coffee",
@@ -244,7 +258,8 @@
       "staling",
       "ground coffee"
     ],
-    "reliability_notes": "SCA science column by Peter Giuliano citing ZHAW degassing research and the SCA Coffee Freshness Handbook; basis for the ~3-week whole-bean and ~1-hour ground freshness framing."
+    "reliability_notes": "SCA science column by Peter Giuliano citing ZHAW degassing research and the SCA Coffee Freshness Handbook; basis for the ~3-week whole-bean and ~1-hour ground freshness framing.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-seriouseats-storage",
@@ -261,7 +276,8 @@
       "freezing",
       "one-way valve bags"
     ],
-    "reliability_notes": "Food publication summarizing the SCA Coffee Freshness Handbook with named expert interviews (James Hoffmann, Trish Rothgeb); storage claims cross-checked against SCA freshness material."
+    "reliability_notes": "Food publication summarizing the SCA Coffee Freshness Handbook with named expert interviews (James Hoffmann, Trish Rothgeb); storage claims cross-checked against SCA freshness material.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-peets-freshness",
@@ -277,7 +293,8 @@
       "oxidation",
       "degassing"
     ],
-    "reliability_notes": "Major roaster's consumer education page; storage guidance (airtight, cool, dark; no fridge) consistent with SCA freshness material."
+    "reliability_notes": "Major roaster's consumer education page; storage guidance (airtight, cool, dark; no fridge) consistent with SCA freshness material.",
+    "source_tier": "primary"
   },
   {
     "source_id": "src-beanbox-label",
@@ -296,7 +313,8 @@
       "altitude",
       "certifications"
     ],
-    "reliability_notes": "Specialty coffee retailer's label guide; field-by-field breakdown cross-checked against roaster guides (Tapestry, Perfect Daily Grind references it cites)."
+    "reliability_notes": "Specialty coffee retailer's label guide; field-by-field breakdown cross-checked against roaster guides (Tapestry, Perfect Daily Grind references it cites).",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-tapestry-label",
@@ -315,6 +333,7 @@
       "roast level",
       "tasting notes"
     ],
-    "reliability_notes": "Small-batch roaster's own label explainer; origin flavor profiles and altitude framing consistent with industry references."
+    "reliability_notes": "Small-batch roaster's own label explainer; origin flavor profiles and altitude framing consistent with industry references.",
+    "source_tier": "professional"
   }
 ]

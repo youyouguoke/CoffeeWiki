@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
 
 type Mode = 'coffee' | 'water' | 'cups';
-type VolUnit = 'ml' | 'L' | 'floz';
+type VolUnit = 'g' | 'ml' | 'L' | 'floz';
 type MassUnit = 'g' | 'oz';
 
-const ML_PER: Record<VolUnit, number> = { ml: 1, L: 1000, floz: 29.5735 };
+// Water mass in grams is the primary brewing unit; ml uses the stated 1 g ≈ 1 ml approximation.
+const ML_PER: Record<VolUnit, number> = { g: 1, ml: 1, L: 1000, floz: 29.5735 };
 const G_PER: Record<MassUnit, number> = { g: 1, oz: 28.3495 };
-const VOL_LABEL: Record<VolUnit, string> = { ml: 'ml', L: 'L', floz: 'US fl oz' };
+const VOL_LABEL: Record<VolUnit, string> = { g: 'g', ml: 'ml', L: 'L', floz: 'US fl oz' };
 const MASS_LABEL: Record<MassUnit, string> = { g: 'g', oz: 'oz' };
 
 const RATIO_PRESETS = [15, 16, 17];
@@ -20,12 +21,12 @@ function round(v: number, dp = 1) {
 export default function CoffeeCalculator() {
   const [mode, setMode] = useState<Mode>('coffee');
   const [water, setWater] = useState('320');
-  const [waterUnit, setWaterUnit] = useState<VolUnit>('ml');
+  const [waterUnit, setWaterUnit] = useState<VolUnit>('g');
   const [coffee, setCoffee] = useState('20');
   const [coffeeUnit, setCoffeeUnit] = useState<MassUnit>('g');
   const [cups, setCups] = useState('2');
   const [serving, setServing] = useState('240');
-  const [servingUnit, setServingUnit] = useState<VolUnit>('ml');
+  const [servingUnit, setServingUnit] = useState<VolUnit>('g');
   const [ratio, setRatio] = useState('16');
   const [customRatio, setCustomRatio] = useState('');
   const [copied, setCopied] = useState(false);
@@ -85,7 +86,7 @@ export default function CoffeeCalculator() {
       primary: { value: round(doseG, 1), unit: 'g', label: 'Total coffee dose' },
       secondary: { value: round(totalMl / ML_PER[waterUnit], waterUnit === 'L' ? 2 : 0), unit: VOL_LABEL[waterUnit], label: 'Total water' },
       summary: `${n} cup${n === 1 ? '' : 's'} × ${s} ${VOL_LABEL[servingUnit]} at 1:${ratioDenom}`,
-      formula: `Water = ${n} × ${round(s * ML_PER[servingUnit], 0)} ml = ${round(totalMl, 0)} ml · Coffee = ${round(totalMl, 0)} ml ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
+      formula: `Water = ${n} × ${round(s * ML_PER[servingUnit], 0)} g = ${round(totalMl, 0)} g · Coffee = ${round(totalMl, 0)} g ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
     };
   }, [mode, water, waterUnit, coffee, coffeeUnit, cups, serving, servingUnit, ratioDenom, waterUnit]);
 
@@ -115,8 +116,8 @@ export default function CoffeeCalculator() {
   };
 
   const reset = () => {
-    setWater('320'); setWaterUnit('ml'); setCoffee('20'); setCoffeeUnit('g');
-    setCups('2'); setServing('240'); setServingUnit('ml');
+    setWater('320'); setWaterUnit('g'); setCoffee('20'); setCoffeeUnit('g');
+    setCups('2'); setServing('240'); setServingUnit('g');
     setRatio('16'); setCustomRatio(''); setTouched(false); setCopied(false);
   };
 
@@ -250,7 +251,7 @@ export default function CoffeeCalculator() {
             <button type="button" onClick={reset} className="btn-secondary">Reset</button>
           </div>
           <p className="font-body-sm text-body-sm text-text-muted">
-            Assumes 1 g of water ≈ 1 ml. Grams and milliliters are otherwise treated as different dimensions and never silently interconverted.
+            Water is measured in grams by default — brew ratios are defined by mass. Milliliters and fl oz use the stated approximation 1 g of water ≈ 1 ml; mass and volume are otherwise never silently interconverted.
           </p>
         </div>
 

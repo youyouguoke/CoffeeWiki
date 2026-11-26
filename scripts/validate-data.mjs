@@ -70,8 +70,14 @@ for (const r of recipes) {
   if (!Array.isArray(r.steps) || r.steps.length === 0) errors.push(`${at}: no steps`);
   if (!Array.isArray(r.source_ids) || r.source_ids.length === 0) errors.push(`${at}: no sources`);
   for (const sid of r.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: unknown source_id ${sid}`);
-  // ratio consistency: water/dose should be within 5% of ratio denominator
-  const d = mid(r.coffee_dose_g), w = mid(r.water_ml);
+  // ratio consistency: water(or yield)/dose should be within 5% of ratio denominator
+  const d = mid(r.coffee_dose_g), w = mid(r.water_ml ?? r.beverage_yield_g);
+  if (r.brewing_method === 'espresso') {
+    if (!r.beverage_yield_g) errors.push(`${at}: espresso recipe must use beverage_yield_g`);
+    if (r.water_ml) errors.push(`${at}: espresso recipe must not use water_ml (use beverage_yield_g)`);
+  } else if (!r.water_ml) {
+    errors.push(`${at}: missing water_ml`);
+  }
   const m = /^1:(\d+(?:\.\d+)?)$/.exec(r.ratio ?? '');
   if (d && w && m) {
     const declared = parseFloat(m[1]);
@@ -83,6 +89,7 @@ for (const r of recipes) {
 
 // entities
 const eKeys = new Set();
+const tierOf = (sid) => sources.find((s) => s.source_id === sid)?.source_tier;
 for (const e of entities) {
   const at = `entity ${e.slug ?? '?'}`;
   for (const f of ['id', 'entity_type', 'slug', 'name', 'description', 'verification_status', 'last_verified'])
@@ -91,6 +98,22 @@ for (const e of entities) {
   if (eKeys.has(key)) errors.push(`${at}: duplicate slug within type`);
   eKeys.add(key);
   if (e.verification_status && !STATUS.includes(e.verification_status)) errors.push(`${at}: bad status`);
+  // Editorial rule: Verified requires at least one non-secondary source on a key fact.
+  if (e.verification_status === 'Verified') {
+    const factTiers = (e.key_facts ?? []).flatMap((f) => (f.source_ids ?? []).map(tierOf));
+    const entityTiers = (e.source_ids ?? []).map(tierOf);
+    if (![...factTiers, ...entityTiers].some((t) => ['primary', 'academic', 'industry'].includes(t)))
+      errors.push(`${at}: 'Verified' with only secondary-tier sources (downgrade to Needs Review or add a primary/academic/industry source)`);
+    for (const f of e.key_facts ?? []) {
+      if ((f.source_ids ?? []).length === 0) errors.push(`${at}: key fact "${(f.label ?? '').slice(0, 40)}" has no source`);
+    }
+  }
+  // All sources must carry a valid tier.
+  for (const sid of [...(e.source_ids ?? []), ...(e.key_facts ?? []).flatMap((f) => f.source_ids ?? [])]) {
+    const t = tierOf(sid);
+    if (t !== undefined && !['primary', 'academic', 'industry', 'professional', 'secondary'].includes(t))
+      errors.push(`${at}: source ${sid} has invalid tier ${t}`);
+  }
   if (!Array.isArray(e.key_facts) || e.key_facts.length < 2) warnings.push(`${at}: fewer than 2 key facts`);
   for (const f of e.key_facts ?? []) for (const sid of f.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: key fact unknown source_id ${sid}`);
   for (const sid of e.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: unknown source_id ${sid}`);

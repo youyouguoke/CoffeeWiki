@@ -432,10 +432,6 @@
       "min": 19,
       "max": 21
     },
-    "water_ml": {
-      "min": 24,
-      "max": 28
-    },
     "ratio": "1:1.1-1:1.5",
     "water_temp_c": null,
     "grind_size": "Fine (consistency of confectioner's sugar)",
@@ -485,10 +481,14 @@
       "src-stumptown-espresso"
     ],
     "author_credit": "Stumptown Coffee Roasters",
-    "notes": "For espresso, the water_ml field records the beverage yield Stumptown specifies (24-28 g, about 1.5 oz), not a reservoir volume, and the ratio is the resulting brew ratio range across the stated dose and yield. The guide's own tip: if the shot pulls too slowly, grind coarser; too quickly, grind finer. No brew temperature is stated.",
+    "notes": "For espresso, the water_ml field records the beverage yield Stumptown specifies (24-28 g, about 1.5 oz), not a reservoir volume, and the ratio is the resulting brew ratio range across the stated dose and yield. The guide's own tip: if the shot pulls too slowly, grind coarser; too quickly, grind finer. No brew temperature is stated. Brew ratio is expressed as dry coffee dose : beverage yield in grams (24-28 g is the final liquid mass in the cup, not water volume).",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
-    "language": "en"
+    "language": "en",
+    "beverage_yield_g": {
+      "min": 24,
+      "max": 28
+    }
   },
   {
     "id": "recipe-counter-culture-cold-brew",

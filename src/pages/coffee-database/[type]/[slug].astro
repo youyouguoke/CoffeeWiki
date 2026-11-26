@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../../components/ui/SourceBlock.astro';
-import { entityTypes, sourcesFor, recipes } from '../../../lib/data';
+import { entityTypes, sourcesFor, recipes, effectiveStatus } from '../../../lib/data';
 import { originImage } from '../../../lib/images';
 import type { Entity, RelationshipType } from '../../../lib/types';
 
@@ -76,7 +76,7 @@ const jsonLd = {
   <article class="max-w-[760px] mx-auto px-margin py-space-xl">
     <div class="flex flex-wrap items-center gap-space-sm mb-space-sm">
       <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{typeDef.type.replace(/-/g, ' ')}</span>
-      <VerificationBadge status={e.verification_status} />
+      <VerificationBadge status={effectiveStatus(e)} />
     </div>
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{e.name}</h1>
     {typeDef.key === 'origins' && originImage(e.slug) && (

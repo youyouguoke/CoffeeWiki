@@ -133,6 +133,10 @@ export default function CoffeeCostCalculator() {
                   <span className="font-label-caps text-label-caps uppercase text-text-muted">Bean cost per gram</span>
                   <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(result.perGram)}</span>
                 </div>
+                <div className="flex justify-between border-b border-border-warm pb-2">
+                  <span className="font-label-caps text-label-caps uppercase text-text-muted">Per 100 cups</span>
+                  <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(result.total * 100)}</span>
+                </div>
               </div>
               <p className="mt-space-md font-label-mono-sm text-label-mono-sm text-text-muted leading-relaxed">
                 Beans = ({money(num(price) ?? 0)} ÷ {weightG} g) × {doseG} g. Extras added at face value per brew.

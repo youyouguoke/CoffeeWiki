@@ -5,6 +5,13 @@ interface Props {
   lastVerified?: string;
 }
 const { sources, lastVerified } = Astro.props;
+const tierMeta: Record<string, { label: string; cls: string }> = {
+  primary: { label: 'Tier 1 · Primary', cls: 'bg-success/10 text-success' },
+  academic: { label: 'Tier 1 · Academic', cls: 'bg-success/10 text-success' },
+  industry: { label: 'Tier 2 · Industry', cls: 'bg-crema/40 text-coffee-brown' },
+  professional: { label: 'Tier 3 · Professional', cls: 'bg-surface-container-high text-on-surface-variant' },
+  secondary: { label: 'Tier 4 · Secondary', cls: 'bg-surface-container-high text-text-muted' },
+};
 ---
 {sources.length > 0 && (
   <section class="card p-space-lg" aria-label="Sources">
@@ -19,8 +26,11 @@ const { sources, lastVerified } = Astro.props;
             {s.source_name}
             <span class="material-symbols-outlined text-[14px]">open_in_new</span>
           </a>
-          <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mt-1">
-            {s.publisher} · {s.source_type}{s.publication_date ? ` · ${s.publication_date}` : ''} · Accessed {s.access_date}
+          <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mt-1 flex flex-wrap items-center gap-2">
+            <span>{s.publisher} · {s.source_type}{s.publication_date ? ` · ${s.publication_date}` : ''} · Accessed {s.access_date}</span>
+            {tierMeta[s.source_tier] && (
+              <span class={`chip !py-0.5 !px-2 ${tierMeta[s.source_tier].cls}`}>{tierMeta[s.source_tier].label}</span>
+            )}
           </p>
         </li>
       ))}

@@ -9,8 +9,9 @@ interface Props {
   canonical?: string;
   jsonLd?: object | object[];
   ogType?: string;
+  noindex?: boolean;
 }
-const { title, description, canonical, jsonLd, ogType = 'website' } = Astro.props;
+const { title, description, canonical, jsonLd, ogType = 'website', noindex = false } = Astro.props;
 const site = Astro.site ?? new URL('https://coffeewiki.org');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
 const fullTitle = title === 'CoffeeWiki' ? title : `${title} — CoffeeWiki`;
@@ -41,6 +42,7 @@ const allSchemas = Astro.url.pathname === '/' ? [...siteSchemas, ...schemas] : s
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

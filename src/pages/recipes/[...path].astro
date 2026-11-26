@@ -32,7 +32,9 @@ const jsonLd = {
   ...(typeof r.total_brew_time_s === 'number' ? { totalTime: `PT${Math.round(r.total_brew_time_s / 60)}M` } : {}),
   recipeIngredient: [
     `${fmtRange(r.coffee_dose_g, ' g')} coffee`,
-    `${fmtRange(r.water_ml, ' ml')} water`,
+    ...(r.beverage_yield_g
+      ? [`${fmtRange(r.beverage_yield_g, ' g')} beverage yield`]
+      : [`${fmtRange(r.water_ml!, ' ml')} water`]),
   ],
   recipeInstructions: r.steps.map((s, i) => ({
     '@type': 'HowToStep',
@@ -68,11 +70,11 @@ const jsonLd = {
           <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtRange(r.coffee_dose_g, ' g')}</p>
         </div>
         <div>
-          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</p>
-          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtRange(r.water_ml, ' ml')}</p>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Beverage yield' : 'Water'}</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : fmtRange(r.water_ml!, ' ml')}</p>
         </div>
         <div>
-          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</p>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Brew ratio (dose : yield)' : 'Ratio'}</p>
           <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{r.ratio}</p>
         </div>
         <div>
@@ -84,7 +86,7 @@ const jsonLd = {
           <p class="font-body-sm text-body-sm text-primary-container font-medium">{r.grind_size ?? 'Not Specified'}</p>
         </div>
         <div>
-          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Total time</p>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Extraction time' : 'Total time'}</p>
           <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtSeconds(r.total_brew_time_s)}</p>
         </div>
       </div>
@@ -155,6 +157,41 @@ const jsonLd = {
         <p class="font-body-sm text-body-sm text-on-surface-variant">{r.notes}</p>
       </section>
     )}
+
+    <!-- Recipe Provenance -->
+    <section class="mb-space-xl card p-space-lg border-l-4 !border-l-caramel" aria-label="Recipe provenance">
+      <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Recipe Provenance</h2>
+      <dl class="grid sm:grid-cols-2 gap-x-space-lg gap-y-space-sm">
+        <div>
+          <dt class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Original author / publisher</dt>
+          <dd class="font-body-md text-body-md text-primary-container">{r.author_credit}</dd>
+        </div>
+        <div>
+          <dt class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Provenance type</dt>
+          <dd class="font-body-md text-body-md text-primary-container">
+            {r.recipe_type === 'Source-Based' ? 'Source-Based — parameters taken from the original publication' : r.recipe_type}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Original source</dt>
+          <dd class="font-body-md text-body-md">
+            {sources[0] && (
+              <a href={sources[0].source_url} target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary-container underline inline-flex items-center gap-1">
+                {sources[0].source_name} <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Last verified</dt>
+          <dd class="font-body-md text-body-md text-primary-container">{r.updated_at}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Testing status</dt>
+          <dd class="font-body-md text-body-md text-on-surface-variant">Not independently tested by CoffeeWiki. Parameters are faithfully recorded from the original source; instructions are rewritten in our own words.</dd>
+        </div>
+      </dl>
+    </section>
 
     <div class="mb-space-xl">
       <SourceBlock sources={sources} lastVerified={r.updated_at} />

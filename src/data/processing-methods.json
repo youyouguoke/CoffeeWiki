@@ -52,7 +52,7 @@
     "source_ids": [
       "src-wiki-coffee-production"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -112,7 +112,7 @@
     "source_ids": [
       "src-wiki-coffee-production"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -167,7 +167,7 @@
       "src-wiki-coffee-production",
       "src-pdg-experimental-processing"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -221,7 +221,7 @@
     "source_ids": [
       "src-pdg-experimental-processing"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -278,7 +278,7 @@
       "src-wiki-coffee-production",
       "src-wiki-indonesia"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -338,7 +338,7 @@
       "src-wiki-carbonic-maceration",
       "src-pdg-experimental-processing"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

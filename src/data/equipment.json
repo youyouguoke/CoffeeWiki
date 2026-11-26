@@ -50,7 +50,7 @@
     "source_ids": [
       "src-wiki-pour-over"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -153,7 +153,7 @@
     "source_ids": [
       "src-wiki-french-press"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -261,7 +261,7 @@
     "source_ids": [
       "src-wiki-espresso-machine"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

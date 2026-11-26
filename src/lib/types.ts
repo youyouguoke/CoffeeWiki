@@ -26,12 +26,17 @@ export type RelationshipType =
   | 'PRODUCES'
   | 'COMPARED_WITH';
 
+export type SourceTier = 'primary' | 'academic' | 'industry' | 'professional' | 'secondary';
+
 export interface Source {
   source_id: string; // e.g. "src-hoffmann-v60"
   source_name: string;
   publisher: string;
   source_url: string; // must be a real, verified URL
   source_type: SourceType;
+  /** Source quality tier — primary: original/official publication; academic: research institution/journal;
+   * industry: industry organization / manufacturer official docs; secondary: media/encyclopedic (cross-check only). */
+  source_tier: SourceTier;
   publication_date: string | null; // ISO or null
   access_date: string; // ISO date the URL was actually fetched/verified
   applicable_topics: string[];
@@ -58,7 +63,10 @@ export interface Recipe {
   method_path: string; // route under /recipes/, e.g. "pour-over/v60"
   short_description: string;
   coffee_dose_g: Range | number;
-  water_ml: Range | number;
+  /** Brew water for filter/immersion methods. Omit for espresso. */
+  water_ml?: Range | number;
+  /** Espresso only: final beverage mass in grams — brew ratio = dose : yield. */
+  beverage_yield_g?: Range | number;
   ratio: string; // e.g. "1:16.5" — must match dose/water
   water_temp_c: Range | number | null;
   grind_size: string | null; // e.g. "Medium-fine" — may be a range string

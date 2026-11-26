@@ -113,7 +113,7 @@
       "src-wiki-coffee-cupping",
       "src-pdg-experimental-processing"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -155,7 +155,7 @@
     "source_ids": [
       "src-wiki-coffee-cupping"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -216,7 +216,7 @@
       "src-wiki-coffee-cupping",
       "src-wiki-kenya"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -306,7 +306,7 @@
     "source_ids": [
       "src-wiki-coffee-cupping"
     ],
-    "verification_status": "Verified",
+    "verification_status": "Needs Review",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

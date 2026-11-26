@@ -46,7 +46,22 @@ export function entityBySlug(typeKey: string, slug: string): Entity | undefined 
 }
 
 export function sourcesFor(ids: string[]): Source[] {
-  return ids.map((id) => sourcesById.get(id)).filter((s): s is Source => Boolean(s));
+  return ids.map((id) => sourcesById.get(id)).filter((s): s is Source => s !== undefined);
+}
+
+/**
+ * Effective verification status, enforcing the editorial rule:
+ * "Verified" requires at least one Tier 1/2 source (primary, academic, or industry).
+ * Records backed only by Tier 3/4 sources (professional media, encyclopedic)
+ * render as "Needs Review" even if the data file says otherwise.
+ */
+export function effectiveStatus(e: Entity): Entity['verification_status'] {
+  if (e.verification_status !== 'Verified') return e.verification_status;
+  const tiers = (e.source_ids ?? [])
+    .map((id) => sourcesById.get(id)?.source_tier)
+    .filter((t): t is NonNullable<typeof t> => t !== undefined);
+  const hasCoreTier = tiers.some((t) => t === 'primary' || t === 'academic' || t === 'industry');
+  return hasCoreTier ? 'Verified' : 'Needs Review';
 }
 
 export function fmtRange(v: { min: number; max: number } | number | null, unit = ''): string {

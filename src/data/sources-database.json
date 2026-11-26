@@ -12,7 +12,8 @@
       "bourbon",
       "agronomy"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-typica",
@@ -27,7 +28,8 @@
       "typica",
       "agronomy"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-sl28",
@@ -42,7 +44,8 @@
       "sl28",
       "kenya"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-sl34",
@@ -57,7 +60,8 @@
       "sl34",
       "kenya"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-caturra",
@@ -72,7 +76,8 @@
       "caturra",
       "bourbon"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-catuai",
@@ -87,7 +92,8 @@
       "catuai",
       "breeding"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-mundo-novo",
@@ -102,7 +108,8 @@
       "mundo-novo",
       "brazil"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-pacamara",
@@ -117,7 +124,8 @@
       "pacamara",
       "el-salvador"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-geisha",
@@ -133,7 +141,8 @@
       "panama",
       "ethiopia"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-arabica",
@@ -149,7 +158,8 @@
       "ethiopia",
       "varieties"
     ],
-    "reliability_notes": "Non-profit coffee R&D organization's catalog overview page."
+    "reliability_notes": "Non-profit coffee R&D organization's catalog overview page.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wcr-sensory-lexicon",
@@ -164,7 +174,8 @@
       "flavor",
       "lexicon"
     ],
-    "reliability_notes": "Research lexicon created at the Sensory Analysis Center at Kansas State University; 110 flavor, aroma and texture attributes."
+    "reliability_notes": "Research lexicon created at the Sensory Analysis Center at Kansas State University; 110 flavor, aroma and texture attributes.",
+    "source_tier": "academic"
   },
   {
     "source_id": "src-wiki-ethiopia",
@@ -179,7 +190,8 @@
       "ethiopia",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history; figures as stated in the article with their own citations."
+    "reliability_notes": "Encyclopedic reference for geography and production history; figures as stated in the article with their own citations.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-colombia",
@@ -194,7 +206,8 @@
       "colombia",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-brazil",
@@ -209,7 +222,8 @@
       "brazil",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-kenya",
@@ -224,7 +238,8 @@
       "kenya",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-guatemala",
@@ -239,7 +254,8 @@
       "guatemala",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-costa-rica",
@@ -254,7 +270,8 @@
       "costa-rica",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-indonesia",
@@ -270,7 +287,8 @@
       "sumatra",
       "processing"
     ],
-    "reliability_notes": "Encyclopedic reference for geography, regions and processing."
+    "reliability_notes": "Encyclopedic reference for geography, regions and processing.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-panama",
@@ -285,7 +303,8 @@
       "panama",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production; FAO figures as cited in the article."
+    "reliability_notes": "Encyclopedic reference for geography and production; FAO figures as cited in the article.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-honduras",
@@ -300,7 +319,8 @@
       "honduras",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-tanzania",
@@ -315,7 +335,8 @@
       "tanzania",
       "production"
     ],
-    "reliability_notes": "Encyclopedic reference for geography and production history."
+    "reliability_notes": "Encyclopedic reference for geography and production history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-coffee-production",
@@ -332,7 +353,8 @@
       "honey",
       "wet-hulled"
     ],
-    "reliability_notes": "Encyclopedic reference covering wet, dry, semi-dry and wet-hulled processing."
+    "reliability_notes": "Encyclopedic reference covering wet, dry, semi-dry and wet-hulled processing.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-carbonic-maceration",
@@ -347,7 +369,8 @@
       "carbonic-maceration",
       "fermentation"
     ],
-    "reliability_notes": "Encyclopedic reference; includes a coffee-processing section."
+    "reliability_notes": "Encyclopedic reference; includes a coffee-processing section.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-pdg-experimental-processing",
@@ -364,7 +387,8 @@
       "honey",
       "fermentation"
     ],
-    "reliability_notes": "Specialty coffee trade publication; quotes coffee professionals; sponsored content noted by the publisher."
+    "reliability_notes": "Specialty coffee trade publication; quotes coffee professionals; sponsored content noted by the publisher.",
+    "source_tier": "professional"
   },
   {
     "source_id": "src-wiki-french-press",
@@ -379,7 +403,8 @@
       "french-press",
       "equipment"
     ],
-    "reliability_notes": "Encyclopedic reference for the brewer's design and history."
+    "reliability_notes": "Encyclopedic reference for the brewer's design and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-espresso",
@@ -393,7 +418,8 @@
       "brewing",
       "espresso"
     ],
-    "reliability_notes": "Encyclopedic reference for espresso preparation and history."
+    "reliability_notes": "Encyclopedic reference for espresso preparation and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-espresso-machine",
@@ -408,7 +434,8 @@
       "espresso-machine",
       "history"
     ],
-    "reliability_notes": "Encyclopedic reference for machine types, parts and history."
+    "reliability_notes": "Encyclopedic reference for machine types, parts and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-cold-brew",
@@ -422,7 +449,8 @@
       "brewing",
       "cold-brew"
     ],
-    "reliability_notes": "Encyclopedic reference for cold extraction parameters."
+    "reliability_notes": "Encyclopedic reference for cold extraction parameters.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-chemex",
@@ -437,7 +465,8 @@
       "chemex",
       "equipment"
     ],
-    "reliability_notes": "Encyclopedic reference for the brewer's design, filters and history."
+    "reliability_notes": "Encyclopedic reference for the brewer's design, filters and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-pour-over",
@@ -453,7 +482,8 @@
       "v60",
       "equipment"
     ],
-    "reliability_notes": "Encyclopedic reference for drip/pour-over brewing and equipment."
+    "reliability_notes": "Encyclopedic reference for drip/pour-over brewing and equipment.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-moka-pot",
@@ -468,7 +498,8 @@
       "moka-pot",
       "equipment"
     ],
-    "reliability_notes": "Encyclopedic reference for the moka pot's mechanism and history."
+    "reliability_notes": "Encyclopedic reference for the moka pot's mechanism and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-aeropress",
@@ -483,7 +514,8 @@
       "aeropress",
       "equipment"
     ],
-    "reliability_notes": "Encyclopedic reference for the brewer's design and history."
+    "reliability_notes": "Encyclopedic reference for the brewer's design and history.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-burr-mill",
@@ -498,7 +530,8 @@
       "grinder",
       "burr-mill"
     ],
-    "reliability_notes": "Encyclopedic reference for burr grinding principles."
+    "reliability_notes": "Encyclopedic reference for burr grinding principles.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-wiki-coffee-cupping",
@@ -513,7 +546,8 @@
       "cupping",
       "flavor-descriptors"
     ],
-    "reliability_notes": "Encyclopedic reference listing traditional cupping aroma descriptors."
+    "reliability_notes": "Encyclopedic reference listing traditional cupping aroma descriptors.",
+    "source_tier": "secondary"
   },
   {
     "source_id": "src-aeropress-com",
@@ -528,7 +562,8 @@
       "brewing",
       "equipment"
     ],
-    "reliability_notes": "Manufacturer's own product description; marketing framing, used for design and usage claims."
+    "reliability_notes": "Manufacturer's own product description; marketing framing, used for design and usage claims.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-chemex-official",
@@ -544,7 +579,8 @@
       "filters",
       "equipment"
     ],
-    "reliability_notes": "Manufacturer's official store; used for materials and filter claims."
+    "reliability_notes": "Manufacturer's official store; used for materials and filter claims.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-fellow-stagg-ekg",
@@ -560,7 +596,8 @@
       "pour-over",
       "equipment"
     ],
-    "reliability_notes": "Manufacturer product page with specifications."
+    "reliability_notes": "Manufacturer product page with specifications.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-bialetti-official",
@@ -575,7 +612,8 @@
       "equipment",
       "history"
     ],
-    "reliability_notes": "Manufacturer's official store; company heritage claims."
+    "reliability_notes": "Manufacturer's official store; company heritage claims.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-baratza-official",
@@ -590,7 +628,8 @@
       "burr-grinder",
       "equipment"
     ],
-    "reliability_notes": "Manufacturer's official site; used for product-line positioning claims."
+    "reliability_notes": "Manufacturer's official site; used for product-line positioning claims.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-acaia-official",
@@ -605,7 +644,8 @@
       "equipment",
       "brewing"
     ],
-    "reliability_notes": "Manufacturer's official site; used for product-category claims."
+    "reliability_notes": "Manufacturer's official site; used for product-category claims.",
+    "source_tier": "industry"
   },
   {
     "source_id": "src-kalita-drippers",
@@ -621,6 +661,7 @@
       "equipment",
       "pour-over"
     ],
-    "reliability_notes": "Manufacturer product page (Japanese); describes the three-hole 'Kalita style' dripper structure."
+    "reliability_notes": "Manufacturer product page (Japanese); describes the three-hole 'Kalita style' dripper structure.",
+    "source_tier": "industry"
   }
 ]

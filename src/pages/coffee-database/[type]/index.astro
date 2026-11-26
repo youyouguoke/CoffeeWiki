@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../../components/ui/VerificationBadge.astro';
-import { entityTypes } from '../../../lib/data';
+import { entityTypes, effectiveStatus } from '../../../lib/data';
 import { originImage } from '../../../lib/images';
 import type { Entity } from '../../../lib/types';
 
@@ -46,7 +46,7 @@ const others = entityTypes.filter((t) => t.key !== typeDef.key);
             <div class="p-space-lg flex flex-col flex-1">
             <div class="flex items-center justify-between mb-space-sm">
               <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{typeDef.type.replace(/-/g, ' ')}</span>
-              <VerificationBadge status={e.verification_status} />
+              <VerificationBadge status={effectiveStatus(e)} />
             </div>
             <h2 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{e.name}</h2>
             <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1 line-clamp-3">{e.description}</p>

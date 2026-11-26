@@ -8,7 +8,9 @@ export default defineConfig({
   integrations: [
     react(),
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/search'),
+    }),
   ],
   output: 'static',
   trailingSlash: 'always',

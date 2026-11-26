@@ -58,8 +58,8 @@ const orderedGroups = [...groups.keys()].sort(
                     <p class="font-label-numeric text-label-numeric tnum text-primary-container">{fmtRange(r.coffee_dose_g, ' g')}</p>
                   </div>
                   <div>
-                    <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</p>
-                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{fmtRange(r.water_ml, ' ml')}</p>
+                    <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Yield' : 'Water'}</p>
+                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : fmtRange(r.water_ml!, ' ml')}</p>
                   </div>
                   <div>
                     <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</p>

@@ -18,11 +18,35 @@ import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
     </section>
 
     <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Source quality tiers</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75] mb-space-md">
+        Every source in our registry is assigned a quality tier, shown next to each citation. Key facts — statistics, production figures, rankings — must rest on Tier 1 or Tier 2 sources. Wikipedia and other secondary references are used for cross-checking and background only; a record supported solely by secondary sources can never be marked Verified.
+      </p>
+      <div class="card overflow-hidden">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-border-warm">
+              <th class="px-space-md py-space-sm font-label-caps text-label-caps uppercase text-text-muted">Tier</th>
+              <th class="px-space-md py-space-sm font-label-caps text-label-caps uppercase text-text-muted">Source type</th>
+              <th class="px-space-md py-space-sm font-label-caps text-label-caps uppercase text-text-muted">Used for</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-on-surface-variant">
+            <tr class="border-b border-oat-milk"><td class="px-space-md py-space-sm font-medium text-primary-container">Tier 1 · Primary / Academic</td><td class="px-space-md py-space-sm">Official statistics, government and research institutions, original publications, peer-reviewed studies</td><td class="px-space-md py-space-sm">Core facts and statistics</td></tr>
+            <tr class="border-b border-oat-milk"><td class="px-space-md py-space-sm font-medium text-primary-container">Tier 2 · Industry</td><td class="px-space-md py-space-sm">Industry organizations, manufacturer official documentation</td><td class="px-space-md py-space-sm">Products, varieties, processing and brewing methods</td></tr>
+            <tr class="border-b border-oat-milk"><td class="px-space-md py-space-sm font-medium text-primary-container">Tier 3 · Professional</td><td class="px-space-md py-space-sm">Established specialty coffee publications and professionals</td><td class="px-space-md py-space-sm">Supplementary explanation and background</td></tr>
+            <tr><td class="px-space-md py-space-sm font-medium text-primary-container">Tier 4 · Secondary</td><td class="px-space-md py-space-sm">Wikipedia and general secondary references</td><td class="px-space-md py-space-sm">Lead discovery and cross-checking only — never sole support for a Verified status</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-space-xl">
       <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Verification status</h2>
       <div class="space-y-space-sm">
         <div class="card p-space-md flex gap-space-sm">
           <span class="material-symbols-outlined text-[20px] text-success shrink-0">verified</span>
-          <p class="font-body-md text-body-md text-on-surface-variant"><strong class="text-primary-container">Verified</strong> — the underlying sources were fetched and the published facts match them.</p>
+          <p class="font-body-md text-body-md text-on-surface-variant"><strong class="text-primary-container">Verified</strong> — the underlying sources were fetched, the published facts match them, and at least one Tier 1/2 source supports the record's key facts.</p>
         </div>
         <div class="card p-space-md flex gap-space-sm">
           <span class="material-symbols-outlined text-[20px] text-warning shrink-0">pending</span>
