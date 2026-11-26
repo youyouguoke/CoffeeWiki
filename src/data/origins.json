@@ -4,7 +4,7 @@
     "entity_type": "origin",
     "slug": "ethiopia",
     "name": "Ethiopia",
-    "description": "Ethiopia is the country within whose highlands Coffea arabica occurs naturally, alongside South Sudan and northern Kenya. It is Africa's top coffee producer and the world's fifth largest, with 496,200 tonnes produced in 2022, and over 4 million small-scale farmers grow coffee there. Ethiopian production is traditionally grouped into forest, garden and plantation coffees. The Ethiopia Commodity Exchange (ECX), established in 2008, centralized trading; reforms beginning in 2017 restored origin traceability for specialty lots.",
+    "description": "Ethiopia is the country within whose highlands Coffea arabica occurs naturally, alongside South Sudan and northern Kenya. It is Africa's top coffee producer and was the world's fifth largest producer in marketing year 2025/26 (6.5% of global production, per USDA FAS), with 496,200 tonnes (8.27 million 60-kg bags) produced in marketing year 2022/23. The Ethiopian Coffee and Tea Authority reports 5.9 million farmers engaged in coffee production, and smallholders account for about 90% of national output. Ethiopian production is traditionally grouped into forest, garden and plantation coffees. The Ethiopia Commodity Exchange (ECX) centralized trading and operates warehouses near production areas; a 2019 reform allows farmers with at least two hectares to export directly.",
     "aliases": [
       "Birthplace of Arabica coffee"
     ],
@@ -17,10 +17,11 @@
         ]
       },
       {
-        "label": "Production volume (2022)",
-        "value": "496,200 tonnes in 2022; world's fifth largest producer and Africa's top producer.",
+        "label": "Production volume (MY 2022/23)",
+        "value": "8.27 million 60-kg bags (496,200 MT) in marketing year 2022/23, with 8.35 million bags (501,000 MT) forecast for MY 2023/24, per USDA FAS.",
         "source_ids": [
-          "src-wiki-ethiopia"
+          "src-wiki-ethiopia",
+          "src-fas-ethiopia-coffee-annual-2023"
         ]
       },
       {
@@ -28,6 +29,28 @@
         "value": "Ethiopian coffees are divided into three main categories: forest coffees, garden coffees and plantation coffees.",
         "source_ids": [
           "src-wiki-ethiopia"
+        ]
+      },
+      {
+        "label": "World ranking",
+        "value": "Ethiopia was the world's fifth largest coffee producer in MY 2025/26 with 11.56 million 60-kg bags (6.5% of global production), per USDA FAS production data.",
+        "source_ids": [
+          "src-fas-coffee-production-data"
+        ]
+      },
+      {
+        "label": "Farmers and smallholders",
+        "value": "ECTA reports 5.9 million farmers engaged in coffee production; smallholders account for about 90% of national production, per USDA FAS (2026).",
+        "source_ids": [
+          "src-fas-ethiopia-coffee-annual-2026"
+        ]
+      },
+      {
+        "label": "ECX trading system",
+        "value": "Coffee stocks are held by cooperative unions and Ethiopia Commodity Exchange (ECX) traders; ECX operates 14 coffee warehouses near production areas (USDA FAS 2023). A 2019 reform allows farmers with at least two hectares to obtain export licenses and sell directly to international markets, reducing reliance on intermediaries and the ECX (USDA FAS 2025).",
+        "source_ids": [
+          "src-fas-ethiopia-coffee-annual-2023",
+          "src-fas-ethiopia-coffee-annual-2025"
         ]
       }
     ],
@@ -49,9 +72,13 @@
       }
     ],
     "source_ids": [
-      "src-wiki-ethiopia"
+      "src-wiki-ethiopia",
+      "src-fas-ethiopia-coffee-annual-2023",
+      "src-fas-ethiopia-coffee-annual-2025",
+      "src-fas-ethiopia-coffee-annual-2026",
+      "src-fas-coffee-production-data"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -69,9 +96,10 @@
     "key_facts": [
       {
         "label": "Average annual production",
-        "value": "About 11.5 million bags per year; third largest producer worldwide and the largest in terms of the arabica bean.",
+        "value": "About 11.5 million bags per year on average; USDA FAS estimated MY 2024/25 production at 13.2 million bags GBE and forecast 12.5 million bags for MY 2025/26.",
         "source_ids": [
-          "src-wiki-colombia"
+          "src-wiki-colombia",
+          "src-fas-colombia-coffee-annual-2025"
         ]
       },
       {
@@ -86,6 +114,13 @@
         "value": "In 2007 the European Union granted Colombian coffee protected designation of origin status.",
         "source_ids": [
           "src-wiki-colombia"
+        ]
+      },
+      {
+        "label": "World ranking",
+        "value": "Colombia was the world's third largest coffee producer in MY 2025/26 with 12.5 million 60-kg bags (7% of global production), per USDA FAS production data.",
+        "source_ids": [
+          "src-fas-coffee-production-data"
         ]
       }
     ],
@@ -102,9 +137,11 @@
       }
     ],
     "source_ids": [
-      "src-wiki-colombia"
+      "src-wiki-colombia",
+      "src-fas-colombia-coffee-annual-2025",
+      "src-fas-coffee-production-data"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -122,9 +159,11 @@
     "key_facts": [
       {
         "label": "World production share",
-        "value": "Brazil produces about a third of the world's coffee and is the world's largest producer.",
+        "value": "Brazil produces about a third of the world's coffee and is the world's largest producer: 63 million 60-kg bags in MY 2025/26 (35.2% of global production), per USDA FAS.",
         "source_ids": [
-          "src-wiki-brazil"
+          "src-wiki-brazil",
+          "src-fas-coffee-production-data",
+          "src-fas-brazil-coffee-annual-2025"
         ]
       },
       {
@@ -160,9 +199,11 @@
       }
     ],
     "source_ids": [
-      "src-wiki-brazil"
+      "src-wiki-brazil",
+      "src-fas-coffee-production-data",
+      "src-fas-brazil-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -203,7 +244,15 @@
         "label": "Cup character",
         "value": "Kenyan coffee is classified as a 'Colombia Mild' type, characterized by intense flavor, full body and aroma, which may include notes of cocoa.",
         "source_ids": [
-          "src-wiki-kenya"
+          "src-wiki-kenya",
+          "src-fas-tanzania-coffee-annual-2025"
+        ]
+      },
+      {
+        "label": "Sector regulation and trade (MY 2025/26)",
+        "value": "Kenya enacted a new Coffee Act in March 2026 to regulate the coffee sector; bean exports were forecast at 840,000 60-kg bags for MY 2025/26, per USDA FAS.",
+        "source_ids": [
+          "src-fas-kenya-coffee-annual-2026"
         ]
       }
     ],
@@ -225,9 +274,11 @@
       }
     ],
     "source_ids": [
-      "src-wiki-kenya"
+      "src-wiki-kenya",
+      "src-fas-kenya-coffee-annual-2026",
+      "src-fas-tanzania-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -263,6 +314,13 @@
         "source_ids": [
           "src-wiki-guatemala"
         ]
+      },
+      {
+        "label": "Production and farm structure",
+        "value": "Production was forecast at 3.54 million 60-kg bags for MY 2025/26; about 125,000 smallholder farmers make up 97% of producers and contribute 44% of national output, per USDA FAS (2025, ANACAFÉ data).",
+        "source_ids": [
+          "src-fas-guatemala-coffee-annual-2025"
+        ]
       }
     ],
     "relationships": [
@@ -288,9 +346,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-guatemala"
+      "src-wiki-guatemala",
+      "src-fas-guatemala-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -317,7 +376,8 @@
         "label": "World production share",
         "value": "Costa Rica now provides under 1% of the world's coffee production.",
         "source_ids": [
-          "src-wiki-costa-rica"
+          "src-wiki-costa-rica",
+          "src-fas-costa-rica-coffee-annual-2025"
         ]
       },
       {
@@ -325,6 +385,13 @@
         "value": "The finest coffee is typically grown at altitudes of 1,200 to 1,700 meters.",
         "source_ids": [
           "src-wiki-costa-rica"
+        ]
+      },
+      {
+        "label": "Recent production and growing regions",
+        "value": "Production reached 1,298,000 60-kg bags in MY 2024/25 (ICAFE data via USDA FAS), and ICAFE recognizes eight coffee-growing regions.",
+        "source_ids": [
+          "src-fas-costa-rica-coffee-annual-2025"
         ]
       }
     ],
@@ -341,9 +408,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-costa-rica"
+      "src-wiki-costa-rica",
+      "src-fas-costa-rica-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -361,16 +429,18 @@
     "key_facts": [
       {
         "label": "Smallholder structure",
-        "value": "More than 90% of Indonesia's coffee is grown by smallholders on farms averaging around one hectare.",
+        "value": "Smallholder plantations averaging 1-2 hectares account for 98% of Indonesia's coffee area, per USDA FAS (2025).",
         "source_ids": [
-          "src-wiki-indonesia"
+          "src-wiki-indonesia",
+          "src-fas-indonesia-coffee-annual-2025"
         ]
       },
       {
         "label": "Sumatra's production role",
-        "value": "Lampung, South Sumatra and Bengkulu account for about 50% of total national coffee production and up to 75% of Robusta production.",
+        "value": "Sumatera produces about 70-75% of Indonesia's green coffee; Robusta (about 80-90% of national production) is centered in Southern Sumatra's Lampung, South Sumatra and Bengkulu provinces, per USDA FAS (2025).",
         "source_ids": [
-          "src-wiki-indonesia"
+          "src-wiki-indonesia",
+          "src-fas-indonesia-coffee-annual-2025"
         ]
       },
       {
@@ -389,9 +459,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-indonesia"
+      "src-wiki-indonesia",
+      "src-fas-indonesia-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -417,9 +488,10 @@
       },
       {
         "label": "Quality region",
-        "value": "The best quality coffee in Panama is grown in Boquete.",
+        "value": "Panama's specialty coffee farms are mainly located in the Cordillera Central highlands around the Barú Volcano, near the towns of Boquete and Volcán-Candela, per the Specialty Coffee Association of Panama.",
         "source_ids": [
-          "src-wiki-panama"
+          "src-wiki-panama",
+          "src-scap-panama"
         ]
       },
       {
@@ -438,9 +510,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-panama"
+      "src-wiki-panama",
+      "src-scap-panama"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -476,6 +549,13 @@
         "source_ids": [
           "src-wiki-honduras"
         ]
+      },
+      {
+        "label": "Recent production",
+        "value": "Production was estimated at 5.52 million 60-kg bags in MY 2024/25 and forecast at 5.80 million bags for MY 2025/26, per USDA FAS; Honduras is one of Central America's leading coffee producers.",
+        "source_ids": [
+          "src-fas-honduras-coffee-annual-2025"
+        ]
       }
     ],
     "relationships": [
@@ -491,9 +571,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-honduras"
+      "src-wiki-honduras",
+      "src-fas-honduras-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -512,9 +593,10 @@
     "key_facts": [
       {
         "label": "Production volume and species",
-        "value": "Production averages 30,000-40,000 metric tons annually, approximately 70% arabica and 30% robusta.",
+        "value": "Production was 1.35 million 60-kg bags (about 81,000 MT) in MY 2024/25, forecast at 1.45 million bags for MY 2025/26, per USDA FAS; the crop is about 61% arabica and 39% robusta.",
         "source_ids": [
-          "src-wiki-tanzania"
+          "src-wiki-tanzania",
+          "src-fas-tanzania-coffee-annual-2025"
         ]
       },
       {
@@ -526,9 +608,10 @@
       },
       {
         "label": "Smallholder share",
-        "value": "More than 90% of the country's coffee output originates from small farmers.",
+        "value": "About 90% of production comes from 320,000 smallholder farmers, with the remainder from around 100 large farms, per USDA FAS (2025).",
         "source_ids": [
-          "src-wiki-tanzania"
+          "src-wiki-tanzania",
+          "src-fas-tanzania-coffee-annual-2025"
         ]
       },
       {
@@ -547,9 +630,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-tanzania"
+      "src-wiki-tanzania",
+      "src-fas-tanzania-coffee-annual-2025"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

@@ -37,6 +37,13 @@
         "source_ids": [
           "src-wiki-pour-over"
         ]
+      },
+      {
+        "label": "Cone design (manufacturer)",
+        "value": "Hario describes the V60's cone-shaped paper filter as adding depth to the coffee layer, so water flows to the center and contact time with the ground coffee is extended.",
+        "source_ids": [
+          "src-hario-v60"
+        ]
       }
     ],
     "relationships": [
@@ -67,9 +74,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-pour-over"
+      "src-wiki-pour-over",
+      "src-hario-v60"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -207,14 +215,16 @@
         "label": "Method",
         "value": "Grounds steep in hot water for a few minutes, then a plunger with a filter is pressed down through the beaker.",
         "source_ids": [
-          "src-wiki-french-press"
+          "src-wiki-french-press",
+          "src-bodum-chambord"
         ]
       },
       {
         "label": "Patent history",
         "value": "A forerunner was patented in France in 1852 by Mayer and Delforge; the modern spring-sealed press was patented in 1929 by Calimani and Moneta.",
         "source_ids": [
-          "src-wiki-french-press"
+          "src-wiki-french-press",
+          "src-bodum-chambord"
         ]
       },
       {
@@ -243,9 +253,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-french-press"
+      "src-wiki-french-press",
+      "src-bodum-chambord"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -325,14 +336,16 @@
         "label": "Definition",
         "value": "Concentrated coffee produced by forcing hot water under high pressure through finely ground coffee beans.",
         "source_ids": [
-          "src-wiki-espresso"
+          "src-wiki-espresso",
+          "src-pmc-espresso-foam"
         ]
       },
       {
         "label": "Serving and extraction",
         "value": "Typical serving size is 25-30 ml with extraction usually taking 25-30 seconds, topped with crema.",
         "source_ids": [
-          "src-wiki-espresso"
+          "src-wiki-espresso",
+          "src-pmc-espresso-foam"
         ]
       },
       {
@@ -362,9 +375,10 @@
     ],
     "source_ids": [
       "src-wiki-espresso",
-      "src-wiki-espresso-machine"
+      "src-wiki-espresso-machine",
+      "src-pmc-espresso-foam"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -384,14 +398,16 @@
         "label": "Method",
         "value": "Coarsely ground beans are steeped in cold or room-temperature water; the steeping process typically lasts 4 to 24 hours.",
         "source_ids": [
-          "src-wiki-cold-brew"
+          "src-wiki-cold-brew",
+          "src-pmc-cold-brew-acidity"
         ]
       },
       {
         "label": "Extraction chemistry",
         "value": "The absence of heat restricts extraction of certain acidic oils, giving lower titratable acidity and reduced astringency than hot-brewed coffee.",
         "source_ids": [
-          "src-wiki-cold-brew"
+          "src-wiki-cold-brew",
+          "src-pmc-cold-brew-acidity"
         ]
       },
       {
@@ -415,9 +431,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-cold-brew"
+      "src-wiki-cold-brew",
+      "src-pmc-cold-brew-acidity"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

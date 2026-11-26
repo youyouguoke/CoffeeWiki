@@ -85,6 +85,13 @@
         "source_ids": [
           "src-pdg-experimental-processing"
         ]
+      },
+      {
+        "label": "Lexicon definition",
+        "value": "The WCR Sensory Lexicon defines Fruity as 'a sweet, floral, aromatic blend of a variety of ripe fruits.'",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
       }
     ],
     "relationships": [
@@ -111,9 +118,10 @@
     ],
     "source_ids": [
       "src-wiki-coffee-cupping",
-      "src-pdg-experimental-processing"
+      "src-pdg-experimental-processing",
+      "src-wcr-sensory-lexicon"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -143,6 +151,13 @@
         "source_ids": [
           "src-wiki-coffee-cupping"
         ]
+      },
+      {
+        "label": "Lexicon definition",
+        "value": "The WCR Sensory Lexicon defines Citrus Fruit as 'a citric, sour, astringent, slightly sweet, peely, and somewhat floral aromatic that may include lemons, limes, grapefruits, or oranges.'",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
       }
     ],
     "relationships": [
@@ -153,9 +168,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-coffee-cupping"
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -193,6 +209,13 @@
         "source_ids": [
           "src-wiki-kenya"
         ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "Chocolate and Cocoa are attributes in the WCR Sensory Lexicon, which defines Chocolate as 'a blend of cocoa, including cocoa butter and dark roast aromatics at varying intensities.'",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
       }
     ],
     "relationships": [
@@ -214,9 +237,10 @@
     ],
     "source_ids": [
       "src-wiki-coffee-cupping",
-      "src-wiki-kenya"
+      "src-wiki-kenya",
+      "src-wcr-sensory-lexicon"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -289,6 +313,13 @@
         "source_ids": [
           "src-wiki-coffee-cupping"
         ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "Caramelized is an attribute in the Sweet family of the WCR Sensory Lexicon (alongside molasses, maple syrup, brown sugar, honey and vanilla), with caramelized white table sugar as a reference.",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
       }
     ],
     "relationships": [
@@ -304,9 +335,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-coffee-cupping"
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

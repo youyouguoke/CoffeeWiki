@@ -663,5 +663,340 @@
     ],
     "reliability_notes": "Manufacturer product page (Japanese); describes the three-hole 'Kalita style' dripper structure.",
     "source_tier": "industry"
+  },
+  {
+    "source_id": "src-fas-ethiopia-coffee-annual-2023",
+    "source_name": "Coffee Annual: Ethiopia (Report ET2023-0014)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Addis%20Ababa_Ethiopia_ET2023-0014.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2023-05-01",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "ethiopia",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report; MY 2022/23 production estimate of 8.27 million 60-kg bags (496,200 MT) and ECX warehouse details.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-ethiopia-coffee-annual-2025",
+    "source_name": "Coffee Annual: Ethiopia (Report ET2025-0014)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Addis%20Ababa_Ethiopia_ET2025-0014",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-01",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "ethiopia",
+      "production",
+      "ecx"
+    ],
+    "reliability_notes": "USDA FAS attaché report; covers the 2019 direct-export reform reducing reliance on the ECX and farmer price-share gains.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-ethiopia-coffee-annual-2026",
+    "source_name": "Coffee Annual: Ethiopia (Report ET2026-0005)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Addis+Ababa_Ethiopia_ET2026-0005.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2026-05-20",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "ethiopia",
+      "production",
+      "smallholders"
+    ],
+    "reliability_notes": "USDA FAS attaché report; cites ECTA figure of 5.9 million farmers engaged in coffee production and smallholders' 90% production share.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-colombia-coffee-annual-2025",
+    "source_name": "Coffee Annual: Colombia (Report CO2025-0014)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Bogota_Colombia_CO2025-0014.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-16",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "colombia",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report; MY 2024/25 production estimate of 13.2 million bags GBE and MY 2025/26 forecast of 12.5 million bags.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-brazil-coffee-annual-2025",
+    "source_name": "Coffee Annual: Brazil (Report BR2025-0013)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Brasilia_Brazil_BR2025-0013.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-19",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "brazil",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report; MY 2025/26 production forecast of 65 million bags and state-level production detail.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-kenya-coffee-annual-2026",
+    "source_name": "Coffee Annual: Kenya (Report KE2026-0011)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Nairobi_Kenya_KE2026-0011.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2026-05-01",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "kenya",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report; covers Kenya's March 2026 Coffee Act and MY 2025/26 export estimates.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-guatemala-coffee-annual-2025",
+    "source_name": "Coffee Annual: Guatemala (Report GT2025-0007)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Guatemala+City_Guatemala_GT2025-0007.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-04-30",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "guatemala",
+      "production",
+      "smallholders"
+    ],
+    "reliability_notes": "USDA FAS attaché report with ANACAFÉ data; MY 2025/26 production forecast of 3.54 million bags and smallholder segmentation (~125,000 small producers).",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-costa-rica-coffee-annual-2025",
+    "source_name": "Coffee Annual: Costa Rica (Report CS2025-0010)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_San+Jose_Costa+Rica_CS2025-0010.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-14",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "costa-rica",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report with ICAFE data; MY 2024/25 production of 1,298,000 bags and the eight ICAFE growing regions.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-indonesia-coffee-annual-2025",
+    "source_name": "Coffee Annual: Indonesia (Report ID2025-0021)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Jakarta_Indonesia_ID2025-0021.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-19",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "indonesia",
+      "production",
+      "sumatra"
+    ],
+    "reliability_notes": "USDA FAS attaché report; smallholder plantations of 1-2 ha account for 98% of area; Sumatera produces 70-75% of green coffee.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-honduras-coffee-annual-2025",
+    "source_name": "Coffee Annual: Honduras (Report HO2025-0002)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Annual_Tegucigalpa_Honduras_HO2025-0002.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-08",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "honduras",
+      "production"
+    ],
+    "reliability_notes": "USDA FAS attaché report; MY 2024/25 production of 5.52 million bags and MY 2025/26 forecast of 5.80 million bags, with IHCAFE producer statistics.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-tanzania-coffee-annual-2025",
+    "source_name": "Coffee Annual: Tanzania (Report TZ2025-0004)",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Dar+es+Salaam_Tanzania_TZ2025-0004.pdf",
+    "source_type": "Government Report",
+    "publication_date": "2025-05-20",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "tanzania",
+      "production",
+      "smallholders"
+    ],
+    "reliability_notes": "USDA FAS attaché report; MY 2024/25 production of 1.35 million bags, ~61% arabica / 39% robusta, and 90% of output from 320,000 smallholders.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-fas-coffee-production-data",
+    "source_name": "Coffee: Production - Top Producing Countries",
+    "publisher": "USDA Foreign Agricultural Service",
+    "source_url": "https://fas.usda.gov/data/production/0711100",
+    "source_type": "Government Statistics",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "production",
+      "rankings",
+      "brazil",
+      "colombia",
+      "ethiopia"
+    ],
+    "reliability_notes": "USDA FAS official production statistics page; ranks Brazil #1 (35.2%), Colombia #3 (7%) and Ethiopia #5 (6.5%) for MY 2025/26.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-scap-panama",
+    "source_name": "About SCAP",
+    "publisher": "Specialty Coffee Association of Panama",
+    "source_url": "https://scap-panama.com/about-scap/",
+    "source_type": "Industry Association",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "panama",
+      "boquete",
+      "specialty"
+    ],
+    "reliability_notes": "Panamanian specialty coffee association; states member farms are mainly in the Cordillera Central around the Barú Volcano near Boquete and Volcán-Candela.",
+    "source_tier": "industry"
+  },
+  {
+    "source_id": "src-itc-coffee-processing-handbook",
+    "source_name": "Harvesting, Post-Harvest Management, and Processing of Coffee",
+    "publisher": "International Trade Centre (WTO/UN)",
+    "source_url": "https://intracen.org/sites/default/files/media/file/media_file/2024/04/09/west_africa_post-harvesting_manual.pdf",
+    "source_type": "Intergovernmental Publication",
+    "publication_date": "2023-06-01",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "washed",
+      "natural",
+      "honey"
+    ],
+    "reliability_notes": "ITC handbook drawing on The Coffee Guide, 4th edition; describes the washed, natural (dry) and pulped natural (honey) methods as the commonest globally.",
+    "source_tier": "primary"
+  },
+  {
+    "source_id": "src-pmc-coffee-fermentation",
+    "source_name": "Development of Fermentation Strategies for Quality Mild Coffee Production (Coffea arabica L.) Based on Oxygen Availability and Processing Time",
+    "publisher": "Foods (MDPI), via PubMed Central",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12427761",
+    "source_type": "Peer-Reviewed Article",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "fermentation",
+      "washed",
+      "natural",
+      "honey",
+      "anaerobic"
+    ],
+    "reliability_notes": "Peer-reviewed study; describes dry/semi-dry/wet methods yielding natural, honey and washed coffees and aerobic/semi-anaerobic/anaerobic (SIAF) fermentation, including CO2 injection.",
+    "source_tier": "academic"
+  },
+  {
+    "source_id": "src-pmc-carbonic-maceration",
+    "source_name": "Microbial fermentation affects sensorial, chemical, and microbial profile of coffee under carbonic maceration",
+    "publisher": "Food Chemistry (Elsevier), via PubMed",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/33046284",
+    "source_type": "Peer-Reviewed Article",
+    "publication_date": "2021-04-16",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "carbonic-maceration",
+      "fermentation",
+      "anaerobic"
+    ],
+    "reliability_notes": "Peer-reviewed study adapting winemaking carbonic maceration to coffee under anaerobic conditions; best sensory score at 38 °C for 96 h.",
+    "source_tier": "academic"
+  },
+  {
+    "source_id": "src-pmc-cold-brew-acidity",
+    "source_name": "Acidity and Antioxidant Activity of Cold Brew Coffee",
+    "publisher": "Scientific Reports (Nature), via PubMed Central",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6207714",
+    "source_type": "Peer-Reviewed Article",
+    "publication_date": "2018-10-30",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "cold-brew",
+      "acidity"
+    ],
+    "reliability_notes": "Peer-reviewed study; cold brew is a low-temperature, long-contact method; hot brews showed higher total titratable acids than cold brews, with comparable pH.",
+    "source_tier": "academic"
+  },
+  {
+    "source_id": "src-pmc-espresso-foam",
+    "source_name": "Neglected Food Bubbles: The Espresso Coffee Foam",
+    "publisher": "Food Biophysics (Springer), via PubMed Central",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3140933",
+    "source_type": "Peer-Reviewed Article",
+    "publication_date": "2011-03-30",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "espresso",
+      "espresso-machine",
+      "crema"
+    ],
+    "reliability_notes": "Peer-reviewed review (Illy & Navarini); traditional espresso uses water at 92-94 °C pressurized to 9±2 bar through a coffee bed in a filter basket; regular espresso serving 25-30 mL topped with crema.",
+    "source_tier": "academic"
+  },
+  {
+    "source_id": "src-hario-v60",
+    "source_name": "V60 Dripper product page",
+    "publisher": "HARIO Co., Ltd.",
+    "source_url": "https://global.hario.com/product/coffee/dripper/VD.html",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "v60",
+      "dripper",
+      "equipment",
+      "pour-over"
+    ],
+    "reliability_notes": "Manufacturer's official global product page; describes the cone-shaped V60 paper-filter system and materials.",
+    "source_tier": "industry"
+  },
+  {
+    "source_id": "src-bodum-chambord",
+    "source_name": "CHAMBORD French Press Coffee Maker product page",
+    "publisher": "Bodum",
+    "source_url": "https://www.bodum.com/us/en/1928-16us4-chambord",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "french-press",
+      "equipment",
+      "history"
+    ],
+    "reliability_notes": "Manufacturer's official product page; notes the pre-war Calimani origin of the French press principle, the 1991 Melior-Martin acquisition, and borosilicate glass/stainless plunger construction.",
+    "source_tier": "industry"
   }
 ]

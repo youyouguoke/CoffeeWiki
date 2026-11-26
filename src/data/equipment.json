@@ -14,14 +14,16 @@
         "label": "Introduction",
         "value": "The V60 is one of the notable paper coffee filter systems introduced by Hario in 2004.",
         "source_ids": [
-          "src-wiki-pour-over"
+          "src-wiki-pour-over",
+          "src-hario-v60"
         ]
       },
       {
         "label": "Brewing setup",
         "value": "A typical pour-over setup features a V60 with paper filter on a digital scale, alongside a gooseneck kettle and coffee grinder.",
         "source_ids": [
-          "src-wiki-pour-over"
+          "src-wiki-pour-over",
+          "src-hario-v60"
         ]
       }
     ],
@@ -48,9 +50,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-pour-over"
+      "src-wiki-pour-over",
+      "src-hario-v60"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -127,14 +130,16 @@
         "label": "Construction",
         "value": "A narrow cylindrical beaker (glass or plastic) with a metal or plastic lid and plunger that fits tightly into the cylinder.",
         "source_ids": [
-          "src-wiki-french-press"
+          "src-wiki-french-press",
+          "src-bodum-chambord"
         ]
       },
       {
         "label": "Design history",
         "value": "Forerunner patented in France in 1852 by Mayer and Delforge; spring-sealed filter patented in 1929 by Calimani and Moneta; later popularized by Melior and Bodum.",
         "source_ids": [
-          "src-wiki-french-press"
+          "src-wiki-french-press",
+          "src-bodum-chambord"
         ]
       }
     ],
@@ -151,9 +156,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-french-press"
+      "src-wiki-french-press",
+      "src-bodum-chambord"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -228,14 +234,16 @@
         "label": "Operating principle",
         "value": "Brews by rapidly forcing heated, pressurized water through a compressed puck of finely ground coffee and a filter.",
         "source_ids": [
-          "src-wiki-espresso-machine"
+          "src-wiki-espresso-machine",
+          "src-pmc-espresso-foam"
         ]
       },
       {
         "label": "Core parts",
         "value": "Common elements include a portafilter (filter basket, locking mechanism and handle) and a grouphead through which pressurized water is introduced.",
         "source_ids": [
-          "src-wiki-espresso-machine"
+          "src-wiki-espresso-machine",
+          "src-pmc-espresso-foam"
         ]
       },
       {
@@ -259,9 +267,10 @@
       }
     ],
     "source_ids": [
-      "src-wiki-espresso-machine"
+      "src-wiki-espresso-machine",
+      "src-pmc-espresso-foam"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",

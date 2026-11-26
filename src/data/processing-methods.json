@@ -14,7 +14,8 @@
         "label": "Definition",
         "value": "The fruit covering the beans is removed before drying; the coffee it yields is called washed.",
         "source_ids": [
-          "src-wiki-coffee-production"
+          "src-wiki-coffee-production",
+          "src-itc-coffee-processing-handbook"
         ]
       },
       {
@@ -28,7 +29,9 @@
         "label": "Mucilage removal",
         "value": "Residual pulp is removed by ferment-and-wash (microbial breakdown of cellulose, then washing) or by mechanical demucilaging.",
         "source_ids": [
-          "src-wiki-coffee-production"
+          "src-wiki-coffee-production",
+          "src-itc-coffee-processing-handbook",
+          "src-pmc-coffee-fermentation"
         ]
       }
     ],
@@ -50,9 +53,11 @@
       }
     ],
     "source_ids": [
-      "src-wiki-coffee-production"
+      "src-wiki-coffee-production",
+      "src-itc-coffee-processing-handbook",
+      "src-pmc-coffee-fermentation"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -74,7 +79,9 @@
         "label": "Method",
         "value": "The entire cherry is cleaned and then dried in the sun on tables or in thin layers on patios; the oldest processing method.",
         "source_ids": [
-          "src-wiki-coffee-production"
+          "src-wiki-coffee-production",
+          "src-itc-coffee-processing-handbook",
+          "src-pmc-coffee-fermentation"
         ]
       },
       {
@@ -110,9 +117,11 @@
       }
     ],
     "source_ids": [
-      "src-wiki-coffee-production"
+      "src-wiki-coffee-production",
+      "src-itc-coffee-processing-handbook",
+      "src-pmc-coffee-fermentation"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -133,7 +142,9 @@
         "label": "Method",
         "value": "The skin is removed and the mucilage left on the parchment; beans are fermented and dried with it in place, and washing is omitted.",
         "source_ids": [
-          "src-wiki-coffee-production"
+          "src-wiki-coffee-production",
+          "src-itc-coffee-processing-handbook",
+          "src-pmc-coffee-fermentation"
         ]
       },
       {
@@ -165,9 +176,11 @@
     ],
     "source_ids": [
       "src-wiki-coffee-production",
-      "src-pdg-experimental-processing"
+      "src-pdg-experimental-processing",
+      "src-itc-coffee-processing-handbook",
+      "src-pmc-coffee-fermentation"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -188,14 +201,16 @@
         "label": "Method",
         "value": "Coffee is fermented in hermetically sealed containers in an oxygen-free environment, slowing microbial sugar breakdown.",
         "source_ids": [
-          "src-pdg-experimental-processing"
+          "src-pdg-experimental-processing",
+          "src-pmc-coffee-fermentation"
         ]
       },
       {
         "label": "Variants",
         "value": "Natural anaerobic uses whole cherries fermented for as long as 96 hours; washed anaerobic is fermented with no skin, flesh or mucilage on the beans.",
         "source_ids": [
-          "src-pdg-experimental-processing"
+          "src-pdg-experimental-processing",
+          "src-pmc-carbonic-maceration"
         ]
       },
       {
@@ -219,9 +234,11 @@
       }
     ],
     "source_ids": [
-      "src-pdg-experimental-processing"
+      "src-pdg-experimental-processing",
+      "src-pmc-coffee-fermentation",
+      "src-pmc-carbonic-maceration"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
@@ -299,7 +316,9 @@
         "value": "Whole ripe cherries are placed in a hermetic stainless steel tank and left to undergo anaerobic fermentation; tanks are flushed with carbon dioxide to remove oxygen.",
         "source_ids": [
           "src-wiki-carbonic-maceration",
-          "src-pdg-experimental-processing"
+          "src-pdg-experimental-processing",
+          "src-pmc-carbonic-maceration",
+          "src-pmc-coffee-fermentation"
         ]
       },
       {
@@ -313,7 +332,8 @@
         "label": "Origin of the technique",
         "value": "Adapted from a winemaking technique associated with the French Beaujolais region; known processed varieties include red and yellow Catuai.",
         "source_ids": [
-          "src-wiki-carbonic-maceration"
+          "src-wiki-carbonic-maceration",
+          "src-pmc-carbonic-maceration"
         ]
       }
     ],
@@ -336,9 +356,11 @@
     ],
     "source_ids": [
       "src-wiki-carbonic-maceration",
-      "src-pdg-experimental-processing"
+      "src-pdg-experimental-processing",
+      "src-pmc-carbonic-maceration",
+      "src-pmc-coffee-fermentation"
     ],
-    "verification_status": "Needs Review",
+    "verification_status": "Verified",
     "last_verified": "2026-11-26",
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
