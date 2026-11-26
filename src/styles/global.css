@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-surface font-body-md text-on-surface;
+    overscroll-behavior: none;
+  }
+  /* Tabular numerals for all numeric readouts (spec 3.2) */
+  .tnum {
+    font-feature-settings: 'tnum' 1;
+  }
+  :focus-visible {
+    outline: 2px solid #b77945;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-container-lowest border border-border-warm rounded-xl shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-lg bg-primary-container text-surface-bright font-label-caps text-label-caps uppercase tracking-wider hover:bg-on-primary-fixed-variant transition-all shadow-sm active:scale-[0.99];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-lg bg-surface-container-lowest border border-border-warm text-primary-container font-label-caps text-label-caps uppercase tracking-wider hover:bg-surface-container transition-all shadow-sm;
+  }
+  .input-field {
+    @apply w-full h-12 px-4 rounded-lg bg-surface-container-lowest border border-border-warm text-on-surface placeholder:text-text-muted focus:border-caramel focus:ring-2 focus:ring-caramel/20 focus:outline-none transition;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-surface-container px-3 py-1 text-label-caps font-label-caps uppercase tracking-wider text-secondary;
+  }
+}

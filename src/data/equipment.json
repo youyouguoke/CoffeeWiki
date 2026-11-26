@@ -1,0 +1,445 @@
+[
+  {
+    "id": "equipment-v60-dripper",
+    "entity_type": "equipment",
+    "slug": "v60-dripper",
+    "name": "V60 Dripper",
+    "description": "The V60 is a cone-shaped manual pour-over dripper introduced by the Japanese company Hario in 2004, used with a paper filter set over a server or cup. It brews by percolation: hot water poured over the coffee bed seeps through the grounds and filter. In specialty pour-over setups it is typically paired with a gooseneck kettle and a digital scale.",
+    "aliases": [
+      "Hario V60",
+      "V60 pour over dripper"
+    ],
+    "key_facts": [
+      {
+        "label": "Introduction",
+        "value": "The V60 is one of the notable paper coffee filter systems introduced by Hario in 2004.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Brewing setup",
+        "value": "A typical pour-over setup features a V60 with paper filter on a digital scale, alongside a gooseneck kettle and coffee grinder.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "v60",
+        "note": "The dripper defines the V60 pour-over method."
+      },
+      {
+        "type": "REQUIRES",
+        "target_slug": "gooseneck-kettle",
+        "note": "Controlled pouring from a gooseneck kettle is standard for V60 brewing."
+      },
+      {
+        "type": "REQUIRES",
+        "target_slug": "coffee-scale",
+        "note": "Dosing coffee and water on a digital scale is standard for V60 brewing."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "chemex-brewer",
+        "note": "Both are pour-over devices; the Chemex integrates its thick bonded paper filter in an hourglass flask."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-pour-over"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-chemex-brewer",
+    "entity_type": "equipment",
+    "slug": "chemex-brewer",
+    "name": "Chemex Brewer",
+    "description": "The Chemex Coffeemaker is an hourglass-shaped glass flask with a conical funnel-like neck, invented by chemist Peter Schlumbohm in 1941 and manufactured by the Chemex Corporation in Massachusetts. It uses proprietary bonded paper filters, thicker than standard drip filters, which remove bad fats, bitterness, acidity and sediments. The heatproof wooden collar, tied with a leather thong, allows the brewer to be handled and poured when full of hot coffee.",
+    "aliases": [
+      "Chemex Coffeemaker"
+    ],
+    "key_facts": [
+      {
+        "label": "Design",
+        "value": "An hourglass-shaped glass flask with a conical neck and a heatproof wooden collar tied with a leather thong.",
+        "source_ids": [
+          "src-wiki-chemex"
+        ]
+      },
+      {
+        "label": "Filters",
+        "value": "Proprietary bonded paper filters are thicker than standard filters and remove most coffee oils, bad fats, bitterness, acidity and sediments.",
+        "source_ids": [
+          "src-wiki-chemex",
+          "src-chemex-official"
+        ]
+      },
+      {
+        "label": "Materials",
+        "value": "CHEMEX coffeemakers are made from the same high-quality, laboratory-grade glass, imparting no flavors or chemicals into the brewed coffee.",
+        "source_ids": [
+          "src-chemex-official"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "chemex",
+        "note": "The brewer defines the Chemex pour-over method."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "v60-dripper",
+        "note": "Both are pour-over brewers; the Chemex integrates flask and filter holder in one glass vessel."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-chemex",
+      "src-chemex-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-french-press-brewer",
+    "entity_type": "equipment",
+    "slug": "french-press-brewer",
+    "name": "French Press Brewer",
+    "description": "A French press consists of a narrow cylindrical beaker, usually glass or clear plastic, fitted with a lid and a plunger whose mesh filter separates grounds from the brewed coffee. Forerunners were patented in France in 1852, and the modern spring-sealed design was patented in 1929; the device was later popularized by companies including Melior and Bodum. It is compact and portable, and can also be used for other tasks besides brewing coffee.",
+    "aliases": [
+      "Cafetiere",
+      "Press pot",
+      "Coffee plunger"
+    ],
+    "key_facts": [
+      {
+        "label": "Construction",
+        "value": "A narrow cylindrical beaker (glass or plastic) with a metal or plastic lid and plunger that fits tightly into the cylinder.",
+        "source_ids": [
+          "src-wiki-french-press"
+        ]
+      },
+      {
+        "label": "Design history",
+        "value": "Forerunner patented in France in 1852 by Mayer and Delforge; spring-sealed filter patented in 1929 by Calimani and Moneta; later popularized by Melior and Bodum.",
+        "source_ids": [
+          "src-wiki-french-press"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "french-press",
+        "note": "The brewer defines the French press immersion method."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "aeropress-brewer",
+        "note": "Both are manual press brewers; the AeroPress adds air pressure and uses small paper or mesh filters."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-french-press"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-aeropress-brewer",
+    "entity_type": "equipment",
+    "slug": "aeropress-brewer",
+    "name": "AeroPress Brewer",
+    "description": "The AeroPress is a manual coffeemaker invented by Alan Adler, consisting of a cylindrical brewing chamber, a plunger with an airtight silicone seal, and a screw-on cap holding a small round paper or mesh filter. It is made of translucent plastic — polypropylene since 2014, with clear Tritan models released in 2023 — and ships with a scoop, stirring paddle and a pack of 350 paper filters. The manufacturer highlights its compact, durable, travel-friendly and shatterproof design.",
+    "aliases": [
+      "AeroPress coffee maker",
+      "AeroPress Go"
+    ],
+    "key_facts": [
+      {
+        "label": "Construction",
+        "value": "A cylindrical brewing chamber, a plunger with an airtight silicone seal, and a screw-on cap that holds a filter.",
+        "source_ids": [
+          "src-wiki-aeropress"
+        ]
+      },
+      {
+        "label": "Included accessories",
+        "value": "The base model includes a scoop, a stirring paddle and a pack of 350 circular paper filters.",
+        "source_ids": [
+          "src-wiki-aeropress"
+        ]
+      },
+      {
+        "label": "Portability",
+        "value": "The manufacturer markets the brewer as travel-friendly, durable and shatterproof, cleaning in seconds.",
+        "source_ids": [
+          "src-aeropress-com"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "aeropress",
+        "note": "The brewer defines the AeroPress method."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "french-press-brewer",
+        "note": "Both are manual press brewers; the AeroPress uses pressure and micro-filtration."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-aeropress",
+      "src-aeropress-com"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-espresso-machine",
+    "entity_type": "equipment",
+    "slug": "espresso-machine",
+    "name": "Espresso Machine",
+    "description": "An espresso machine brews coffee by rapidly forcing heated, pressurized water through a small compressed puck of finely ground coffee and a filter. Machines share common elements such as a portafilter and a grouphead, and may be steam-driven, piston-driven or pump-driven; many also have a steam wand for frothing milk. Key milestones include Moriondo's 1884 steam-driven patent, Bezzera's improvements from 1901, Gaggia's lever machine of 1945 and the pump-driven Faema E61 of 1961.",
+    "aliases": [
+      "Espresso coffee machine"
+    ],
+    "key_facts": [
+      {
+        "label": "Operating principle",
+        "value": "Brews by rapidly forcing heated, pressurized water through a compressed puck of finely ground coffee and a filter.",
+        "source_ids": [
+          "src-wiki-espresso-machine"
+        ]
+      },
+      {
+        "label": "Core parts",
+        "value": "Common elements include a portafilter (filter basket, locking mechanism and handle) and a grouphead through which pressurized water is introduced.",
+        "source_ids": [
+          "src-wiki-espresso-machine"
+        ]
+      },
+      {
+        "label": "Drive types and milestones",
+        "value": "Machines may be steam-driven, piston-driven (Gaggia, 1945) or pump-driven (Faema E61, 1961).",
+        "source_ids": [
+          "src-wiki-espresso-machine"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "espresso",
+        "note": "The machine defines espresso brewing."
+      },
+      {
+        "type": "REQUIRES",
+        "target_slug": "burr-grinder",
+        "note": "Espresso requires finely and evenly ground coffee, typically from a burr grinder."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-espresso-machine"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-gooseneck-kettle",
+    "entity_type": "equipment",
+    "slug": "gooseneck-kettle",
+    "name": "Gooseneck Kettle",
+    "description": "A gooseneck kettle is a pouring kettle with a long, narrow, curved spout that gives precise control over water flow, making it standard equipment for pour-over brewing. Electric pour-over kettles such as the Fellow Stagg EKG add variable, to-the-degree temperature control, quick heat-up and a temperature hold function. Chemex also offers a stainless steel gooseneck kettle (the 'Chettle') for its brewing system.",
+    "aliases": [
+      "Pour-over kettle",
+      "Gooseneck pour-over kettle"
+    ],
+    "key_facts": [
+      {
+        "label": "Role in brewing",
+        "value": "A gooseneck kettle is standard equipment in pour-over coffee setups, enabling controlled pouring over the coffee bed.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Example specifications",
+        "value": "The Fellow Stagg EKG pour-over kettle has to-the-degree temperature control, a 0.9 L capacity and a 1200 W quick-heat element.",
+        "source_ids": [
+          "src-fellow-stagg-ekg"
+        ]
+      },
+      {
+        "label": "Other examples",
+        "value": "Chemex sells a stainless steel gooseneck kettle (Chettle) with a 1.2 L capacity for its brewing system.",
+        "source_ids": [
+          "src-chemex-official"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "v60",
+        "note": "Standard pouring equipment for V60 and other pour-over methods."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "chemex",
+        "note": "Chemex offers its own gooseneck kettle for the Chemex brewing ritual."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "coffee-scale",
+        "note": "Both are standard precision tools in a pour-over brewing setup."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-pour-over",
+      "src-fellow-stagg-ekg",
+      "src-chemex-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-burr-grinder",
+    "entity_type": "equipment",
+    "slug": "burr-grinder",
+    "name": "Burr Grinder",
+    "description": "A burr grinder mills coffee beans between two revolving abrasive surfaces separated by a user-set distance, producing particles of a uniform size. Because different brewing methods require different grind sizes, the adjustable separation — from espresso-fine to French press-coarse — makes burr grinders the standard for coffee preparation. Burr mills also heat the ground product less than blade grinders, helping preserve flavor and aroma. They may be powered electrically or manually.",
+    "aliases": [
+      "Burr mill",
+      "Coffee grinder"
+    ],
+    "key_facts": [
+      {
+        "label": "Grinding principle",
+        "value": "Beans are ground between two revolving abrasive surfaces whose separation, set by the user, determines particle size.",
+        "source_ids": [
+          "src-wiki-burr-mill"
+        ]
+      },
+      {
+        "label": "Grind uniformity",
+        "value": "Burr grinders produce uniform particles sized for each brew method, from espresso (fine) to French press and cold brew (coarse).",
+        "source_ids": [
+          "src-wiki-burr-mill"
+        ]
+      },
+      {
+        "label": "Heat and flavor",
+        "value": "Burr mills heat the ground product less than blade grinders, helping keep the flavor and aroma of the beans intact.",
+        "source_ids": [
+          "src-wiki-burr-mill",
+          "src-baratza-official"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "espresso",
+        "note": "Espresso sits at the fine end of the burr grind spectrum."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "french-press",
+        "note": "French press uses a coarse grind from the burr spectrum."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "v60",
+        "note": "Pour-over methods use medium-fine to medium grinds from a burr grinder."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-burr-mill",
+      "src-baratza-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "equipment-coffee-scale",
+    "entity_type": "equipment",
+    "slug": "coffee-scale",
+    "name": "Coffee Scale",
+    "description": "A coffee scale is a digital scale used to weigh coffee dose and brewing water, enabling consistent brew ratios. In pour-over brewing the dripper is typically placed on the scale during brewing so water additions can be tracked. Specialist coffee scales, such as Acaia's, are built on scientific weighing principles for precision brewing.",
+    "aliases": [
+      "Brewing scale",
+      "Espresso scale"
+    ],
+    "key_facts": [
+      {
+        "label": "Role in brewing",
+        "value": "A digital scale is standard in pour-over setups for dosing coffee and measuring water during the brew.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Precision design",
+        "value": "Acaia's coffee scales are built on scientific weighing principles for coffee brewing.",
+        "source_ids": [
+          "src-acaia-official"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "v60",
+        "note": "The V60 dripper is typically placed on a digital scale during brewing."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "gooseneck-kettle",
+        "note": "Both are precision tools in a pour-over brewing setup."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "burr-grinder",
+        "note": "Dosing ground coffee by weight pairs grinding and brewing."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-pour-over",
+      "src-acaia-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

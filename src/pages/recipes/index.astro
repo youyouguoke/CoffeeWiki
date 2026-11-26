@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import VerificationBadge from '../../components/ui/VerificationBadge.astro';
+import { recipes, methodLabels, fmtRange, fmtSeconds } from '../../lib/data';
+
+const groups = new Map<string, typeof recipes>();
+for (const r of recipes) {
+  const top = r.method_path.split('/')[0];
+  if (!groups.has(top)) groups.set(top, []);
+  groups.get(top)!.push(r);
+}
+const groupOrder = ['pour-over', 'french-press', 'aeropress', 'espresso', 'cold-brew'];
+const orderedGroups = [...groups.keys()].sort(
+  (a, b) => (groupOrder.indexOf(a) === -1 ? 99 : groupOrder.indexOf(a)) - (groupOrder.indexOf(b) === -1 ? 99 : groupOrder.indexOf(b))
+);
+---
+<BaseLayout
+  title="Coffee Brewing Recipes"
+  description="Source-attributed coffee brewing recipes for pour over, French press, AeroPress, espresso, and cold brew — with doses, ratios, and step-by-step instructions."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Recipes' }]} />
+  <section class="max-w-[1120px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Recipe library</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Coffee Brewing Recipes</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+      Every recipe names its original author and source, and shows its verification status. No anonymous recipes, no invented parameters.
+    </p>
+
+    {recipes.length === 0 ? (
+      <div class="card p-space-xl text-center">
+        <span class="material-symbols-outlined text-[40px] text-crema mb-space-sm">menu_book</span>
+        <p class="font-body-md text-body-md text-text-secondary">Recipes are being verified against their original sources and will appear here soon.</p>
+      </div>
+    ) : (
+      orderedGroups.map((g) => (
+        <section id={g} class="mb-space-xl scroll-mt-24">
+          <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">{methodLabels[g] ?? g}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            {groups.get(g)!.map((r) => (
+              <a href={`/recipes/${r.method_path}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-space-sm">
+                  <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{r.brewing_method.replace(/-/g, ' ')}</span>
+                  <VerificationBadge status={r.verification_status} />
+                </div>
+                <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{r.title}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{r.short_description}</p>
+                <div class="mt-space-md grid grid-cols-3 gap-2 border-t border-oat-milk pt-space-sm">
+                  <div>
+                    <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Coffee</p>
+                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{fmtRange(r.coffee_dose_g, ' g')}</p>
+                  </div>
+                  <div>
+                    <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</p>
+                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{fmtRange(r.water_ml, ' ml')}</p>
+                  </div>
+                  <div>
+                    <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</p>
+                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{r.ratio}</p>
+                  </div>
+                </div>
+                <p class="mt-space-sm font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Time {fmtSeconds(r.total_brew_time_s)}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    )}
+
+    <section class="mt-space-xl card p-space-lg flex flex-col sm:flex-row sm:items-center gap-space-md">
+      <span class="material-symbols-outlined text-[28px] text-caramel shrink-0">timer</span>
+      <div class="flex-1">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean">Brewing along?</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Open the Brew Timer with recipe stages prefilled from any recipe detail page.</p>
+      </div>
+      <a href="/tools/brew-timer/" class="btn-secondary shrink-0">Open Brew Timer</a>
+    </section>
+  </section>
+</BaseLayout>

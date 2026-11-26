@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+const updated = '2026-11-26';
+---
+<BaseLayout title="Privacy Policy" description="CoffeeWiki privacy policy: what data we collect, analytics, cookies, and your choices.">
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Privacy Policy</h1>
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">Last updated: {updated}</p>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Overview</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        CoffeeWiki is a static reference website. We do not operate user accounts, we do not ask for personal information to use any tool, and core calculators and timers run entirely in your browser.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Data we do not collect</h2>
+      <ul class="list-disc pl-6 space-y-1 font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        <li>No account registration, names, or email addresses are required to use the site.</li>
+        <li>Calculator and timer inputs stay on your device; they are not transmitted to us.</li>
+        <li>We do not sell or share personal data.</li>
+      </ul>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Analytics</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        We may use privacy-respecting, aggregate analytics to understand which tools and pages are useful (for example, which calculator mode is used). Where analytics or cookies require consent under applicable law, we will ask before enabling them, and declining will not limit site functionality.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Cookies and local storage</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        The site itself does not set tracking cookies. If we introduce analytics that use cookies, they will be disclosed in our <a href="/cookies/" class="text-secondary hover:text-primary-container underline">Cookie Policy</a> and gated behind consent where required. Any local preferences (such as calculator settings) are stored in your browser's local storage and never leave your device.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Third-party links</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Database entries and recipes link to external sources. Those sites have their own privacy practices, which we do not control.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Contact</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Privacy questions: <a href="mailto:hello@coffeewiki.org" class="text-secondary hover:text-primary-container underline">hello@coffeewiki.org</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

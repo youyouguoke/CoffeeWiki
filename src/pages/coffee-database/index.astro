@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import { entityTypes, recipes, learnGuides } from '../../lib/data';
+
+const relExamples = [
+  { from: 'Coffee Variety', rel: 'GROWN_IN', to: 'Origin' },
+  { from: 'Processing Method', rel: 'APPLIED_TO', to: 'Coffee Variety' },
+  { from: 'Brewing Method', rel: 'USES', to: 'Equipment' },
+];
+const totalEntities = entityTypes.reduce((a, t) => a + t.data.length, 0);
+---
+<BaseLayout
+  title="Coffee Database — Structured Coffee Knowledge"
+  description="A structured reference to coffee origins, varieties, processing methods, flavors, brewing methods, and equipment — with sources and verification status on every entry."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Coffee Database' }]} />
+  <section class="max-w-[1120px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Coffee knowledge base</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Explore the World of Coffee</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+      A structured reference to coffee origins, varieties, processing methods, flavors, and brewing — every entry backed by named sources.
+    </p>
+
+    <!-- Search entry -->
+    <a href="/search/" class="card p-space-md mb-space-xl flex items-center gap-space-md hover:shadow-card-hover transition-all group">
+      <span class="material-symbols-outlined text-[22px] text-text-muted group-hover:text-primary-container transition-colors">search</span>
+      <span class="font-body-md text-body-md text-text-muted">Search origins, varieties, processing methods, flavors…</span>
+    </a>
+
+    <!-- Category grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter mb-space-xl">
+      {entityTypes.map((cat) => (
+        <a href={`/coffee-database/${cat.key}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex items-start gap-space-md">
+          <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-surface-bright transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[20px]">{cat.icon}</span>
+          </div>
+          <div>
+            <h2 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{cat.label}</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mt-1">{cat.blurb}</p>
+            <p class="mt-2 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">
+              {cat.data.length > 0 ? `${cat.data.length} entries` : 'In preparation'}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Relationship preview -->
+    <section class="card p-space-lg mb-space-xl" aria-label="How entities relate">
+      <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">How entries connect</h2>
+      <div class="flex flex-wrap items-center gap-space-sm">
+        {relExamples.map((r) => (
+          <div class="flex items-center gap-2 bg-surface-container rounded-full px-4 py-2">
+            <span class="font-body-sm text-body-sm text-primary-container font-medium">{r.from}</span>
+            <span class="font-label-mono-sm text-label-mono-sm uppercase text-caramel">→ {r.rel} →</span>
+            <span class="font-body-sm text-body-sm text-primary-container font-medium">{r.to}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Data quality -->
+    <section class="card p-space-lg" aria-label="Data quality">
+      <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Data quality, on the label</h2>
+      <div class="grid sm:grid-cols-3 gap-gutter">
+        <div class="flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0">verified</span>
+          <div>
+            <p class="font-headline-sm text-headline-sm text-primary-container">Verified</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Sources fetched and facts checked against them.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0">pending</span>
+          <div>
+            <p class="font-headline-sm text-headline-sm text-primary-container">Needs Review</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Entered but not yet through the full review pass.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-text-muted shrink-0">help</span>
+          <div>
+            <p class="font-headline-sm text-headline-sm text-primary-container">To Verify</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">A claim awaiting a reliable source — never shown as fact.</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-space-md font-body-sm text-body-sm text-text-muted">
+        {totalEntities > 0 ? `${totalEntities} entries published so far. ` : ''}Read our <a href="/about/editorial-standards/" class="text-secondary hover:text-primary-container underline">editorial standards</a> for how entries are researched, verified, and corrected.
+      </p>
+    </section>
+  </section>
+</BaseLayout>

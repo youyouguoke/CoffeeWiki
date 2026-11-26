@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import VerificationBadge from '../../../components/ui/VerificationBadge.astro';
+import { entityTypes } from '../../../lib/data';
+import type { Entity } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return entityTypes.map((t) => ({
+    params: { type: t.key },
+    props: { typeDef: t },
+  }));
+}
+
+interface Props {
+  typeDef: (typeof entityTypes)[number];
+}
+const { typeDef } = Astro.props;
+const others = entityTypes.filter((t) => t.key !== typeDef.key);
+---
+<BaseLayout
+  title={`Coffee Database — ${typeDef.label}`}
+  description={`${typeDef.blurb} Browse ${typeDef.label.toLowerCase()} entries in the CoffeeWiki coffee database, each with sources and verification status.`}
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Coffee Database', href: '/coffee-database/' }, { label: typeDef.label }]} />
+  <section class="max-w-[1120px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Coffee Database</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{typeDef.label}</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">{typeDef.blurb}</p>
+
+    {typeDef.data.length === 0 ? (
+      <div class="card p-space-xl text-center">
+        <span class="material-symbols-outlined text-[40px] text-crema mb-space-sm">inventory_2</span>
+        <p class="font-body-md text-body-md text-text-secondary">Entries for this category are being researched and verified. They will appear here once they meet our publication standard.</p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        {typeDef.data.map((e: Entity) => (
+          <a href={`/coffee-database/${typeDef.key}/${e.slug}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+            <div class="flex items-center justify-between mb-space-sm">
+              <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{typeDef.type.replace(/-/g, ' ')}</span>
+              <VerificationBadge status={e.verification_status} />
+            </div>
+            <h2 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{e.name}</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1 line-clamp-3">{e.description}</p>
+            <span class="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary">
+              View details <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    )}
+
+    <section class="mt-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related categories</h2>
+      <div class="flex flex-wrap gap-2">
+        {others.map((t) => (
+          <a href={`/coffee-database/${t.key}/`} class="chip hover:bg-surface-container-high transition-colors">{t.label}</a>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

@@ -1,0 +1,320 @@
+[
+  {
+    "source_id": "src-sca-brewing-chart",
+    "source_name": "Towards a New Brewing Chart | 25, Issue 13",
+    "publisher": "Specialty Coffee Association",
+    "source_url": "https://sca.coffee/sca-news/25/issue-13/towards-a-new-brewing-chart-xpj8t",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee extraction",
+      "TDS",
+      "extraction yield",
+      "brew ratio",
+      "brewing control chart"
+    ],
+    "reliability_notes": "SCA magazine article by UC Davis Coffee Center researchers (Frost, Batali, Guinard, Ristenpart); peer-reviewed research summarized for industry audience."
+  },
+  {
+    "source_id": "src-coffearium-extraction",
+    "source_name": "Extraction yield and TDS",
+    "publisher": "Coffearium",
+    "source_url": "https://coffearium.org/entries/extraction-yield-and-tds/",
+    "source_type": "Other",
+    "publication_date": "2026-10-10",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "extraction yield",
+      "TDS",
+      "Golden Cup standard",
+      "brew ratio",
+      "refractometry"
+    ],
+    "reliability_notes": "Source-checked reference entry citing tiered primary literature (SCA standards, peer-reviewed studies); community-verified wiki format with dated verification pass."
+  },
+  {
+    "source_id": "src-foodnetwork-pourover",
+    "source_name": "How to Make Pour Over Coffee",
+    "publisher": "Food Network",
+    "source_url": "https://www.foodnetwork.com/how-to/packages/food-network-essentials/how-to-make-pour-over-coffee",
+    "source_type": "Other",
+    "publication_date": "2024-02-06",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "pour over brewing",
+      "brew ratio",
+      "bloom"
+    ],
+    "reliability_notes": "Mainstream food media brewing guide; used only for commonly cited ratio ranges (1:15-1:17) and bloom timing, not for scientific claims."
+  },
+  {
+    "source_id": "src-honest-grind-chart",
+    "source_name": "Coffee Grind Size Chart",
+    "publisher": "Honest Coffee Guide",
+    "source_url": "https://honestcoffeeguide.com/coffee-grind-size-chart/",
+    "source_type": "Coffee Professional",
+    "publication_date": "2019-05-14",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "grind size",
+      "micron ranges",
+      "espresso",
+      "pour over",
+      "French press"
+    ],
+    "reliability_notes": "Independent coffee education site; grind ranges based on hands-on research across 200+ grinders; updated Nov 2025."
+  },
+  {
+    "source_id": "src-prima-grind-guide",
+    "source_name": "Hand Grinder Grind Size Guide",
+    "publisher": "Prima Coffee",
+    "source_url": "https://prima-coffee.com/hand-grinder-grind-size-guide",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "grind size",
+      "dose adjustment",
+      "pour over",
+      "immersion brewing"
+    ],
+    "reliability_notes": "Specialty coffee retailer education guide; practical dose/grind relationships across brewers."
+  },
+  {
+    "source_id": "src-batali-2020-temperature",
+    "source_name": "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee",
+    "publisher": "Scientific Reports (via PubMed Central)",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7536440",
+    "source_type": "Academic Research",
+    "publication_date": "2020-10-05",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brew temperature",
+      "sensory profile",
+      "TDS",
+      "extraction yield",
+      "SCA brewing standards"
+    ],
+    "reliability_notes": "Peer-reviewed study by Batali, Ristenpart, and Guinard (UC Davis); documents the SCA 92-96C handbook range and tests 87/90/93C brews at fixed TDS and extraction."
+  },
+  {
+    "source_id": "src-pdg-water-2022",
+    "source_name": "How can you make water perfect for brewing coffee?",
+    "publisher": "Perfect Daily Grind",
+    "source_url": "https://perfectdailygrind.com/2022/04/perfecting-water-for-brewing-coffee/",
+    "source_type": "Coffee Professional",
+    "publication_date": "2022-04-19",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brew water",
+      "water temperature",
+      "water hardness",
+      "filtration"
+    ],
+    "reliability_notes": "Established specialty coffee publication interviewing named industry experts (Jennifer Yeatts, Maxwell Colonna-Dashwood)."
+  },
+  {
+    "source_id": "src-nca-processes",
+    "source_name": "Coffee Processing Methods",
+    "publisher": "National Coffee Association (About Coffee)",
+    "source_url": "https://www.aboutcoffee.org/beans/processes/",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "washed process",
+      "natural process",
+      "honey process",
+      "fermentation",
+      "drying"
+    ],
+    "reliability_notes": "US coffee industry trade association consumer-education page; process steps and moisture targets consistent with other industry sources."
+  },
+  {
+    "source_id": "src-sca-green-training",
+    "source_name": "Green Coffee Foundation Module - Course Notes",
+    "publisher": "Specialty Coffee Association (SCA Training)",
+    "source_url": "https://sca.training/howtocoffee/2018/7/21/green-coffee-foundation-module-posted",
+    "source_type": "Industry Organization",
+    "publication_date": "2018-08-03",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "green coffee",
+      "washed process",
+      "natural process",
+      "processing sensory differences"
+    ],
+    "reliability_notes": "Official SCA training curriculum notes; documents the industry's standard framing of washed vs natural sensory profiles."
+  },
+  {
+    "source_id": "src-coffeeinsurrection-processing",
+    "source_name": "Coffee Processing Methods: Washed, Natural and Honey Explained",
+    "publisher": "Coffee Insurrection",
+    "source_url": "https://www.coffeeinsurrection.com/learn/basics/coffee-processing-methods/",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "washed",
+      "natural",
+      "honey",
+      "anaerobic processing",
+      "flavor profiles"
+    ],
+    "reliability_notes": "Specialty coffee education site; used for the processing methods overview table and anaerobic description."
+  },
+  {
+    "source_id": "src-sca-water-acidity",
+    "source_name": "Water and Coffee Acidity: How to Adapt Your Water for Different Extraction Methods | 25 Magazine, Issue 9",
+    "publisher": "Specialty Coffee Association",
+    "source_url": "https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9-pxjby",
+    "source_type": "Industry Organization",
+    "publication_date": "2019-05-25",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "water alkalinity",
+      "pH",
+      "brew ratio",
+      "espresso water",
+      "filter water"
+    ],
+    "reliability_notes": "SCA magazine article by Marco Wellinger (ZHAW coffee research center); alkalinity-vs-pH argument and ratio-dependent water advice."
+  },
+  {
+    "source_id": "src-tww-sca-water",
+    "source_name": "What is SCA Water Standard? Complete Guide to Coffee Brewing Water Quality",
+    "publisher": "Third Wave Water",
+    "source_url": "https://thirdwavewater.eu/blogs/news/what-is-sca-water-standard-complete-guide-to-coffee-brewing-water-quality",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": "2025-11-19",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "SCA water standard",
+      "TDS",
+      "hardness",
+      "alkalinity",
+      "pH",
+      "chlorine"
+    ],
+    "reliability_notes": "Water-treatment manufacturer summarizing published SCA water parameters (75-250 ppm TDS, pH ~7, alkalinity 40-70 ppm); commercial interest disclosed by nature of publisher; figures cross-checked against SCA-affiliated sources."
+  },
+  {
+    "source_id": "src-starbucks-pourover",
+    "source_name": "How to Make Pour-Over Coffee",
+    "publisher": "Starbucks Coffee At Home",
+    "source_url": "https://athome.starbucks.com/brewing-guide/how-make-pour-over-coffee",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "pour over",
+      "bloom",
+      "coffee dose"
+    ],
+    "reliability_notes": "Major roaster's consumer brewing guide; bloom timing of 15-30 seconds used as one of several published references."
+  },
+  {
+    "source_id": "src-altonbrown-pourover",
+    "source_name": "Perfect Pour Over Coffee",
+    "publisher": "Alton Brown",
+    "source_url": "https://altonbrown.com/recipes/perfect-pour-over-coffee",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "pour over",
+      "bloom",
+      "brew ratio"
+    ],
+    "reliability_notes": "Food science communicator's tested recipe; 45-second bloom with 60 g water used as one published reference point."
+  },
+  {
+    "source_id": "src-sca-fresh-coffee",
+    "source_name": "Coffee Decoded: What is \"freshly roasted\" coffee?",
+    "publisher": "Specialty Coffee Association",
+    "source_url": "https://sca.coffee/sca-news/coffee-decoded-9-fresh-coffee",
+    "source_type": "Industry Organization",
+    "publication_date": "2026-07-28",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee freshness",
+      "degassing",
+      "CO2",
+      "staling",
+      "ground coffee"
+    ],
+    "reliability_notes": "SCA science column by Peter Giuliano citing ZHAW degassing research and the SCA Coffee Freshness Handbook; basis for the ~3-week whole-bean and ~1-hour ground freshness framing."
+  },
+  {
+    "source_id": "src-seriouseats-storage",
+    "source_name": "I Asked Coffee Experts How to Keep Beans Fresh - They All Said the Same Thing",
+    "publisher": "Serious Eats",
+    "source_url": "https://www.seriouseats.com/best-way-to-store-coffee-12001722",
+    "source_type": "Other",
+    "publication_date": "2026-06-18",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee storage",
+      "staling",
+      "oxidation",
+      "freezing",
+      "one-way valve bags"
+    ],
+    "reliability_notes": "Food publication summarizing the SCA Coffee Freshness Handbook with named expert interviews (James Hoffmann, Trish Rothgeb); storage claims cross-checked against SCA freshness material."
+  },
+  {
+    "source_id": "src-peets-freshness",
+    "source_name": "The Coffee Freshness Handbook: Everything You Need to Know",
+    "publisher": "Peet's Coffee",
+    "source_url": "https://www.peets.com/blogs/peets/coffee-freshness-handbook",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee freshness",
+      "storage do's and don'ts",
+      "oxidation",
+      "degassing"
+    ],
+    "reliability_notes": "Major roaster's consumer education page; storage guidance (airtight, cool, dark; no fridge) consistent with SCA freshness material."
+  },
+  {
+    "source_id": "src-beanbox-label",
+    "source_name": "How to Read a Specialty Coffee Bag Label",
+    "publisher": "Bean Box",
+    "source_url": "https://beanbox.com/blog/read-coffee-bag",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee label",
+      "roast date",
+      "origin",
+      "process",
+      "variety",
+      "altitude",
+      "certifications"
+    ],
+    "reliability_notes": "Specialty coffee retailer's label guide; field-by-field breakdown cross-checked against roaster guides (Tapestry, Perfect Daily Grind references it cites)."
+  },
+  {
+    "source_id": "src-tapestry-label",
+    "source_name": "How to Read a Coffee Bag Label: Origin, Process & Roast Date",
+    "publisher": "Tapestry Coffee",
+    "source_url": "https://tapestrycoffeemn.com/blogs/news/decoding-your-coffee-bag-a-guide-to-understanding-labels",
+    "source_type": "Coffee Professional",
+    "publication_date": "2023-12-18",
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "coffee label",
+      "origin",
+      "process",
+      "variety",
+      "altitude",
+      "roast level",
+      "tasting notes"
+    ],
+    "reliability_notes": "Small-batch roaster's own label explainer; origin flavor profiles and altitude framing consistent with industry references."
+  }
+]

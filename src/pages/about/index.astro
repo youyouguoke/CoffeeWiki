@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="About CoffeeWiki"
+  description="What CoffeeWiki is, who it serves, how information is researched and verified, and how to request a correction."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-xl">About CoffeeWiki</h1>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">What CoffeeWiki is</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75] mb-space-md">
+        CoffeeWiki is a coffee reference and brewing utility platform. It combines practical brewing tools, source-attributed recipes, a structured coffee database, and educational guides in one place.
+      </p>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        It is not an online coffee shop, a subscription service, or a generic coffee blog. The goal is to help you move from guessing to understanding: calculate your brewing parameters, follow recipes you can trace to their source, and look up coffee knowledge that shows its evidence.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Who it serves</h2>
+      <ul class="space-y-space-sm font-body-md text-body-md text-on-surface-variant leading-[1.75] list-none">
+        <li class="flex gap-space-sm"><span class="material-symbols-outlined text-[20px] text-caramel shrink-0 mt-0.5">home</span>Home brewers calculating doses, ratios, and timings for pour over, immersion, and espresso.</li>
+        <li class="flex gap-space-sm"><span class="material-symbols-outlined text-[20px] text-caramel shrink-0 mt-0.5">travel_explore</span>Coffee enthusiasts exploring origins, varieties, processing methods, and flavor terminology.</li>
+        <li class="flex gap-space-sm"><span class="material-symbols-outlined text-[20px] text-caramel shrink-0 mt-0.5">school</span>Beginners looking for practical, plainly explained fundamentals without gatekeeping.</li>
+      </ul>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">How information is researched</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75] mb-space-md">
+        Every factual entry in the database and every recipe is tied to named sources in a central source registry. Sources are fetched and checked before publication; a URL we could not retrieve is never cited. Entries carry a visible verification status — Verified, Needs Review, or To Verify — and unknown values are labeled Not Specified rather than guessed.
+      </p>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Recipes name their original author or publisher. When we adapt a published recipe, the adaptation is disclosed. We do not copy copyrighted recipe text, photographs, or proprietary taxonomies.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Corrections</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Found an error? Corrections are part of the editorial workflow: we re-check the original sources, fix the record, update its last-verified date, and review related entries. Write to us at <a id="contact" href="mailto:hello@coffeewiki.org" class="text-secondary hover:text-primary-container underline">hello@coffeewiki.org</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Keep exploring</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/about/editorial-standards/" class="btn-secondary">Editorial Standards</a>
+        <a href="/tools/" class="btn-secondary">Coffee Tools</a>
+        <a href="/coffee-database/" class="btn-secondary">Coffee Database</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

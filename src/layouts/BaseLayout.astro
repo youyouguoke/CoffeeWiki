@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  jsonLd?: object | object[];
+  ogType?: string;
+}
+const { title, description, canonical, jsonLd, ogType = 'website' } = Astro.props;
+const site = Astro.site ?? new URL('https://coffeewiki.org');
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
+const fullTitle = title === 'CoffeeWiki' ? title : `${title} — CoffeeWiki`;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232B1D16'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23D9B98C'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <Header currentPath={Astro.url.pathname} />
+    <main class="w-full pt-16 min-h-[calc(100vh-16rem)]">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,558 @@
+[
+  {
+    "id": "origin-ethiopia",
+    "entity_type": "origin",
+    "slug": "ethiopia",
+    "name": "Ethiopia",
+    "description": "Ethiopia is the country within whose highlands Coffea arabica occurs naturally, alongside South Sudan and northern Kenya. It is Africa's top coffee producer and the world's fifth largest, with 496,200 tonnes produced in 2022, and over 4 million small-scale farmers grow coffee there. Ethiopian production is traditionally grouped into forest, garden and plantation coffees. The Ethiopia Commodity Exchange (ECX), established in 2008, centralized trading; reforms beginning in 2017 restored origin traceability for specialty lots.",
+    "aliases": [
+      "Birthplace of Arabica coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Native Coffea arabica range",
+        "value": "The highlands of southern Ethiopia (with South Sudan and northern Kenya) are within the native range of Coffea arabica.",
+        "source_ids": [
+          "src-wiki-ethiopia"
+        ]
+      },
+      {
+        "label": "Production volume (2022)",
+        "value": "496,200 tonnes in 2022; world's fifth largest producer and Africa's top producer.",
+        "source_ids": [
+          "src-wiki-ethiopia"
+        ]
+      },
+      {
+        "label": "Production categories",
+        "value": "Ethiopian coffees are divided into three main categories: forest coffees, garden coffees and plantation coffees.",
+        "source_ids": [
+          "src-wiki-ethiopia"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "ethiopian-landrace",
+        "note": "Ethiopia is the center of origin and genetic diversity of Coffea arabica."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "geisha",
+        "note": "The Geisha variety was originally collected in Ethiopia."
+      },
+      {
+        "type": "PROCESSED_BY",
+        "target_slug": "natural",
+        "note": "Most coffees produced in Ethiopia are dry (natural) processed, per the coffee production reference."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-ethiopia"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-colombia",
+    "entity_type": "origin",
+    "slug": "colombia",
+    "name": "Colombia",
+    "description": "Colombia produces an average of about 11.5 million bags of coffee per year, the third highest total in the world after Brazil and Vietnam, and the highest in terms of arabica. Coffee was present in the country by 1790, with the first commercial production exported from Cucuta in 1808. In 2011 UNESCO declared Colombia's Coffee Cultural Landscape a World Heritage Site, and in 2007 the European Union granted Colombian coffee protected designation of origin status. Most coffee is grown in the Colombian coffee growing axis.",
+    "aliases": [
+      "Colombian coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Average annual production",
+        "value": "About 11.5 million bags per year; third largest producer worldwide and the largest in terms of the arabica bean.",
+        "source_ids": [
+          "src-wiki-colombia"
+        ]
+      },
+      {
+        "label": "UNESCO recognition",
+        "value": "The 'Coffee Cultural Landscape' of Colombia was declared a World Heritage Site by UNESCO in 2011.",
+        "source_ids": [
+          "src-wiki-colombia"
+        ]
+      },
+      {
+        "label": "Protected designation",
+        "value": "In 2007 the European Union granted Colombian coffee protected designation of origin status.",
+        "source_ids": [
+          "src-wiki-colombia"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "caturra",
+        "note": "Caturra was thought to represent nearly half of Colombia's production before a 2008 renovation program, per World Coffee Research."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "brazil",
+        "note": "Colombia's average annual production is the third largest in the world, after Brazil and Vietnam."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-colombia"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-brazil",
+    "entity_type": "origin",
+    "slug": "brazil",
+    "name": "Brazil",
+    "description": "Brazil produces about a third of the world's coffee, making it by far the world's largest producer. Coffee plantations cover some 27,000 km2, mainly in the southeastern states of Minas Gerais, Sao Paulo and Espirito Santo. The first coffee bush in Brazil was planted in Para in 1727, and by the 1920s Brazil supplied about 80% of the world's coffee. Several widely grown varieties, including Mundo Novo, Caturra and Catuai, were discovered or developed there.",
+    "aliases": [
+      "Brazilian coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "World production share",
+        "value": "Brazil produces about a third of the world's coffee and is the world's largest producer.",
+        "source_ids": [
+          "src-wiki-brazil"
+        ]
+      },
+      {
+        "label": "Cultivation area and states",
+        "value": "Coffee plantations cover some 27,000 km2, mainly in Minas Gerais, Sao Paulo and Espirito Santo.",
+        "source_ids": [
+          "src-wiki-brazil"
+        ]
+      },
+      {
+        "label": "Introduction of coffee",
+        "value": "The first coffee bush in Brazil was planted by Francisco de Melo Palheta in Para in 1727.",
+        "source_ids": [
+          "src-wiki-brazil"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "mundo-novo",
+        "note": "Mundo Novo was discovered in Sao Paulo state, Brazil, in 1943."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "caturra",
+        "note": "Caturra was discovered in Minas Gerais, Brazil, between 1915 and 1918."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "catuai",
+        "note": "Catuai was created by the Instituto Agronomico in Campinas, Brazil."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-brazil"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-kenya",
+    "entity_type": "origin",
+    "slug": "kenya",
+    "name": "Kenya",
+    "description": "Kenya's coffee industry is noted for its cooperative system of production, processing, milling, marketing and auction. About 70% of Kenyan coffee is produced on small farms that control about 75% of the land under production, with an estimated 150,000 coffee farmers as of 2012. Coffee was introduced in 1893 by French Holy Ghost Fathers from Reunion Island, and the 1933 Coffee Act established the Kenyan Coffee Board. Production fell from about 130,000 tonnes in 1987/8 to 40,000 tonnes in 2011/12.",
+    "aliases": [
+      "Kenyan coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Smallholder share",
+        "value": "About 70% of Kenyan coffee is produced on small farms that control about 75% of the land under production.",
+        "source_ids": [
+          "src-wiki-kenya"
+        ]
+      },
+      {
+        "label": "Introduction of coffee",
+        "value": "Coffee was introduced to Kenya in 1893 by French Holy Ghost Fathers, who brought coffee trees from Reunion Island.",
+        "source_ids": [
+          "src-wiki-kenya"
+        ]
+      },
+      {
+        "label": "Production decline",
+        "value": "Production fell from about 130,000 tonnes in 1987/8 to 40,000 tonnes in 2011/12.",
+        "source_ids": [
+          "src-wiki-kenya"
+        ]
+      },
+      {
+        "label": "Cup character",
+        "value": "Kenyan coffee is classified as a 'Colombia Mild' type, characterized by intense flavor, full body and aroma, which may include notes of cocoa.",
+        "source_ids": [
+          "src-wiki-kenya"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "sl28",
+        "note": "SL28 is found commonly in Kenya, per World Coffee Research."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "sl34",
+        "note": "SL34 is found mostly in Kenya, per World Coffee Research."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "chocolate",
+        "note": "Kenyan coffee aroma may include notes of cocoa."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-kenya"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-guatemala",
+    "entity_type": "origin",
+    "slug": "guatemala",
+    "name": "Guatemala",
+    "description": "Coffee production began to develop in Guatemala in the 1850s, and coffee is an important element of the country's economy. Guatemala was Central America's top coffee producer for most of the 20th and early 21st century, until being overtaken by Honduras in 2011. Most plantations are situated at 500 to 1,500 meters above sea level, with 16 to 32 °C considered the most suitable temperature range.",
+    "aliases": [
+      "Guatemalan coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Development period",
+        "value": "Coffee production began to develop in Guatemala in the 1850s.",
+        "source_ids": [
+          "src-wiki-guatemala"
+        ]
+      },
+      {
+        "label": "Regional ranking",
+        "value": "Guatemala was Central America's top producer for most of the 20th century until overtaken by Honduras in 2011.",
+        "source_ids": [
+          "src-wiki-guatemala"
+        ]
+      },
+      {
+        "label": "Growing altitudes",
+        "value": "Plantations are mostly situated at 500-1,500 m above sea level; 16-32 °C is considered the most suitable temperature.",
+        "source_ids": [
+          "src-wiki-guatemala"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "bourbon",
+        "note": "Bourbon itself is still cultivated in Guatemala, per World Coffee Research."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "caturra",
+        "note": "Caturra was introduced to Guatemala in the 1940s."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "catuai",
+        "note": "Catuai was introduced to Guatemala in 1970; about 20% of the country's production is Catuai, per World Coffee Research."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "honduras",
+        "note": "Honduras overtook Guatemala as Central America's top coffee producer in 2011."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-guatemala"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-costa-rica",
+    "entity_type": "origin",
+    "slug": "costa-rica",
+    "name": "Costa Rica",
+    "description": "Coffee production in Costa Rica began in 1779 in the Meseta Central, which had ideal soil and climate conditions for coffee plantations. As a small country, Costa Rica now provides under 1% of the world's coffee production; in 2006 coffee was the country's number three export. Eight growing regions are recognized, and the finest coffee is typically grown at altitudes of 1,200 to 1,700 meters. Processing plants where coffee is washed and depulped are called beneficios.",
+    "aliases": [
+      "Costa Rican coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Start of production",
+        "value": "Coffee production in Costa Rica began in 1779 in the Meseta Central.",
+        "source_ids": [
+          "src-wiki-costa-rica"
+        ]
+      },
+      {
+        "label": "World production share",
+        "value": "Costa Rica now provides under 1% of the world's coffee production.",
+        "source_ids": [
+          "src-wiki-costa-rica"
+        ]
+      },
+      {
+        "label": "Fine-coffee altitudes",
+        "value": "The finest coffee is typically grown at altitudes of 1,200 to 1,700 meters.",
+        "source_ids": [
+          "src-wiki-costa-rica"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "catuai",
+        "note": "Catuai was introduced to Costa Rica in 1985, per World Coffee Research."
+      },
+      {
+        "type": "PROCESSED_BY",
+        "target_slug": "washed",
+        "note": "Costa Rican coffee is transported to beneficios to be washed and depulped."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-costa-rica"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-indonesia",
+    "entity_type": "origin",
+    "slug": "indonesia",
+    "name": "Indonesia",
+    "description": "Indonesia is geographically and climatologically well suited for coffee, with more than 90% of its coffee grown by smallholders on farms averaging around one hectare. Sumatra is the largest producing island: Lampung, South Sumatra and Bengkulu together account for about 50% of national coffee production and up to 75% of Robusta production. Indonesian coffee is known for the giling basah (wet-hulled) processing technique, which gives Sumatran green coffee a distinctive bluish color. Java's arabica production is centered on the Ijen Plateau at over 1,400 meters, largely on estates built by the Dutch in the 18th century.",
+    "aliases": [
+      "Sumatra coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Smallholder structure",
+        "value": "More than 90% of Indonesia's coffee is grown by smallholders on farms averaging around one hectare.",
+        "source_ids": [
+          "src-wiki-indonesia"
+        ]
+      },
+      {
+        "label": "Sumatra's production role",
+        "value": "Lampung, South Sumatra and Bengkulu account for about 50% of total national coffee production and up to 75% of Robusta production.",
+        "source_ids": [
+          "src-wiki-indonesia"
+        ]
+      },
+      {
+        "label": "Distinctive processing",
+        "value": "Sumatran coffees are processed with the unique 'giling basah' (wet hulling) technique, to which the bluish color of green beans is attributed.",
+        "source_ids": [
+          "src-wiki-indonesia"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "PROCESSED_BY",
+        "target_slug": "wet-hulled",
+        "note": "Wet hulling (giling basah) is characteristic of smallholder coffee in Sumatra, Sulawesi, Flores and Papua."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-indonesia"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-panama",
+    "entity_type": "origin",
+    "slug": "panama",
+    "name": "Panama",
+    "description": "Coffee production in Panama was occurring in the Boquete Valley by the early 20th century, and the International Coffee Organization groups Panamanian coffee as mild arabica. The best quality coffee in Panama is grown in Boquete, in Chiriqui province. According to FAO statistics cited for 2013, production was 10,100 tonnes on 22,400 hectares — about 0.1% of world production. Despite its small volume, Panama is internationally renowned for the Geisha variety.",
+    "aliases": [
+      "Panamanian coffee",
+      "Boquete coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "ICO classification",
+        "value": "The International Coffee Organization groups the arabica variety grown in Panama as mild arabica.",
+        "source_ids": [
+          "src-wiki-panama"
+        ]
+      },
+      {
+        "label": "Quality region",
+        "value": "The best quality coffee in Panama is grown in Boquete.",
+        "source_ids": [
+          "src-wiki-panama"
+        ]
+      },
+      {
+        "label": "Production volume (2013)",
+        "value": "10,100 tonnes grown on 22,400 hectares in 2013, about 0.1% of world production, per FAO statistics cited in the reference.",
+        "source_ids": [
+          "src-wiki-panama"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "geisha",
+        "note": "Panamanian Geisha, descended from accession T2722, is distinct and uniform per World Coffee Research genetic analysis."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-panama"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-honduras",
+    "entity_type": "origin",
+    "slug": "honduras",
+    "name": "Honduras",
+    "description": "Coffee production in Honduras is important to the Honduran economy, and in 2011 the country became Central America's top producer of coffee. The soil, climate and conditions are comparable to those of Guatemala, Nicaragua and Costa Rica, but a historical lack of transportation limited exports in the early industry. Today Honduras is one of the world's significant arabica origins.",
+    "aliases": [
+      "Honduran coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Regional ranking",
+        "value": "In 2011 Honduras became Central America's top producer of coffee.",
+        "source_ids": [
+          "src-wiki-honduras"
+        ]
+      },
+      {
+        "label": "Growing conditions",
+        "value": "The soil, climate and conditions in Honduras are the same as those of Guatemala, Nicaragua and Costa Rica.",
+        "source_ids": [
+          "src-wiki-honduras"
+        ]
+      },
+      {
+        "label": "Historical constraint",
+        "value": "A lack of means of transportation and facilities for shipment to the coast long limited Honduran coffee exports.",
+        "source_ids": [
+          "src-wiki-honduras"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "catuai",
+        "note": "Catuai was introduced to Honduras in 1979 and released commercially in 1983, per World Coffee Research."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "guatemala",
+        "note": "Honduras overtook Guatemala as Central America's top coffee producer in 2011."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-honduras"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "origin-tanzania",
+    "entity_type": "origin",
+    "slug": "tanzania",
+    "name": "Tanzania",
+    "description": "Coffee is Tanzania's largest export crop, with annual production averaging between 30,000 and 40,000 metric tons, of which approximately 70% is arabica and 30% robusta. Coffee was introduced to the region from Ethiopia in the 16th century; the Haya tribe of the Kagera region boiled and steamed the beans with herbs as a stimulant rather than brewing them. More than 90% of output originates from small farmers. In Japan, Tanzanian coffee has maintained the 'Kilimanjaro coffee' label since the All Japan Fair Trade Council's 1991 decision.",
+    "aliases": [
+      "Kilimanjaro coffee",
+      "Tanzanian coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Production volume and species",
+        "value": "Production averages 30,000-40,000 metric tons annually, approximately 70% arabica and 30% robusta.",
+        "source_ids": [
+          "src-wiki-tanzania"
+        ]
+      },
+      {
+        "label": "Introduction",
+        "value": "Coffee was introduced into the Tanzanian region from Ethiopia in the 16th century.",
+        "source_ids": [
+          "src-wiki-tanzania"
+        ]
+      },
+      {
+        "label": "Smallholder share",
+        "value": "More than 90% of the country's coffee output originates from small farmers.",
+        "source_ids": [
+          "src-wiki-tanzania"
+        ]
+      },
+      {
+        "label": "Kilimanjaro coffee label",
+        "value": "Since 1991, the All Japan Fair Trade Council has allowed all Tanzanian coffee to retain the 'Kilimanjaro coffee' label regardless of region.",
+        "source_ids": [
+          "src-wiki-tanzania"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "kenya",
+        "note": "Both are East African arabica-producing origins around the Lake Victoria basin; coffee reached Tanzania from Ethiopia in the 16th century."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-tanzania"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

@@ -1,0 +1,80 @@
+---
+const cols = [
+  {
+    title: 'Tools',
+    links: [
+      { label: 'Coffee Calculator', href: '/tools/coffee-calculator/' },
+      { label: 'Brew Timer', href: '/tools/brew-timer/' },
+      { label: 'Coffee Cost Calculator', href: '/tools/coffee-cost-calculator/' },
+    ],
+  },
+  {
+    title: 'Recipes',
+    links: [
+      { label: 'Pour Over', href: '/recipes/#pour-over' },
+      { label: 'French Press', href: '/recipes/#french-press' },
+      { label: 'AeroPress', href: '/recipes/#aeropress' },
+      { label: 'Espresso', href: '/recipes/#espresso' },
+      { label: 'Cold Brew', href: '/recipes/#cold-brew' },
+    ],
+  },
+  {
+    title: 'Coffee Database',
+    links: [
+      { label: 'Origins', href: '/coffee-database/origins/' },
+      { label: 'Varieties', href: '/coffee-database/varieties/' },
+      { label: 'Processing Methods', href: '/coffee-database/processing-methods/' },
+      { label: 'Flavors', href: '/coffee-database/flavors/' },
+      { label: 'Brewing', href: '/coffee-database/brewing/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Editorial Standards', href: '/about/editorial-standards/' },
+      { label: 'Contact', href: '/about/#contact' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/privacy/' },
+      { label: 'Terms of Use', href: '/terms/' },
+      { label: 'Cookie Policy', href: '/cookies/' },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+<footer class="bg-primary-container text-oat-milk">
+  <div class="max-w-[1280px] mx-auto px-margin py-space-xl grid gap-space-lg sm:grid-cols-2 lg:grid-cols-6">
+    <div class="lg:col-span-1">
+      <div class="flex items-center gap-space-sm">
+        <div class="w-7 h-7 rounded-lg bg-oat-milk/10 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px] text-crema">grain</span>
+        </div>
+        <span class="font-headline-sm text-headline-sm tracking-tight">CoffeeWiki</span>
+      </div>
+      <p class="mt-space-md font-body-sm text-body-sm text-oat-milk/70 leading-relaxed">
+        The coffee reference &amp; brewing workspace. Practical tools, reliable recipes, and structured coffee knowledge.
+      </p>
+    </div>
+    {cols.map((col) => (
+      <nav aria-label={col.title}>
+        <p class="font-label-caps text-label-caps uppercase tracking-wider text-crema/80">{col.title}</p>
+        <ul class="mt-space-sm space-y-2 font-body-sm text-body-sm">
+          {col.links.map((l) => (
+            <li><a href={l.href} class="text-oat-milk/70 hover:text-surface-bright transition-colors">{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="border-t border-oat-milk/15">
+    <div class="max-w-[1280px] mx-auto px-margin py-space-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-body-sm text-body-sm text-oat-milk/50">
+      <p>© {year} CoffeeWiki. Brew better coffee. Understand every detail.</p>
+      <p>Brewing parameters are general guidance — adjust to taste.</p>
+    </div>
+  </div>
+</footer>

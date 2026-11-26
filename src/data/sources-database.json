@@ -1,0 +1,626 @@
+[
+  {
+    "source_id": "src-wcr-bourbon",
+    "source_name": "Coffee Varieties Catalog: Bourbon",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/bourbon",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "bourbon",
+      "agronomy"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-typica",
+    "source_name": "Coffee Varieties Catalog: Typica",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/typica",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "typica",
+      "agronomy"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-sl28",
+    "source_name": "Coffee Varieties Catalog: SL28",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/sl28",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "sl28",
+      "kenya"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-sl34",
+    "source_name": "Coffee Varieties Catalog: SL34",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/sl34",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "sl34",
+      "kenya"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-caturra",
+    "source_name": "Coffee Varieties Catalog: Caturra",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/caturra",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "caturra",
+      "bourbon"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-catuai",
+    "source_name": "Coffee Varieties Catalog: Catuai",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/catuai",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "catuai",
+      "breeding"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-mundo-novo",
+    "source_name": "Coffee Varieties Catalog: Mundo Novo",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/mundo-novo",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "mundo-novo",
+      "brazil"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-pacamara",
+    "source_name": "Coffee Varieties Catalog: Pacamara",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/pacamara",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "pacamara",
+      "el-salvador"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-geisha",
+    "source_name": "Coffee Varieties Catalog: Geisha (Panama)",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/varieties/geisha-panama",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "variety",
+      "geisha",
+      "panama",
+      "ethiopia"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's official variety catalog entry."
+  },
+  {
+    "source_id": "src-wcr-arabica",
+    "source_name": "Coffee Varieties Catalog: Arabica overview",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/arabica",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "arabica",
+      "botany",
+      "ethiopia",
+      "varieties"
+    ],
+    "reliability_notes": "Non-profit coffee R&D organization's catalog overview page."
+  },
+  {
+    "source_id": "src-wcr-sensory-lexicon",
+    "source_name": "WCR Sensory Lexicon",
+    "publisher": "World Coffee Research",
+    "source_url": "https://worldcoffeeresearch.org/resources/sensory-lexicon",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "sensory",
+      "flavor",
+      "lexicon"
+    ],
+    "reliability_notes": "Research lexicon created at the Sensory Analysis Center at Kansas State University; 110 flavor, aroma and texture attributes."
+  },
+  {
+    "source_id": "src-wiki-ethiopia",
+    "source_name": "Coffee production in Ethiopia",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Ethiopia",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "ethiopia",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history; figures as stated in the article with their own citations."
+  },
+  {
+    "source_id": "src-wiki-colombia",
+    "source_name": "Coffee production in Colombia",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Colombia",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "colombia",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-brazil",
+    "source_name": "Coffee production in Brazil",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Brazil",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "brazil",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-kenya",
+    "source_name": "Coffee production in Kenya",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Kenya",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "kenya",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-guatemala",
+    "source_name": "Coffee production in Guatemala",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Guatemala",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "guatemala",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-costa-rica",
+    "source_name": "Coffee production in Costa Rica",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Costa_Rica",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "costa-rica",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-indonesia",
+    "source_name": "Coffee production in Indonesia",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "indonesia",
+      "sumatra",
+      "processing"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography, regions and processing."
+  },
+  {
+    "source_id": "src-wiki-panama",
+    "source_name": "Coffee production in Panama",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Panama",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "panama",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production; FAO figures as cited in the article."
+  },
+  {
+    "source_id": "src-wiki-honduras",
+    "source_name": "Coffee production in Honduras",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Honduras",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "honduras",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-tanzania",
+    "source_name": "Coffee production in Tanzania",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Tanzania",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "origin",
+      "tanzania",
+      "production"
+    ],
+    "reliability_notes": "Encyclopedic reference for geography and production history."
+  },
+  {
+    "source_id": "src-wiki-coffee-production",
+    "source_name": "Coffee production (processing methods)",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_production",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "washed",
+      "natural",
+      "honey",
+      "wet-hulled"
+    ],
+    "reliability_notes": "Encyclopedic reference covering wet, dry, semi-dry and wet-hulled processing."
+  },
+  {
+    "source_id": "src-wiki-carbonic-maceration",
+    "source_name": "Carbonic maceration",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Carbonic_maceration",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "carbonic-maceration",
+      "fermentation"
+    ],
+    "reliability_notes": "Encyclopedic reference; includes a coffee-processing section."
+  },
+  {
+    "source_id": "src-pdg-experimental-processing",
+    "source_name": "Exploring trends in experimental coffee processing",
+    "publisher": "Perfect Daily Grind",
+    "source_url": "https://perfectdailygrind.com/2022/10/exploring-trends-in-experimental-coffee-processing/",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "processing",
+      "anaerobic",
+      "carbonic-maceration",
+      "honey",
+      "fermentation"
+    ],
+    "reliability_notes": "Specialty coffee trade publication; quotes coffee professionals; sponsored content noted by the publisher."
+  },
+  {
+    "source_id": "src-wiki-french-press",
+    "source_name": "French press",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/French_press",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "french-press",
+      "equipment"
+    ],
+    "reliability_notes": "Encyclopedic reference for the brewer's design and history."
+  },
+  {
+    "source_id": "src-wiki-espresso",
+    "source_name": "Espresso",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Espresso",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "espresso"
+    ],
+    "reliability_notes": "Encyclopedic reference for espresso preparation and history."
+  },
+  {
+    "source_id": "src-wiki-espresso-machine",
+    "source_name": "Espresso machine",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Espresso_machine",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "equipment",
+      "espresso-machine",
+      "history"
+    ],
+    "reliability_notes": "Encyclopedic reference for machine types, parts and history."
+  },
+  {
+    "source_id": "src-wiki-cold-brew",
+    "source_name": "Cold brew",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Cold_brew",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "cold-brew"
+    ],
+    "reliability_notes": "Encyclopedic reference for cold extraction parameters."
+  },
+  {
+    "source_id": "src-wiki-chemex",
+    "source_name": "Chemex Coffeemaker",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Chemex",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "chemex",
+      "equipment"
+    ],
+    "reliability_notes": "Encyclopedic reference for the brewer's design, filters and history."
+  },
+  {
+    "source_id": "src-wiki-pour-over",
+    "source_name": "Pour-over coffee",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Pour-over_coffee",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "pour-over",
+      "v60",
+      "equipment"
+    ],
+    "reliability_notes": "Encyclopedic reference for drip/pour-over brewing and equipment."
+  },
+  {
+    "source_id": "src-wiki-moka-pot",
+    "source_name": "Moka pot",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Moka_pot",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "moka-pot",
+      "equipment"
+    ],
+    "reliability_notes": "Encyclopedic reference for the moka pot's mechanism and history."
+  },
+  {
+    "source_id": "src-wiki-aeropress",
+    "source_name": "AeroPress",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/AeroPress",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "brewing",
+      "aeropress",
+      "equipment"
+    ],
+    "reliability_notes": "Encyclopedic reference for the brewer's design and history."
+  },
+  {
+    "source_id": "src-wiki-burr-mill",
+    "source_name": "Burr mill",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Burr_mill",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "equipment",
+      "grinder",
+      "burr-mill"
+    ],
+    "reliability_notes": "Encyclopedic reference for burr grinding principles."
+  },
+  {
+    "source_id": "src-wiki-coffee-cupping",
+    "source_name": "Coffee cupping",
+    "publisher": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Coffee_cupping",
+    "source_type": "Other",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "sensory",
+      "cupping",
+      "flavor-descriptors"
+    ],
+    "reliability_notes": "Encyclopedic reference listing traditional cupping aroma descriptors."
+  },
+  {
+    "source_id": "src-aeropress-com",
+    "source_name": "AeroPress official site",
+    "publisher": "AeroPress, Inc.",
+    "source_url": "https://aeropress.com/",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "aeropress",
+      "brewing",
+      "equipment"
+    ],
+    "reliability_notes": "Manufacturer's own product description; marketing framing, used for design and usage claims."
+  },
+  {
+    "source_id": "src-chemex-official",
+    "source_name": "CHEMEX official store",
+    "publisher": "Chemex Corporation",
+    "source_url": "https://www.chemexcoffeemaker.com/",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "chemex",
+      "brewing",
+      "filters",
+      "equipment"
+    ],
+    "reliability_notes": "Manufacturer's official store; used for materials and filter claims."
+  },
+  {
+    "source_id": "src-fellow-stagg-ekg",
+    "source_name": "Stagg EKG Electric Kettle product page",
+    "publisher": "Fellow Products",
+    "source_url": "https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "kettle",
+      "gooseneck",
+      "pour-over",
+      "equipment"
+    ],
+    "reliability_notes": "Manufacturer product page with specifications."
+  },
+  {
+    "source_id": "src-bialetti-official",
+    "source_name": "Bialetti official store",
+    "publisher": "Bialetti",
+    "source_url": "https://www.bialetti.com/us_en",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "moka-pot",
+      "equipment",
+      "history"
+    ],
+    "reliability_notes": "Manufacturer's official store; company heritage claims."
+  },
+  {
+    "source_id": "src-baratza-official",
+    "source_name": "Baratza official site",
+    "publisher": "Baratza LLC",
+    "source_url": "https://baratza.com/",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "grinder",
+      "burr-grinder",
+      "equipment"
+    ],
+    "reliability_notes": "Manufacturer's official site; used for product-line positioning claims."
+  },
+  {
+    "source_id": "src-acaia-official",
+    "source_name": "Acaia official site",
+    "publisher": "Acaia Corporation",
+    "source_url": "https://acaia.co/",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "scale",
+      "equipment",
+      "brewing"
+    ],
+    "reliability_notes": "Manufacturer's official site; used for product-category claims."
+  },
+  {
+    "source_id": "src-kalita-drippers",
+    "source_name": "Kalita coffee dripper product line",
+    "publisher": "Kalita Co., Ltd.",
+    "source_url": "https://www.kalita.co.jp/products/dripper/",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": [
+      "kalita",
+      "dripper",
+      "equipment",
+      "pour-over"
+    ],
+    "reliability_notes": "Manufacturer product page (Japanese); describes the three-hole 'Kalita style' dripper structure."
+  }
+]

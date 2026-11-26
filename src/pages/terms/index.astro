@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+const updated = '2026-11-26';
+---
+<BaseLayout title="Terms of Use" description="CoffeeWiki terms of use: informational content, no professional advice, intellectual property, and liability.">
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Terms of Use</h1>
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">Last updated: {updated}</p>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">The service</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        CoffeeWiki provides coffee brewing tools, recipes, and reference information for personal, non-commercial use. By using the site you agree to these terms.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Informational content</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Brewing parameters, ratios, and recipes are general guidance, not professional instruction. Values labeled Not Specified or To Verify are not confirmed facts. Calculator results are mathematical computations from your inputs; brewing outcomes depend on many variables beyond our control. Use your judgment and adjust to taste.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Accuracy and verification</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        We work to keep information accurate and show verification status and sources on every entry. We do not warrant that all content is complete or error-free, and we may correct or update content at any time. If you spot an error, please tell us via the contact on our <a href="/about/" class="text-secondary hover:text-primary-container underline">About page</a>.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Intellectual property</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Site content is provided for personal use. Recipes credited to external authors remain the intellectual contribution of their original creators and are linked to their sources. Do not republish site content wholesale without permission.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Limitation of liability</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, CoffeeWiki is not liable for any damages arising from use of the site, including reliance on brewing parameters or calculator results.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Changes</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        We may update these terms; the current version is always on this page with its revision date.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import BrewTimer, { type TimerPreset } from '../../../components/tools/BrewTimer';
+import { recipes } from '../../../lib/data';
+
+// Timer presets come only from recipes that carry real stage timing (PRD 6.6).
+const presets: TimerPreset[] = [{ key: 'custom', label: 'Custom', stages: [{ name: 'Bloom', duration_s: 30 }] }];
+for (const r of recipes) {
+  const timed = r.steps.filter((s) => typeof s.time_s === 'number');
+  if (timed.length >= 2) {
+    const stages = timed.map((s, i) => {
+      const prev = i === 0 ? 0 : timed[i - 1].time_s!;
+      return {
+        name: s.title,
+        duration_s: Math.max(5, s.time_s! - prev),
+        ...(typeof s.water_ml === 'number' ? { water_ml: s.water_ml } : {}),
+      };
+    });
+    presets.push({ key: r.slug, label: r.title.length > 24 ? r.title.slice(0, 24) + '…' : r.title, stages });
+  }
+}
+---
+<BaseLayout
+  title="Brew Timer — Stage-Based Coffee Timer"
+  description="A step-by-step coffee brewing timer with custom or recipe-driven stages, pause and resume, completion states, and optional sound cues."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Brew Timer' }]} />
+  <section class="max-w-[920px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Tool</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Brew Timer</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+      A focused, stage-based timer. Edit stages freely, or start from a recipe that defines real stage timing.
+    </p>
+
+    <BrewTimer client:load presets={presets} />
+
+    <section class="mt-space-xl grid md:grid-cols-3 gap-gutter">
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">edit</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Editable stages</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Rename stages, set durations and optional cumulative water targets, add or remove stages.</p>
+      </div>
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">receipt_long</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Recipe presets</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Presets appear only when a published recipe defines real stage timing — never fabricated schedules.</p>
+      </div>
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">volume_up</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Optional sound</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">A soft cue marks stage changes and completion. Mute anytime — visual state changes always remain.</p>
+      </div>
+    </section>
+
+    <section class="mt-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/recipes/" class="chip hover:bg-surface-container-high transition-colors">Brewing recipes</a>
+        <a href="/tools/coffee-calculator/" class="chip hover:bg-surface-container-high transition-colors">Coffee Calculator</a>
+        <a href="/learn/how-to-bloom-coffee/" class="chip hover:bg-surface-container-high transition-colors">Guide: How to bloom coffee</a>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

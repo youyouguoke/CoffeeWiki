@@ -1,0 +1,566 @@
+[
+  {
+    "id": "recipe-hoffmann-ultimate-v60",
+    "slug": "hoffmann-ultimate-v60",
+    "title": "James Hoffmann's Ultimate V60 Technique",
+    "brewing_method": "v60",
+    "method_path": "pour-over/v60-hoffmann",
+    "short_description": "Hoffmann's default V60 method: a swirled bloom, two fast pours to 60% and 100% of the water, and a flat, even coffee bed at the end.",
+    "coffee_dose_g": 30,
+    "water_ml": 500,
+    "ratio": "1:16.7",
+    "water_temp_c": null,
+    "grind_size": "Medium-fine (finer end of medium)",
+    "total_brew_time_s": 210,
+    "equipment": [
+      "Hario V60 dripper",
+      "Paper filter",
+      "Gooseneck or standard kettle",
+      "Digital scale",
+      "Timer",
+      "Spoon",
+      "Mug or server"
+    ],
+    "steps": [
+      {
+        "title": "Prep the bed",
+        "instruction": "Rinse the paper filter with hot water and discard the rinse water. Add 30 g of ground coffee, then use a finger to form a small well in the centre of the grounds."
+      },
+      {
+        "title": "Bloom and swirl",
+        "instruction": "Start the timer and pour 60 g of water, wetting all the coffee. Pick up the V60 and swirl gently until the slurry looks evenly mixed, then let it bloom.",
+        "water_ml": 60,
+        "time_s": 0
+      },
+      {
+        "title": "First pour to 60%",
+        "instruction": "At 0:45, pour steadily until the scale reads 300 g total, aiming to finish this pour by 1:15.",
+        "water_ml": 300,
+        "time_s": 75
+      },
+      {
+        "title": "Second pour to 100%",
+        "instruction": "From 1:15, pour a little more slowly until the scale reads 500 g, completing the pour around 1:45.",
+        "water_ml": 500,
+        "time_s": 105
+      },
+      {
+        "title": "Stir and final swirl",
+        "instruction": "At 1:45, stir once clockwise and once anti-clockwise with a spoon to knock grounds off the filter walls, let the V60 drain briefly, then give it one final gentle swirl to keep the bed flat.",
+        "water_ml": 500,
+        "time_s": 105
+      },
+      {
+        "title": "Drawdown",
+        "instruction": "Let the water drain through the bed completely, aiming to finish by about 3:30. Remove the dripper and serve.",
+        "time_s": 210
+      }
+    ],
+    "adjustment": {
+      "sour": "Likely under-extracted: grind slightly finer or raise the water temperature.",
+      "bitter": "Likely over-extracted: grind slightly coarser or lower the water temperature.",
+      "weak": "Increase the dose or tighten the ratio (less water per gram of coffee); strengthen the pours to keep agitation consistent."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-hoffmann-ultimate-v60"
+    ],
+    "author_credit": "James Hoffmann",
+    "notes": "Hoffmann recommends a starting ratio of 60 g of coffee per litre of water (the 30 g to 500 g example used here) and says 55-70 g/L is a matter of preference. The video does not state a single brew temperature; use water just off the boil.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-hario-official-v60",
+    "slug": "hario-official-v60",
+    "title": "Hario Official Expert V60 Brew Guide",
+    "brewing_method": "v60",
+    "method_path": "pour-over/v60-hario",
+    "short_description": "Hario's own single-cup V60 recipe: 15 g of coffee, a 30-second bloom, and a slow circular pour to 250 g in about two and a half minutes.",
+    "coffee_dose_g": 15,
+    "water_ml": 250,
+    "ratio": "1:16.7",
+    "water_temp_c": {
+      "min": 92,
+      "max": 96
+    },
+    "grind_size": "Medium-fine",
+    "total_brew_time_s": 150,
+    "equipment": [
+      "Hario V60 dripper (02)",
+      "V60 paper filter",
+      "Drip kettle",
+      "Grinder",
+      "Scale",
+      "Mug or server",
+      "Scoop"
+    ],
+    "steps": [
+      {
+        "title": "Heat water and grind",
+        "instruction": "Boil 250 ml of water in a drip kettle. Grind 15 g of coffee to a medium-fine filter grind.",
+        "time_s": 0
+      },
+      {
+        "title": "Rinse the filter",
+        "instruction": "Set the V60 on the mug, insert the paper filter, and soak it thoroughly with hot water to remove papery taste and warm the brewer. Discard the rinse water, then place everything on a scale and tare.",
+        "time_s": 0
+      },
+      {
+        "title": "Add coffee and bloom",
+        "instruction": "Add the grounds and spread them evenly. Pour just enough water to wet all the grounds, then wait about 30 seconds.",
+        "time_s": 30
+      },
+      {
+        "title": "Main pour",
+        "instruction": "Pour the remaining water slowly in a circular motion, avoiding the edges where grounds meet the paper, until the scale reads 250 g. The whole brew should take about 2.5 minutes.",
+        "water_ml": 250,
+        "time_s": 150
+      },
+      {
+        "title": "Serve",
+        "instruction": "Let the dripper finish draining, remove it, and drink.",
+        "time_s": 150
+      }
+    ],
+    "adjustment": {
+      "sour": "Grind finer to slow the flow and raise extraction.",
+      "bitter": "Grind coarser or pour a little faster so water moves through the bed sooner.",
+      "weak": "Use a finer grind (Hario's own tip for a weak brew) or increase the dose slightly."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-hario-expert-v60"
+    ],
+    "author_credit": "Hario UK",
+    "notes": "Hario's guide specifies water at 92-96 °C and suggests filtered water if available. For two cups it says to double the coffee and water and repeat the pour into a server.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-tetsu-kasuya-4-6",
+    "slug": "tetsu-kasuya-4-6",
+    "title": "Tetsu Kasuya's 4:6 Method (Hario Ambassador Recipe)",
+    "brewing_method": "v60",
+    "method_path": "pour-over/v60-kasuya",
+    "short_description": "World Brewers Cup champion Tetsu Kasuya's five-pour V60 recipe: 40% of the water controls sweetness and acidity, the remaining 60% is split into three equal pours for strength.",
+    "coffee_dose_g": 20,
+    "water_ml": 300,
+    "ratio": "1:15",
+    "water_temp_c": 92,
+    "grind_size": "Coarse",
+    "total_brew_time_s": 210,
+    "equipment": [
+      "Hario V60 dripper (ceramic, size 02)",
+      "Paper filter",
+      "Gooseneck kettle",
+      "Scale",
+      "Timer",
+      "Server or mug"
+    ],
+    "steps": [
+      {
+        "title": "Prep",
+        "instruction": "Rinse the filter, add 20 g of coarsely ground coffee, place the dripper on a scale, and tare.",
+        "time_s": 0
+      },
+      {
+        "title": "Pour 1",
+        "instruction": "At 0:00, pour 50 ml of water. This first pour is part of the 120 ml (40% of total) flavour phase; using less here targets sweetness.",
+        "water_ml": 50,
+        "time_s": 0
+      },
+      {
+        "title": "Pour 2",
+        "instruction": "At 0:45, pour 70 ml, topping the flavour phase up to 120 ml (40% of the total brew water).",
+        "water_ml": 120,
+        "time_s": 45
+      },
+      {
+        "title": "Pour 3",
+        "instruction": "At 1:30, pour 60 ml. The remaining 180 ml is split into three equal 60 ml pours that set the strength.",
+        "water_ml": 180,
+        "time_s": 90
+      },
+      {
+        "title": "Pour 4",
+        "instruction": "At 2:10, pour another 60 ml.",
+        "water_ml": 240,
+        "time_s": 130
+      },
+      {
+        "title": "Pour 5",
+        "instruction": "At 2:40, pour the final 60 ml.",
+        "water_ml": 300,
+        "time_s": 160
+      },
+      {
+        "title": "Finish",
+        "instruction": "Remove the V60 from the server at 3:30 and serve.",
+        "time_s": 210
+      }
+    ],
+    "adjustment": {
+      "sour": "Shift more of the 40% flavour-phase water into the first pour (more water early = more acidity) or grind finer.",
+      "bitter": "Grind coarser, or reduce agitation between pours.",
+      "weak": "Add a small extra pour, or split the 60% strength phase into more, smaller pours as Kasuya's method allows."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-hario-kasuya-46"
+    ],
+    "author_credit": "Tetsu Kasuya (via Hario UK)",
+    "notes": "Published by Hario UK as part of its ambassador series. Kasuya explains that the first 40% of water (here split 50 ml / 70 ml) tunes sweetness versus acidity, while the remaining 60% in equal pours controls strength. Uses his signature ceramic Tetsu Kasuya V60 but works in a standard 02 dripper.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-hoffmann-ultimate-french-press",
+    "slug": "hoffmann-ultimate-french-press",
+    "title": "James Hoffmann's Ultimate French Press Technique",
+    "brewing_method": "french-press",
+    "method_path": "french-press",
+    "short_description": "Hoffmann's sediment-free French press: steep four minutes, break the crust and skim, wait at least five more minutes for fines to settle, then pour without plunging through the bed.",
+    "coffee_dose_g": 30,
+    "water_ml": 500,
+    "ratio": "1:16.7",
+    "water_temp_c": 100,
+    "grind_size": "Medium (not super coarse)",
+    "total_brew_time_s": {
+      "min": 540,
+      "max": 720
+    },
+    "equipment": [
+      "French press",
+      "Kettle",
+      "Digital scale",
+      "Timer",
+      "Two spoons",
+      "Burr grinder"
+    ],
+    "steps": [
+      {
+        "title": "Add coffee and water",
+        "instruction": "Grind 30 g of coffee to a medium (not super coarse) grind and add it to the French press. Pour in 500 g of just-boiled water, then let it steep undisturbed for four minutes.",
+        "water_ml": 500,
+        "time_s": 0
+      },
+      {
+        "title": "Break the crust and skim",
+        "instruction": "At four minutes, stir the crust on the surface with the back of a spoon so most grounds sink, then scoop off the remaining foam and floating bits and discard them.",
+        "time_s": 240
+      },
+      {
+        "title": "Let the fines settle",
+        "instruction": "Do nothing for at least five minutes (seven or eight is fine). The suspended particles slowly sink into the bed at the bottom.",
+        "time_s": 540
+      },
+      {
+        "title": "Rest the plunger and pour",
+        "instruction": "Lower the plunger only until the mesh sits on the surface of the liquid - do not press through the grounds. Pour gently into cups, leaving the settled sediment behind.",
+        "time_s": 540
+      }
+    ],
+    "adjustment": {
+      "sour": "Grind a touch finer or extend the initial steep; weak acidity and saltiness point to under-extraction.",
+      "bitter": "Shorten the total contact time or grind slightly coarser; bitterness here usually means over-extraction, not the method.",
+      "weak": "Increase the dose toward the top of Hoffmann's 60-70 g per litre range."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-hoffmann-french-press"
+    ],
+    "author_credit": "James Hoffmann",
+    "notes": "Hoffmann recommends starting at 60-70 g of coffee per litre; the 30 g to 500 g batch here is the example brewed in the video. The video says to wait 'at least five minutes' after skimming and that seven or eight minutes is fine, hence the 9-12 minute total window. Water is simply described as boiled.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-hoffmann-ultimate-aeropress",
+    "slug": "hoffmann-ultimate-aeropress",
+    "title": "James Hoffmann's Ultimate AeroPress Technique",
+    "brewing_method": "aeropress",
+    "method_path": "aeropress",
+    "short_description": "Hoffmann's minimal-step AeroPress recipe: 11 g of fine-medium coffee, 200 g of just-boiled water, a two-minute steep with an early piston seal, a gentle swirl, then a slow press.",
+    "coffee_dose_g": 11,
+    "water_ml": 200,
+    "ratio": "1:18.2",
+    "water_temp_c": 100,
+    "grind_size": "Fine-medium (finer end of medium; near espresso for light roasts)",
+    "total_brew_time_s": 180,
+    "equipment": [
+      "AeroPress",
+      "Paper filter",
+      "Kettle",
+      "Digital scale",
+      "Timer",
+      "Sturdy mug or server"
+    ],
+    "steps": [
+      {
+        "title": "Set up",
+        "instruction": "Place a paper filter in the cap and twist it onto the chamber - no rinsing or preheating needed. Add 11 g of ground coffee and set the AeroPress on a scale over a sturdy vessel.",
+        "time_s": 0
+      },
+      {
+        "title": "Pour and seal",
+        "instruction": "Start the timer and pour 200 g of water just off the boil, wetting all the grounds as you pour. Immediately insert the plunger about 1 cm into the chamber to stop drip-through.",
+        "water_ml": 200,
+        "time_s": 0
+      },
+      {
+        "title": "Steep",
+        "instruction": "Wait two minutes with the plunger resting in place.",
+        "time_s": 120
+      },
+      {
+        "title": "Swirl",
+        "instruction": "Holding both the plunger and the chamber, swirl the AeroPress gently so the crust of grounds sinks - a gentle swirl, not a vortex - then wait 30 seconds.",
+        "time_s": 150
+      },
+      {
+        "title": "Press",
+        "instruction": "Press gently and evenly all the way down; for this grind and volume the press takes roughly 30 seconds. Stop when the press is complete, then serve.",
+        "time_s": 180
+      }
+    ],
+    "adjustment": {
+      "sour": "Grind finer and/or use water right at boiling to push extraction up.",
+      "bitter": "Grind coarser or drop the temperature; Hoffmann notes darker roasts brew better at 90-95 °C, and very dark roasts around 85 °C.",
+      "weak": "Increase the dose toward 60-65 g per litre (Hoffmann's suggestion for darker roasts) or grind finer."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-hoffmann-aeropress"
+    ],
+    "author_credit": "James Hoffmann",
+    "notes": "The written summary in the video description specifies 11 g coffee and 200 g water brought to a boil and used immediately. In the video Hoffmann adds roast-dependent temperature guidance: boiling for light roasts, 90-95 °C for medium roasts, and around 85 °C for very dark roasts, and a dose of 60-65 g/L for darker roasts. Total time (~3:00) reflects the two-minute steep, 30-second wait, and the roughly 30-second press he describes.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-stumptown-chemex",
+    "slug": "stumptown-chemex",
+    "title": "Stumptown Chemex Brew Guide",
+    "brewing_method": "chemex",
+    "method_path": "pour-over/chemex",
+    "short_description": "Stumptown's Chemex recipe for the 8-cup brewer: 42 g of medium-coarse coffee, a 150 g bloom with a stir, then two pours to 450 g and 700 g, finishing around four minutes.",
+    "coffee_dose_g": 42,
+    "water_ml": 700,
+    "ratio": "1:16.7",
+    "water_temp_c": 96,
+    "grind_size": "Medium-coarse (like kosher salt)",
+    "total_brew_time_s": 240,
+    "equipment": [
+      "8-cup Chemex",
+      "Chemex bonded filters",
+      "Kettle",
+      "Burr grinder",
+      "Scale",
+      "Timer",
+      "Mug"
+    ],
+    "steps": [
+      {
+        "title": "Prep and preheat",
+        "instruction": "Heat filtered water to just off the boil (about 205 °F / 96 °C). Place a Chemex filter with the triple-layer side against the spout, rinse it thoroughly with hot water, and discard the rinse water.",
+        "time_s": 0
+      },
+      {
+        "title": "Weigh and grind",
+        "instruction": "Measure 42 g of coffee (about 6 tablespoons), grind medium-coarse like kosher salt, add to the filter, and shake gently to level the bed. Tare the scale.",
+        "time_s": 0
+      },
+      {
+        "title": "Bloom",
+        "instruction": "Start the timer and pour 150 g of water to saturate all the grounds. Stir to remove any dry pockets and let it bloom.",
+        "water_ml": 150,
+        "time_s": 0
+      },
+      {
+        "title": "Second pour",
+        "instruction": "At 0:45, pour with a wiggling motion that turns into a gentle spiral, up to 450 g total, aiming at dark spots and avoiding the light ones.",
+        "water_ml": 450,
+        "time_s": 45
+      },
+      {
+        "title": "Final pour",
+        "instruction": "At 1:45, pour up to 700 g, or until the slurry is roughly level with the top of the Chemex.",
+        "water_ml": 700,
+        "time_s": 105
+      },
+      {
+        "title": "Finish and serve",
+        "instruction": "Around 4:00 the bed should be nearly drained and the brew at roughly 20 oz (check the glass bubble marker). Lift out the filter, let it drain into the sink, swirl the Chemex, and serve.",
+        "time_s": 240
+      }
+    ],
+    "adjustment": {
+      "sour": "Grind finer or slow the pours; sourness signals under-extraction.",
+      "bitter": "Grind coarser or pour faster so the slurry drains closer to four minutes.",
+      "weak": "Add a gram or two of coffee, keeping the 1:16-1:17 ratio."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-stumptown-chemex"
+    ],
+    "author_credit": "Stumptown Coffee Roasters",
+    "notes": "Stumptown states water 'just off the boil (about 205°F)'; 205 °F converts to about 96 °C. The guide is written for the 8-cup Chemex and yields about 20 oz.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-stumptown-espresso",
+    "slug": "stumptown-espresso",
+    "title": "Stumptown Espresso Brew Guide",
+    "brewing_method": "espresso",
+    "method_path": "espresso",
+    "short_description": "Stumptown's home espresso starting point: about 19.5 g of finely ground coffee pulled to a 24-28 g shot in 23-28 seconds.",
+    "coffee_dose_g": {
+      "min": 19,
+      "max": 21
+    },
+    "water_ml": {
+      "min": 24,
+      "max": 28
+    },
+    "ratio": "1:1.1-1:1.5",
+    "water_temp_c": null,
+    "grind_size": "Fine (consistency of confectioner's sugar)",
+    "total_brew_time_s": {
+      "min": 23,
+      "max": 28
+    },
+    "equipment": [
+      "Espresso machine with portafilter",
+      "Espresso grinder",
+      "Scale",
+      "Timer",
+      "Tamper",
+      "Knock box"
+    ],
+    "steps": [
+      {
+        "title": "Grind and dose",
+        "instruction": "Remove the portafilter, wipe and dry the basket, and grind about 19.5 g of coffee (the guide allows 19-21 g) to a fine, confectioner's-sugar consistency directly into the basket. Tap to settle and distribute the grounds evenly.",
+        "time_s": 0
+      },
+      {
+        "title": "Tamp and lock in",
+        "instruction": "Tamp until the coffee feels compacted and pushes back, run water through the group head to stabilise temperature, then lock the portafilter in place.",
+        "time_s": 0
+      },
+      {
+        "title": "Pull the shot",
+        "instruction": "Start the pump and a count-up timer together, with a cup (on a scale, if available) under the portafilter. Expect a dark, thick, slow stream that gradually lightens and speeds up.",
+        "time_s": 0
+      },
+      {
+        "title": "Stop at target",
+        "instruction": "Stop the shot when the cup holds 24-28 g (about 1.5 oz) of espresso, which should take 23-28 seconds in total.",
+        "water_ml": 28,
+        "time_s": 28
+      }
+    ],
+    "adjustment": {
+      "sour": "Grind finer to slow the shot and extend contact time; fast, sour shots are under-extracted.",
+      "bitter": "Grind coarser or shorten the shot; a slow, bitter shot is over-extracted.",
+      "weak": "Check the dose is in the 19-21 g range and that the shot isn't running long past 28 seconds or past ~28 g out."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-stumptown-espresso"
+    ],
+    "author_credit": "Stumptown Coffee Roasters",
+    "notes": "For espresso, the water_ml field records the beverage yield Stumptown specifies (24-28 g, about 1.5 oz), not a reservoir volume, and the ratio is the resulting brew ratio range across the stated dose and yield. The guide's own tip: if the shot pulls too slowly, grind coarser; too quickly, grind finer. No brew temperature is stated.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "recipe-counter-culture-cold-brew",
+    "slug": "counter-culture-cold-brew",
+    "title": "Counter Culture Cold Brew (Toddy Method)",
+    "brewing_method": "cold-brew",
+    "method_path": "cold-brew",
+    "short_description": "Counter Culture's 1:8 cold brew concentrate: a hot bloom, a long cold steep in the fridge for at least six hours, then dilution to taste.",
+    "coffee_dose_g": 200,
+    "water_ml": 1600,
+    "ratio": "1:8",
+    "water_temp_c": null,
+    "grind_size": "Medium-coarse (like kosher salt)",
+    "total_brew_time_s": 21600,
+    "equipment": [
+      "Toddy cold brew bucket",
+      "Felt filter",
+      "Paper filter",
+      "Burr grinder",
+      "Kettle",
+      "Scale",
+      "Timer",
+      "Refrigerator"
+    ],
+    "steps": [
+      {
+        "title": "Prep the filters",
+        "instruction": "Soak the felt filter in hot water for five minutes, then remove and squeeze it dry. Fit the felt and paper filters into the Toddy bucket with the plug secured, rinse with warm water, drain, and replace the plug.",
+        "time_s": 0
+      },
+      {
+        "title": "Weigh and grind",
+        "instruction": "Weigh 200 g of coffee and grind medium-coarse, about the texture of kosher salt.",
+        "time_s": 0
+      },
+      {
+        "title": "Hot bloom",
+        "instruction": "Add 300 g of 170 °F (77 °C) water to bloom the grounds, stirring gently for even saturation, then let it rest for three minutes.",
+        "water_ml": 300,
+        "time_s": 180
+      },
+      {
+        "title": "Add the main water",
+        "instruction": "Pour in 1,300 g of room-temperature water, cover the brewer, and place it in the refrigerator.",
+        "water_ml": 1600,
+        "time_s": 180
+      },
+      {
+        "title": "Steep cold",
+        "instruction": "Leave the brewer in the refrigerator for at least six hours.",
+        "time_s": 21600
+      },
+      {
+        "title": "Drain and dilute",
+        "instruction": "Remove the brewer from the fridge, pull the plug, and let it drain for several minutes. The result is a concentrate: for black cold brew, start by diluting one part concentrate with one part cold water, then add ice.",
+        "time_s": 21600
+      }
+    ],
+    "adjustment": {
+      "sour": "Steep longer or grind slightly finer; thin, sour concentrate is under-extracted.",
+      "bitter": "Shorten the steep or dilute more; harsh bitterness can mean too long a steep or too fine a grind.",
+      "weak": "Reduce the dilution (use more concentrate per cup) or steep longer before judging the batch."
+    },
+    "recipe_type": "Source-Based",
+    "verification_status": "Verified",
+    "source_ids": [
+      "src-counter-culture-cold-brew"
+    ],
+    "author_credit": "Counter Culture Coffee (Kelli Allen)",
+    "notes": "The recipe uses two water temperatures - 300 g at 170 °F for the bloom and 1,300 g at room temperature - so a single brew temperature is not applicable. Six hours is a stated minimum steep. The 1:8 ratio refers to the concentrate before dilution; Counter Culture also serves it as an iced latte at 2 oz concentrate to 6 oz milk.",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

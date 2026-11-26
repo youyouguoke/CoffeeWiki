@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Editorial Standards"
+  description="How CoffeeWiki sources, verifies, attributes, and corrects coffee information — source registry, verification statuses, conflict handling, and corrections."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Editorial Standards' }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-xl">Editorial Standards</h1>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Source attribution</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Every database entry, recipe, and guide lists its sources with publisher, source type, and access date. A source is registered only after the original page has actually been retrieved and reviewed. We never cite a URL we could not open, and we never invent a reference.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Verification status</h2>
+      <div class="space-y-space-sm">
+        <div class="card p-space-md flex gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0">verified</span>
+          <p class="font-body-md text-body-md text-on-surface-variant"><strong class="text-primary-container">Verified</strong> — the underlying sources were fetched and the published facts match them.</p>
+        </div>
+        <div class="card p-space-md flex gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0">pending</span>
+          <p class="font-body-md text-body-md text-on-surface-variant"><strong class="text-primary-container">Needs Review</strong> — recorded but not yet through the complete review pass; treat with appropriate caution.</p>
+        </div>
+        <div class="card p-space-md flex gap-space-sm">
+          <span class="material-symbols-outlined text-[20px] text-text-muted shrink-0">help</span>
+          <p class="font-body-md text-body-md text-on-surface-variant"><strong class="text-primary-container">To Verify</strong> — a claim awaiting a reliable source. It is never presented as confirmed fact.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">No fabricated data</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        We do not invent search volumes, production statistics, origin characteristics, brewing parameters, recipe results, ratings, reviews, or author credentials. When a value is unknown, the page says Not Specified or To Verify. When sources disagree, we show the range or explain the difference instead of silently picking one number.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Recipes</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Each recipe is labeled Source-Based or Adapted from Source, and credits its original author or publisher with a link. Recipe instructions are rewritten in our own words. The Independently Tested label is reserved for recipes we have actually brewed and documented — it is not used at launch.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Handling conflicting sources</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        When credible sources disagree, we record each value with its source, check context and methodology, and prefer publishing a supported range with an explanation. We do not present one value as universal when the record does not support that.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Corrections and updates</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        When an error is found: we identify the affected record, review the original sources, correct the data, update its last-verified date, and re-check related entries. Report an issue at <a href="mailto:hello@coffeewiki.org" class="text-secondary hover:text-primary-container underline">hello@coffeewiki.org</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

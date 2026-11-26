@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import SourceBlock from '../../components/ui/SourceBlock.astro';
+import { learnGuides, sourcesFor, entityTypes } from '../../lib/data';
+import type { LearnGuide } from '../../lib/types';
+
+export function getStaticPaths() {
+  return learnGuides.map((g) => ({
+    params: { slug: g.slug },
+    props: { guide: g },
+  }));
+}
+
+interface Props {
+  guide: LearnGuide;
+}
+const { guide: g } = Astro.props;
+const sources = sourcesFor(g.source_ids);
+const relatedGuides = learnGuides.filter((x) => g.related_guides.includes(x.slug)).slice(0, 3);
+
+function resolveEntity(ref: string): { href: string; name: string } | null {
+  const [type, slug] = ref.split('/');
+  const t = entityTypes.find((x) => x.type === type || x.key === type);
+  const hit = t?.data.find((x) => x.slug === slug);
+  return hit && t ? { href: `/coffee-database/${t.key}/${slug}/`, name: hit.name } : null;
+}
+const relatedEntities = g.related_entities.map(resolveEntity).filter((x): x is NonNullable<typeof x> => x !== null);
+
+const toolLabels: Record<string, string> = {
+  '/tools/coffee-calculator/': 'Coffee Calculator',
+  '/tools/brew-timer/': 'Brew Timer',
+  '/tools/coffee-cost-calculator/': 'Coffee Cost Calculator',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.summary,
+  author: { '@type': 'Organization', name: 'CoffeeWiki' },
+  datePublished: g.created_at,
+  dateModified: g.updated_at,
+};
+---
+<BaseLayout title={g.title} description={g.summary} jsonLd={jsonLd} ogType="article">
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Learn', href: '/learn/' }, { label: g.title }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{g.category}</span>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mt-1 mb-space-sm">{g.title}</h1>
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">{g.reading_minutes} min read · Updated {g.updated_at}</p>
+    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl">{g.summary}</p>
+
+    {g.sections.map((s) => (
+      <section class="mb-space-xl">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">{s.heading}</h2>
+        {s.body.split('\n\n').map((p) => (
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75] mb-space-md">{p}</p>
+        ))}
+      </section>
+    ))}
+
+    {g.faq.length > 0 && (
+      <section class="mb-space-xl" aria-label="Common questions">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Common questions</h2>
+        <div class="space-y-space-sm">
+          {g.faq.map((f) => (
+            <details class="card p-space-md group">
+              <summary class="flex items-center justify-between cursor-pointer font-headline-sm text-headline-sm text-primary-container list-none">
+                {f.q}
+                <span class="material-symbols-outlined text-[18px] text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-sm">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {g.related_tools.length > 0 && (
+      <section class="mb-space-xl card p-space-lg bg-oat-milk" aria-label="Related tools">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Put it into practice</h2>
+        <div class="flex flex-wrap gap-2">
+          {g.related_tools.map((t) => (
+            <a href={t} class="btn-secondary !py-2">{toolLabels[t] ?? t}</a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedEntities.length > 0 && (
+      <section class="mb-space-xl" aria-label="Related database entries">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">From the database</h2>
+        <div class="flex flex-wrap gap-2">
+          {relatedEntities.map((x) => (
+            <a href={x.href} class="chip hover:bg-surface-container-high transition-colors">{x.name}</a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mb-space-xl">
+      <SourceBlock sources={sources} lastVerified={g.updated_at} />
+    </div>
+
+    {relatedGuides.length > 0 && (
+      <section aria-label="Related guides">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Keep reading</h2>
+        <div class="grid sm:grid-cols-3 gap-gutter">
+          {relatedGuides.map((x) => (
+            <a href={`/learn/${x.slug}/`} class="card p-space-md group hover:shadow-card-hover transition-all">
+              <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-1">{x.category}</p>
+              <p class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{x.title}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,686 @@
+[
+  {
+    "slug": "coffee-to-water-ratio",
+    "title": "Coffee-to-Water Ratio: How Much Coffee Should You Use?",
+    "category": "Brewing Fundamentals",
+    "summary": "How brew ratio works, why it changes strength more than extraction, and how to pick a starting ratio for pour over, immersion, and espresso.",
+    "reading_minutes": 4,
+    "sections": [
+      {
+        "heading": "What a brew ratio means",
+        "body": "A brew ratio expresses how much water you use for a given amount of coffee, usually written as coffee to water, such as 1:16. A 1:16 ratio means 1 gram of coffee for every 16 grams (or milliliters) of water, so 20 grams of coffee brewed with 320 grams of water. Ratios are almost always measured by weight rather than volume, because scoops are inconsistent: the same scoop can hold noticeably different amounts of coffee depending on the bean and the grind. A cheap digital scale removes that guesswork.\n\nYou will also see ratios written the other way around, as grams of coffee per liter of water. The Specialty Coffee Association uses 55 grams of coffee per kilogram of water as its test ratio for certified home brewers, which is the same thing as roughly 1:18."
+      },
+      {
+        "heading": "Ratio controls strength; grind and time control extraction",
+        "body": "It helps to separate two ideas that are easy to confuse. Strength is how much dissolved coffee is in your cup. Extraction is how much of the ground coffee actually dissolved into the water. Changing the ratio mostly changes strength: more water per gram of coffee gives you a weaker cup, and less water gives you a stronger one, assuming extraction stays similar.\n\nExtraction is driven more by grind size, contact time, and temperature. This is why a common piece of advice - just use more coffee if your cup is weak - can mislead. If your coffee is weak but tastes sour and thin, the problem is usually under-extraction, not ratio. If it is weak and tastes fine but watery, adding coffee (lowering the ratio) is the right move. Understanding the difference is the core skill this guide is trying to build; our guide to coffee extraction goes deeper."
+      },
+      {
+        "heading": "Starting points by brew method",
+        "body": "Different methods have different conventions. For pour over, ratios around 1:15 to 1:17 are common recommendations; Food Network's pour over guide suggests 1:15 to 1:16 for that method, with 1:17 as a general standard. For immersion methods like French press, similar ranges around 1:15 work as a starting point. Espresso is expressed as a beverage ratio instead: the weight of the finished drink relative to the dry coffee, so a 1:2 espresso means 18 grams of ground coffee producing 36 grams of liquid.\n\nTreat all of these as starting points, not rules. Roast level, grind, water, and personal taste all shift where a coffee brews best."
+      },
+      {
+        "heading": "How to measure your ratio",
+        "body": "Put your brewer on a scale, tare it, add your coffee dose, then pour water until the scale reads your target. For a 1:16 pour over with 20 grams of coffee, that is 320 grams of water in total, including the bloom. For immersion methods, add all the water at once and stir. For espresso, place the cup on a scale under the portafilter and stop the shot at your target beverage weight.\n\nWriting your ratio down alongside grind and time is what turns random brewing into repeatable brewing. Our coffee calculator does the arithmetic for you if you would rather not do the math."
+      },
+      {
+        "heading": "Adjusting ratio to taste",
+        "body": "If a cup tastes balanced but too weak, use a little more coffee at the same grind and time. If it tastes balanced but too strong, use less coffee. Change one variable at a time, and move in small steps - a shift of about one ratio point, such as 1:16 to 1:17, is enough to notice.\n\nAvoid using ratio to fix flavor problems it cannot fix. Sourness usually points to under-extraction, so reach for a finer grind or more time first. Bitterness and harshness usually point to over-extraction, so go coarser or shorter. Once extraction is roughly right, ratio becomes your strength dial."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a good coffee-to-water ratio for beginners?",
+        "a": "Start near 1:16 for pour over and French press - about 20 grams of coffee to 320 grams of water - and adjust from there."
+      },
+      {
+        "q": "Is a 1:15 ratio stronger than 1:17?",
+        "a": "Yes. A smaller second number means less water per gram of coffee, so the brew is stronger."
+      },
+      {
+        "q": "Should I measure coffee by weight or volume?",
+        "a": "By weight. Scoops vary with bean density and grind, while a gram is always a gram."
+      },
+      {
+        "q": "Does ratio change extraction?",
+        "a": "Mostly it changes strength. Extraction is driven more by grind size, contact time, and temperature."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/",
+      "/tools/brew-timer/"
+    ],
+    "related_entities": [
+      "brewing-method/v60",
+      "brewing-method/espresso",
+      "brewing-method/french-press"
+    ],
+    "related_guides": [
+      "grind-size",
+      "coffee-extraction-explained",
+      "how-to-bloom-coffee"
+    ],
+    "source_ids": [
+      "src-sca-brewing-chart",
+      "src-coffearium-extraction",
+      "src-foodnetwork-pourover"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "grind-size",
+    "title": "Coffee Grind Size: A Practical Guide for Every Brew Method",
+    "category": "Grind Size",
+    "summary": "What grind size actually controls, how to match the grind to your brewer, and how to fix sour or bitter coffee by adjusting the grind.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "What grind size controls",
+        "body": "Grind size controls how quickly water can dissolve the flavorful material inside coffee. Finer grounds have far more surface area, so water extracts from them faster. Coarser grounds present less surface area and extract more slowly. That single fact drives almost every grinding decision: match the grind to how long the water and coffee will be in contact.\n\nGrind size is one of the most powerful variables in brewing because it changes both how fast extraction happens and how fast water flows through the coffee bed. In a percolation brewer like a V60, fine grounds slow the drawdown; in an espresso machine, they create the resistance that builds pressure."
+      },
+      {
+        "heading": "Matching grind to brew method",
+        "body": "The longer water and coffee stay in contact, the coarser the grind should be. Independent grind research from the Honest Coffee Guide puts espresso in a narrow band of roughly 180 to 380 microns, pour over brewers like the V60 around 400 to 700 microns, drip machines around 300 to 900 microns, and French press around 690 to 1300 microns. Cold brew, which steeps for many hours, uses a similarly coarse grind.\n\nAs a tactile reference, espresso grind feels like fine table salt, pour over grind like sand, and French press grind like coarse sea salt. These are ranges, not targets - your grinder, your coffee, and your taste decide the exact point inside them."
+      },
+      {
+        "heading": "Why contact time is the deciding factor",
+        "body": "Percolation methods (pour over, drip, espresso) push water through a bed of coffee, so contact time depends partly on how fast water can flow through the grounds. Immersion methods (French press, cold brew, cupping) let coffee sit in water, so contact time is set by you.\n\nThis is why immersion methods are forgiving: a French press brewed for four minutes works with a coarse grind, and steeping longer lets you compensate somewhat for a slightly finer one. It is also why espresso is unforgiving: contact time is short, so only a fine, consistent grind extracts enough in 25 to 30 seconds without choking the machine.\n\nA useful mental model: grind size and brew time are interchangeable dials for the same goal. You can reach a similar extraction with a fine grind and short contact, or a coarse grind and long contact. What you cannot do is pair a coarse grind with a short brew - the water simply passes through before it can dissolve enough, and the cup tastes sour and weak no matter how much coffee you add."
+      },
+      {
+        "heading": "Dialing in: fixing sour and bitter cups",
+        "body": "Grind adjustment is the main tool for fixing extraction problems. If your coffee tastes sour, sharp, or salty, it is likely under-extracted - grind finer to give the water more surface area to work with. If it tastes bitter, harsh, or drying, it is likely over-extracted - grind coarser.\n\nChange one step at a time and taste the result. Keep dose, water, and temperature constant while you dial in, or you will not know what caused the change. In pour over, use your drawdown time as feedback: if the water races through, go finer; if it stalls, go coarser. Our brew timer helps you track that consistently."
+      },
+      {
+        "heading": "Consistency matters as much as size",
+        "body": "A grind setting is only half the story - the spread of particle sizes matters too. A grinder that produces a mix of dust and boulders extracts unevenly: the dust over-extracts and turns bitter while the boulders under-extract and stay sour. Burr grinders produce a much more uniform grind than blade grinders, which chop beans randomly.\n\nGrind fresh, right before brewing. Ground coffee loses aroma quickly, and a uniform fresh grind is the easiest upgrade most home brewers can make."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What grind size should I use for a V60?",
+        "a": "Start around medium-fine, roughly 400-700 microns, and adjust by taste and drawdown speed."
+      },
+      {
+        "q": "What grind size is best for French press?",
+        "a": "Coarse, roughly 690-1300 microns, for a standard four-minute steep."
+      },
+      {
+        "q": "My coffee tastes sour. What should I change?",
+        "a": "Grind finer. Sourness usually signals under-extraction."
+      },
+      {
+        "q": "My coffee tastes bitter. What should I change?",
+        "a": "Grind coarser. Bitterness and harshness usually signal over-extraction."
+      }
+    ],
+    "related_tools": [
+      "/tools/brew-timer/",
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "brewing-method/espresso",
+      "brewing-method/v60",
+      "brewing-method/french-press",
+      "brewing-method/cold-brew"
+    ],
+    "related_guides": [
+      "coffee-to-water-ratio",
+      "coffee-extraction-explained",
+      "coffee-brewing-temperature"
+    ],
+    "source_ids": [
+      "src-honest-grind-chart",
+      "src-prima-grind-guide"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "coffee-brewing-temperature",
+    "title": "Coffee Brewing Temperature: What the Standards and Research Say",
+    "category": "Water and Temperature",
+    "summary": "The commonly cited 90-96°C brewing range, what temperature does to extraction, and what controlled research found when brew temperature was isolated.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "The commonly cited range",
+        "body": "The Specialty Coffee Association's Coffee Brewing Handbook describes a water temperature of 92 to 96°C as necessary for proper extraction, and the SCA's certified home brewer program requires brewers to reach 92°C within the first minute of the cycle, hold at least that temperature, and never exceed 96°C. In practice, most brewing advice lands in the same neighborhood: coffee professionals interviewed by Perfect Daily Grind recommend keeping brew water between 90 and 96°C (195 to 205°F).\n\nA simple home rule of thumb follows from this: water just off the boil, or about 30 seconds after a boil, is usually inside the right zone for pour over and French press."
+      },
+      {
+        "heading": "What temperature does in the cup",
+        "body": "Hotter water dissolves coffee solubles faster. Within a normal brewing window, raising temperature speeds extraction, much like grinding finer does. That is why temperature interacts with the other variables: if you brew cooler, you generally need finer grounds or more time to reach a similar extraction.\n\nVery hot water can make extraction harder to control and can pull more bitter, harsh compounds quickly, especially from darker roasts, which are more soluble than light roasts. Very cool water slows extraction and risks a sour, under-developed cup unless you compensate with grind and time.\n\nTemperature also shapes the cup through what it does not extract. Some desirable aromatics are delicate, and brewing practice - preheating equipment, pouring steadily, keeping the slurry hot - is really about holding extraction conditions stable from the first pour to the last, so the flavor compounds you want arrive in balance rather than in spikes."
+      },
+      {
+        "heading": "What controlled research found",
+        "body": "The 92 to 96°C guideline is widely repeated, but a 2020 study in Scientific Reports tested it directly. Researchers at UC Davis brewed drip coffee at 87, 90, and 93°C while adjusting grind size, brew ratio, and flow rate to hold strength (TDS) and extraction yield constant. Their finding: brew temperature had no appreciable impact on the sensory profile once strength and extraction were held equal.\n\nThe practical reading is not that temperature is irrelevant - it is that temperature works through extraction. A 87°C brew that hits the same extraction as a 93°C brew tastes essentially the same. Temperature is a lever for controlling extraction dynamics, not a magic number in itself."
+      },
+      {
+        "heading": "Choosing a temperature in practice",
+        "body": "Use the standard range as your default: around 92 to 96°C for most filter brewing, and slightly cooler water - toward the low end or just below - for dark roasts, which extract easily and turn bitter faster. Lighter roasts are denser and less soluble, so they often benefit from water at the hotter end of the range.\n\nIf you change temperature, expect to re-dial grind or time. Brewing cooler without compensation usually produces sourness; brewing hotter without compensation can push a coffee toward bitterness."
+      },
+      {
+        "heading": "Measuring and controlling temperature",
+        "body": "A variable-temperature kettle is the easiest way to control brew water precisely. Without one, boil the water and let it rest briefly: roughly 30 seconds off the boil typically lands near 96°C depending on your kettle and room. Preheat your brewer and cup with hot water so the brewing water does not lose heat on contact with cold equipment.\n\nConsistency matters more than chasing a decimal point. Pick a temperature, keep it stable, and adjust grind and time to taste."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the best water temperature for brewing coffee?",
+        "a": "A commonly cited range is 90-96°C (195-205°F), with the SCA handbook specifying 92-96°C for proper extraction."
+      },
+      {
+        "q": "Is boiling water too hot for coffee?",
+        "a": "Freshly boiled water at sea level is about 100°C, above the common brewing range. Letting it rest about 30 seconds usually brings it into range."
+      },
+      {
+        "q": "Does brew temperature change flavor directly?",
+        "a": "Research suggests its effect runs through extraction: at fixed strength and extraction, 87-93°C brews tasted essentially the same."
+      }
+    ],
+    "related_tools": [
+      "/tools/brew-timer/",
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "brewing-method/v60",
+      "brewing-method/espresso",
+      "brewing-method/french-press"
+    ],
+    "related_guides": [
+      "water-for-coffee-brewing",
+      "coffee-extraction-explained",
+      "grind-size"
+    ],
+    "source_ids": [
+      "src-batali-2020-temperature",
+      "src-pdg-water-2022"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "washed-vs-natural",
+    "title": "Washed vs. Natural Coffee: How Processing Shapes Flavor",
+    "category": "Coffee Processing",
+    "summary": "The two dominant ways coffee cherries become green beans, how each one works at the farm, and what the difference tastes like in the cup.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "What processing means",
+        "body": "A coffee bean is the seed of a fruit called a cherry. Processing is everything that happens between picking the cherry and having a stable, dried green bean ready for export. The method chosen at the farm changes how much of the fruit stays in contact with the seed while it dries - and that contact is one of the biggest flavor levers in coffee.\n\nThe two dominant approaches are the washed (wet) process, where the fruit is removed before drying, and the natural (dry) process, where the whole cherry dries around the seed. Most of the coffee you will encounter was processed one of these two ways."
+      },
+      {
+        "heading": "How the washed process works",
+        "body": "In the washed process, freshly picked cherries are pulped to strip off the skin and most of the fruit. The seeds then sit in water-filled fermentation tanks, where naturally occurring enzymes break down the remaining sticky mucilage layer - typically for 12 to 48 hours, according to the National Coffee Association. After rinsing, the seeds are dried, still in their papery parchment, down to roughly 11 percent moisture before hulling.\n\nBecause the fruit is gone before drying, washed coffee expresses the character of the seed itself: the variety, the altitude, and the soil. That is one reason many single-origin specialty coffees are washed."
+      },
+      {
+        "heading": "How the natural process works",
+        "body": "In the natural process, the whole cherry is dried intact, usually spread on patios or raised beds in the sun and turned regularly to dry evenly. Depending on weather, this can take several weeks, until the cherry reaches about 11 percent moisture. Only then is the dried husk - skin, pulp, and parchment - removed by hulling.\n\nDrying the seed inside the fruit lets sugars and fermentation byproducts from the fruit migrate into the bean. It demands careful attention: uneven drying or over-fermentation can produce sour or musty defects, so ripe picking and constant turning matter."
+      },
+      {
+        "heading": "What the difference tastes like",
+        "body": "SCA green coffee training describes washed coffees as more acidic and naturals as sweeter with more fruitiness. In broad strokes, washed coffees taste clean, bright, and transparent, often with floral or citrus notes, while naturals taste fruit-forward and heavier-bodied, sometimes with berry, tropical, or wine-like notes from fermentation during drying.\n\nThese are tendencies, not guarantees. A well-processed natural from a meticulous farm can be cleaner than a sloppy washed lot, and variety and origin still shape the cup.\n\nBody is part of the contrast too. Naturals often feel heavier and rounder on the palate, while washed coffees tend to feel lighter and more tea-like. Neither profile is a defect or an upgrade - they are simply different expressions of the same seed, and many drinkers keep both in rotation depending on mood and brew method."
+      },
+      {
+        "heading": "Choosing between them",
+        "body": "Use the process line on a bag as a flavor shortcut. Reach for washed when you want clarity, brightness, and a direct expression of origin - a washed Ethiopian or Kenyan shows its terroir vividly. Reach for natural when you want intensity, sweetness, and fruit - a natural Ethiopian can taste strikingly of blueberry.\n\nIf you are unsure, buy a small bag of each from the same origin and roast level and taste them side by side. It is one of the most instructive comparisons in coffee."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is washed or natural coffee better?",
+        "a": "Neither is inherently better. Washed tends toward clean and bright; natural tends toward sweet and fruity. It is a preference, not a quality ranking."
+      },
+      {
+        "q": "Why do naturals taste fruity?",
+        "a": "The seed dries inside the whole cherry, so fruit sugars and fermentation byproducts influence the bean during drying."
+      },
+      {
+        "q": "Which process uses more water?",
+        "a": "The washed process, which requires water for pulping, fermentation, and rinsing. Naturals dry the whole cherry with little added water."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "processing-method/washed",
+      "processing-method/natural",
+      "origin/ethiopia",
+      "origin/brazil"
+    ],
+    "related_guides": [
+      "coffee-processing-methods",
+      "reading-a-coffee-label"
+    ],
+    "source_ids": [
+      "src-nca-processes",
+      "src-sca-green-training",
+      "src-coffeeinsurrection-processing"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "coffee-processing-methods",
+    "title": "Coffee Processing Methods Explained: Washed, Natural, Honey, and More",
+    "category": "Coffee Processing",
+    "summary": "A tour of the main ways coffee cherries are processed after harvest - washed, natural, honey, and anaerobic - and how each one shapes the cup.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "From cherry to green bean",
+        "body": "After harvest, a coffee cherry is perishable and must be dried to a stable moisture level before it can be stored and shipped. How a farm gets from ripe cherry to dried green bean is the processing method, and it is one of the strongest influences on flavor - alongside origin, variety, and roast.\n\nThe methods differ mainly in how much of the fruit stays in contact with the seed while it dries, and how fermentation is managed along the way."
+      },
+      {
+        "heading": "Washed (wet process)",
+        "body": "The washed process removes the skin and pulp with a pulping machine, then ferments the seeds in water - typically 12 to 48 hours, per the National Coffee Association - so enzymes break down the remaining mucilage. The seeds are rinsed, dried in their parchment to roughly 11 percent moisture, and hulled.\n\nBecause little fruit remains on the seed, washed coffees taste clean and bright, with clear acidity and a transparent expression of origin. Colombia, Kenya, and much of Central America built their reputations on washed coffee."
+      },
+      {
+        "heading": "Natural (dry process)",
+        "body": "The natural process is the oldest approach: the whole cherry dries intact on patios or raised beds, turned regularly over days to weeks until it reaches about 11 percent moisture. The dried husk is then hulled off in one step.\n\nWith fruit sugars and fermentation acting on the seed throughout drying, naturals are typically sweet, full-bodied, and fruit-forward - berry, tropical fruit, sometimes wine-like notes. The trade-off is risk: careless drying can produce musty or sour defects."
+      },
+      {
+        "heading": "Honey (pulped natural)",
+        "body": "The honey process sits between the two. The skin is pulped off, but some or all of the sticky mucilage is left on the seed during drying. The name comes from the honey-like texture of that mucilage, not from added sweetness.\n\nMore mucilage left on means a profile closer to a natural - sweeter, rounder, heavier. Less mucilage means a cup closer to washed. You may see labels like yellow, red, or black honey, which describe how much mucilage was retained and how the lot was dried."
+      },
+      {
+        "heading": "Anaerobic and other experiments",
+        "body": "Newer methods manipulate fermentation directly. In anaerobic processing, whole cherries or pulped seeds are sealed in oxygen-free tanks so fermentation proceeds without oxygen, often for a controlled period, before the coffee is dried by a washed, natural, or honey route. The results are intense and distinctive - sometimes boozy or tropical - and intentionally polarizing.\n\nWet-hulled coffee, common in Indonesia, is a different path again: the parchment is stripped off while the bean is still damp, producing the earthy, heavy-bodied profile associated with much Sumatran coffee."
+      },
+      {
+        "heading": "Why processing matters when you buy",
+        "body": "The process line on a coffee bag is one of the most reliable predictors of style. Washed suggests clean and bright, natural suggests fruity and heavy, honey suggests sweet and balanced, and anaerobic suggests something loud and experimental.\n\nProcessing is not a quality grade - every method can produce excellent or poor coffee depending on execution. It is a description of intent, and a useful one once you know the vocabulary.\n\nProcessing also interacts with everything downstream. A delicate washed coffee often shines as a pour over, where its clarity is the point, while a heavy natural can be a revelation as espresso or cold brew. Once you can read the process line, you can start predicting not just how a coffee will taste, but which brewer will show it best."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the main coffee processing methods?",
+        "a": "Washed, natural, and honey are the most common; anaerobic fermentation and wet-hulling are increasingly seen variants."
+      },
+      {
+        "q": "What does honey process mean?",
+        "a": "The cherry skin is removed but some mucilage is left on the seed during drying; more mucilage generally means a sweeter, fuller cup."
+      },
+      {
+        "q": "What is anaerobic coffee?",
+        "a": "Coffee fermented in sealed, oxygen-free tanks before drying, which produces intense, sometimes funky or wine-like flavors."
+      },
+      {
+        "q": "Does processing determine quality?",
+        "a": "No. Each method can yield excellent or defective coffee; processing describes flavor direction, not grade."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "processing-method/washed",
+      "processing-method/natural",
+      "processing-method/honey",
+      "processing-method/anaerobic",
+      "processing-method/wet-hulled",
+      "origin/indonesia"
+    ],
+    "related_guides": [
+      "washed-vs-natural",
+      "reading-a-coffee-label"
+    ],
+    "source_ids": [
+      "src-nca-processes",
+      "src-coffeeinsurrection-processing",
+      "src-sca-green-training"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "coffee-extraction-explained",
+    "title": "Coffee Extraction Explained: Strength, Yield, and the Brewing Control Chart",
+    "category": "Coffee Extraction",
+    "summary": "What extraction actually means, the two numbers that describe any brew, and how to use extraction thinking to fix the taste of your coffee.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "What extraction is",
+        "body": "Brewing is extraction: hot water dissolves material out of ground coffee and carries it into your cup. Not everything in a roasted bean can dissolve - research summarized in the coffee literature puts the dissolvable fraction at roughly a third of the bean's mass - so every brew is a question of how much you take out, and what.\n\nDifferent compounds dissolve at different speeds. Bright, acidic, and sweet compounds come out early; heavier bitter and astringent compounds come out later. That is why the balance of a cup shifts as extraction progresses, and why brewers care about how far extraction goes, not just whether it happens."
+      },
+      {
+        "heading": "Two numbers: strength and yield",
+        "body": "Any brew can be described with two measurements. TDS (total dissolved solids) is strength: the percentage of the beverage that is dissolved coffee. A filter coffee at 1.30 percent TDS contains 1.30 grams of dissolved coffee per 100 grams of liquid. Extraction yield (also called percent extraction) is the share of the dry coffee dose that dissolved into the brew: extraction yield equals TDS times beverage mass, divided by dose.\n\nThey are independent. A strong coffee can be under-extracted, and a weak coffee can be over-extracted. Keeping the two concepts separate is the single most useful mental upgrade in brewing."
+      },
+      {
+        "heading": "The brewing control chart",
+        "body": "In 1957, coffee scientist Ernest Lockhart published work linking cup quality to TDS and extraction yield, culminating in the classic Coffee Brewing Control Chart, described in an SCA article on the chart's history and its modern update. The chart plots extraction on one axis and strength on the other, with diagonal lines marking brew ratios.\n\nIts famous center box - roughly 1.15 to 1.35 percent TDS and 18 to 22 percent extraction for drip coffee - became known as the Golden Cup standard and still anchors industry training. Low extraction was labeled under-developed (often read as sour or grassy), high extraction bitter, and high or low TDS strong or weak."
+      },
+      {
+        "heading": "Reading taste as extraction signals",
+        "body": "The chart's taste map is a useful starting heuristic. Sour, salty, thin cups usually signal under-extraction; bitter, harsh, drying cups usually signal over-extraction. Research from the UC Davis Coffee Center complicates the picture in interesting ways: their sensory work found that sourness rises with strength but falls as extraction increases, and that perceived sweetness can peak at lower strength and extraction - so the classic chart is a map, not the territory.\n\nThe everyday takeaway still holds: when a coffee tastes off, ask whether the problem is strength (fix with ratio) or extraction (fix with grind, time, or temperature)."
+      },
+      {
+        "heading": "Using extraction thinking at home",
+        "body": "You do not need a refractometer to brew by extraction. Use taste as your instrument: if the cup is sour and sharp, extract more - grind finer, brew longer, or raise temperature slightly. If it is bitter and hollow, extract less - go coarser or shorter. Change one variable at a time and keep notes.\n\nStrength is the second dial: once the flavor balance is right, adjust the ratio to make the cup stronger or weaker without disturbing extraction. That two-dial model - extraction for balance, ratio for strength - resolves most home brewing problems."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is coffee extraction?",
+        "a": "The process of water dissolving soluble material from ground coffee into the brew; extraction yield is the share of the coffee dose that dissolved."
+      },
+      {
+        "q": "What is the difference between TDS and extraction yield?",
+        "a": "TDS is brew strength - dissolved coffee per unit of beverage. Extraction yield is how much of the dry coffee dose dissolved. A brew can be strong yet under-extracted, or weak yet over-extracted."
+      },
+      {
+        "q": "What does over-extracted coffee taste like?",
+        "a": "Typically bitter, harsh, and drying. Under-extracted coffee tends to taste sour, salty, or thin."
+      },
+      {
+        "q": "What is the Golden Cup standard?",
+        "a": "The classic brewing control chart's target zone for drip coffee: roughly 1.15-1.35% TDS and 18-22% extraction."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/",
+      "/tools/brew-timer/"
+    ],
+    "related_entities": [
+      "brewing-method/espresso",
+      "brewing-method/v60",
+      "brewing-method/aeropress"
+    ],
+    "related_guides": [
+      "coffee-to-water-ratio",
+      "grind-size",
+      "coffee-brewing-temperature"
+    ],
+    "source_ids": [
+      "src-sca-brewing-chart",
+      "src-coffearium-extraction"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "how-to-bloom-coffee",
+    "title": "How to Bloom Coffee: The First Pour Explained",
+    "category": "Brewing Fundamentals",
+    "summary": "What the bloom is, why fresh coffee puffs up when water first hits it, and how long to wait before continuing your pour.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "What the bloom is",
+        "body": "The bloom is the first small pour of a filter brew: you wet all the grounds with a modest amount of water and pause before continuing. Freshly roasted coffee responds visibly - the bed swells, bubbles, and sometimes domes upward. That is carbon dioxide escaping.\n\nRoasting fills the bean's porous structure with CO2, and much of it remains trapped after roasting. When hot water hits the grounds, the gas rushes out. The SCA's freshness explainer notes that very fresh coffee produces stronger blooms during filter brewing precisely because it still holds more CO2."
+      },
+      {
+        "heading": "Why blooming helps",
+        "body": "Escaping gas pushes water away from the grounds. If you pour a full brew volume onto dry, gassy coffee, part of the water channels through without wetting everything evenly, and some grounds extract less than others. Letting the coffee degas first means the rest of your pour can saturate the bed uniformly.\n\nA good bloom also wets every particle early, which starts extraction evenly across the whole bed rather than just where the stream lands. The practical payoff is a more even, more predictable cup."
+      },
+      {
+        "heading": "How to bloom, step by step",
+        "body": "After adding your ground coffee and leveling the bed, pour just enough water to saturate all the grounds - roughly two to three times the weight of the coffee is a common amount. Alton Brown's pour over recipe uses 60 grams of water for his dose, poured slowly and evenly. Starbucks' home brewing guide suggests stopping once all grounds are wet.\n\nThen wait. Published guidance varies modestly: Starbucks recommends 15 to 30 seconds, Food Network about 30 seconds, and Alton Brown 45 seconds. Around 30 to 45 seconds suits most fresh coffees. When the swelling subsides, continue pouring the remaining water in slow, controlled additions."
+      },
+      {
+        "heading": "When the bloom matters less",
+        "body": "The bloom scales with freshness. A coffee roasted yesterday degasses aggressively and needs the full pause; a coffee a few weeks off roast has already released much of its CO2 and will barely bloom at all - that is normal, not a defect. Stale or pre-ground coffee may show almost no bloom because the gas is long gone.\n\nImmersion methods like French press do not require a separate bloom step because all the water and coffee are in contact from the start, though a brief stir serves a similar wetting purpose. The bloom is fundamentally a percolation technique, where water must flow through the bed evenly."
+      },
+      {
+        "heading": "Common bloom mistakes",
+        "body": "The most common mistake is pouring too much water too fast during the bloom, which starts an uncontrolled extraction before degassing finishes. Keep the bloom pour small and gentle. The second mistake is skipping the pause entirely with very fresh coffee, which can leave dry pockets and a sour, uneven cup.\n\nFinally, do not read quality into bloom size alone. A dramatic bloom tells you the coffee is fresh; it says nothing about whether the coffee is good. Taste is the verdict.\n\nOne more refinement: pour the bloom in a slow spiral from the center outward, and give the brewer a gentle swirl afterward if any dry clumps remain. The goal is simple - every particle wet, no channeling, no dry pockets - before the main pour begins. With practice the whole bloom stage takes under a minute and becomes second nature."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should I bloom coffee?",
+        "a": "About 30 to 45 seconds for fresh coffee; published guides range from 15 to 45 seconds depending on freshness and method."
+      },
+      {
+        "q": "How much water should I use for the bloom?",
+        "a": "Just enough to saturate all the grounds - roughly two to three times the coffee's weight is a common starting point."
+      },
+      {
+        "q": "Why doesn't my coffee bloom anymore?",
+        "a": "It has likely degassed with age. Little or no bloom is normal for coffee several weeks off roast or pre-ground coffee."
+      },
+      {
+        "q": "Do I need to bloom French press coffee?",
+        "a": "No. Immersion methods wet all the grounds at once; the bloom matters mainly for percolation methods like pour over."
+      }
+    ],
+    "related_tools": [
+      "/tools/brew-timer/",
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "brewing-method/v60",
+      "brewing-method/chemex",
+      "brewing-method/kalita-wave"
+    ],
+    "related_guides": [
+      "coffee-freshness-and-storage",
+      "coffee-to-water-ratio",
+      "grind-size"
+    ],
+    "source_ids": [
+      "src-starbucks-pourover",
+      "src-altonbrown-pourover",
+      "src-foodnetwork-pourover"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "water-for-coffee-brewing",
+    "title": "Water for Coffee Brewing: Minerals, Hardness, and What Actually Matters",
+    "category": "Water and Temperature",
+    "summary": "Why water chemistry changes your coffee, the SCA's published water parameters, and practical ways to improve your brew water at home.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "Coffee is mostly water",
+        "body": "A cup of filter coffee is roughly 98 percent water, as Perfect Daily Grind points out - so the water is not a neutral backdrop, it is the main ingredient by mass. Water is never just H2O either: it carries dissolved minerals, mainly calcium, magnesium, and carbonates, and those minerals change how coffee extracts and how it tastes.\n\nThe same beans brewed with different water can produce noticeably different cups. If your coffee tastes dull at home but vibrant at a café using the same beans, water is a prime suspect."
+      },
+      {
+        "heading": "The SCA water parameters",
+        "body": "The Specialty Coffee Association publishes target characteristics for brewing water, built from decades of extraction research. The figures commonly cited from that standard: total dissolved solids of 75 to 250 ppm with about 150 ppm as a target, pH near neutral around 7 (roughly 6.5 to 7.5), total alkalinity around 40 to 70 ppm as CaCO3, and water that is clear and free of odor - particularly chlorine, which masks coffee aromatics.\n\nThese numbers balance two goals at once: enough minerals to extract flavor properly, and few enough scale-forming minerals to protect kettles and espresso machines."
+      },
+      {
+        "heading": "Alkalinity matters more than pH",
+        "body": "It is tempting to obsess over pH, but SCA magazine research by water chemist Marco Wellinger argues that alkalinity - the water's buffering capacity - has a far larger effect on the acidity of the final cup than pH does, as long as pH is near neutral. Alkalinity neutralizes coffee acids; too much buffering flattens brightness, too little can leave a cup sharp and unbalanced.\n\nThe same work notes that the right water depends on the brew ratio: concentrated methods like espresso present much less water per gram of coffee than filter brewing, so water suited to espresso differs from water suited to filter."
+      },
+      {
+        "heading": "Hard water, soft water, and chlorine",
+        "body": "Very hard water - heavy in calcium carbonate - tends toward chalky, muted cups and accelerates limescale buildup in equipment. Very soft or distilled water lacks the minerals that help extract flavor and often produces flat, hollow coffee; pure distilled water is generally not recommended for brewing on its own.\n\nChlorine is a separate problem. Municipal chlorine is fine for safety but hurts coffee aroma, and it is easy to remove: a basic activated carbon filter, the kind in common filter pitchers, handles it."
+      },
+      {
+        "heading": "Practical ways to improve your water",
+        "body": "Start by learning what you have: a cheap TDS meter and your municipal water report tell you a lot. From there, the realistic options for most homes are a carbon filter pitcher for chlorine and some hardness, blending tap water with distilled water to bring high TDS down, or using distilled or reverse-osmosis water with added minerals for full control.\n\nYou do not need laboratory water to brew well. Clean, chlorine-free water with moderate mineral content gets you most of the way; the rest is refinement.\n\nConsistency is worth more than perfection here. Water that is slightly outside the ideal range but the same every day will produce repeatable coffee you can dial in, while water that swings with the seasons or the municipal supply forces you to re-adjust constantly. Pick a water approach you can sustain, note how your coffee tastes, and only then chase finer improvements."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the best water for brewing coffee?",
+        "a": "Clean, odor-free water with moderate mineral content - the SCA cites 75-250 ppm TDS, near-neutral pH, and low-to-moderate alkalinity."
+      },
+      {
+        "q": "Can I brew coffee with distilled water?",
+        "a": "It is not ideal on its own. Very soft water extracts poorly and tastes flat; add minerals or blend with tap water."
+      },
+      {
+        "q": "Does hard water ruin coffee?",
+        "a": "Very hard water can mute flavor and scale equipment. A carbon filter or blending with softer water usually helps."
+      },
+      {
+        "q": "Does water temperature interact with water quality?",
+        "a": "Yes - both affect extraction, but they are separate variables. See our brewing temperature guide for the thermal side."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "brewing-method/espresso",
+      "brewing-method/v60"
+    ],
+    "related_guides": [
+      "coffee-brewing-temperature",
+      "coffee-extraction-explained",
+      "coffee-to-water-ratio"
+    ],
+    "source_ids": [
+      "src-sca-water-acidity",
+      "src-pdg-water-2022",
+      "src-tww-sca-water"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "coffee-freshness-and-storage",
+    "title": "Coffee Freshness and Storage: How Long Beans Last and How to Keep Them",
+    "category": "Brewing Fundamentals",
+    "summary": "What 'fresh' means scientifically, the roast-date timeline, and the storage habits that actually preserve flavor - including when freezing makes sense.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "What freshness actually means",
+        "body": "Roasting traps carbon dioxide inside the bean's cellular structure, and that CO2 slowly leaks out - a process called degassing. The SCA's Coffee Decoded column, drawing on SCA freshness research, explains that degassing runs fast for roughly the first 20 days after roasting and then slows sharply. Because escaping CO2 carries aroma with it and shields the bean from oxygen, it doubles as a freshness clock.\n\nUsing degassing as the guide, the SCA suggests whole-bean coffee can reasonably be considered fresh for about three weeks after roasting. Ground coffee is a different story: the same CO2 loss happens in minutes, which is why grinding right before brewing matters so much."
+      },
+      {
+        "heading": "What makes coffee go stale",
+        "body": "Two processes flatten a coffee's flavor. Aromatic compounds dissipate into the air over time, and oxidation reacts with the bean's oils to create stale, sometimes rancid off-flavors. The accelerants are oxygen, heat, moisture, and light - plus surface area, which is why ground coffee stales so fast.\n\nSerious Eats, summarizing the SCA's Coffee Freshness Handbook, reports that coffee's major aroma compounds largely dissipate within about two to three weeks at room temperature regardless of storage, and that reducing a container's oxygen dramatically extends shelf life. Airtight and opaque is the theme."
+      },
+      {
+        "heading": "Roast dates and resting",
+        "body": "A printed roast date is the most useful freshness information on a bag. Coffee very fresh off the roast is not necessarily better - it is still degassing hard, which can make espresso run unevenly and filter brews bloom aggressively, so many brewers let beans rest a few days before brewing.\n\nAs a rough timeline synthesized from expert guidance: many coffees brew well from a few days to about two weeks off roast, remain very enjoyable for several weeks if stored well, and stay drinkable for a month or more, fading gradually rather than expiring on a fixed date."
+      },
+      {
+        "heading": "Day-to-day storage",
+        "body": "The daily routine is simple. Keep beans whole, sealed, and away from heat, light, and moisture. The original bag with its one-way valve is genuinely good storage - the valve lets CO2 out while limiting oxygen coming in - so decanting into a canister is optional, not mandatory. Grind only what you are about to brew.\n\nSkip the refrigerator for daily coffee. Repeatedly opening a cold container invites condensation and odor transfer, and the temperature benefit is small over a bag you will finish in a couple of weeks.\n\nBuying habits matter as much as containers. Purchasing smaller bags more often - sized to how much you actually brew - keeps you permanently inside the fresh window without any special equipment. A 250-gram bag finished in two weeks will almost always taste better than a kilogram bag rationed over two months, whatever the storage method."
+      },
+      {
+        "heading": "Freezing for the long term",
+        "body": "Freezing is a legitimate long-term strategy, not a myth. Deep cold dramatically slows degassing and staling. The rules that make it work: freeze only what you will not touch for weeks, portion it first, seal it well - taping over one-way valves, which can leak when frozen - and never move the same supply in and out repeatedly.\n\nWhen you take a portion out, let the sealed package come to room temperature before opening so condensation forms on the outside of the package, not on the beans. Once thawed, do not refreeze."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long does roasted coffee stay fresh?",
+        "a": "As a rough guide, whole beans are at their best within about two to four weeks of the roast date and remain drinkable for a month or more when stored well."
+      },
+      {
+        "q": "Should I store coffee in the fridge?",
+        "a": "No - daily refrigeration invites condensation and odor transfer. A cool, dark, airtight spot is better."
+      },
+      {
+        "q": "Can I freeze coffee beans?",
+        "a": "Yes, for long-term storage: portion, seal tightly, tape the valve, and do not repeatedly thaw and refreeze."
+      },
+      {
+        "q": "Does ground coffee go stale faster?",
+        "a": "Much faster. Grinding exposes far more surface area, and aroma loss accelerates within minutes to hours."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-cost-calculator/"
+    ],
+    "related_entities": [
+      "brewing-method/espresso",
+      "brewing-method/v60"
+    ],
+    "related_guides": [
+      "how-to-bloom-coffee",
+      "reading-a-coffee-label",
+      "coffee-to-water-ratio"
+    ],
+    "source_ids": [
+      "src-sca-fresh-coffee",
+      "src-seriouseats-storage",
+      "src-peets-freshness"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "slug": "reading-a-coffee-label",
+    "title": "How to Read a Coffee Bag Label: Origin, Process, Variety, and Roast Date",
+    "category": "Roasting and Flavor",
+    "summary": "Decode the fields on a specialty coffee bag - roast date, origin, process, variety, altitude, and tasting notes - and learn which ones actually predict flavor.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "Start with the roast date",
+        "body": "If a bag shows only one date, it should be the roast date - the day the beans came out of the roaster. It is the field that determines whether the rest of the label still means anything, because coffee loses aromatic complexity within weeks of roasting. A coffee inside its first few weeks will deliver the cup the label describes; the same coffee months later will taste flat no matter how prestigious the origin.\n\nA 'best by' date alone is a weaker signal, since it does not tell you when the coffee was roasted. Many specialty roasters print the roast date prominently for exactly this reason."
+      },
+      {
+        "heading": "Origin: the biggest flavor clue",
+        "body": "The origin line names the country, region, or farm where the coffee grew, and it is the strongest single predictor of style. Broadly, Ethiopian coffees lean floral and fruity, Kenyan coffees toward juicy, blackcurrant-like acidity, Colombian coffees toward balanced caramel sweetness, and Brazilian coffees toward chocolate and nuts with lower acidity. The more specific the label - a region, a washing station, a producer's name - the more traceable the coffee.\n\nTreat country-level descriptions as directions, not guarantees: variety, process, and roast can pull a coffee well away from its origin's stereotype."
+      },
+      {
+        "heading": "Process: the loudest knob",
+        "body": "The process line says how the fruit was removed from the seed, and it can change the cup as much as origin does. Washed coffees tend toward clean, bright, transparent cups. Naturals, dried inside the whole cherry, tend toward sweet, heavy, fruit-forward cups. Honey process sits between them, and anaerobic or experimental lots signal intense, fermentation-driven flavors.\n\nIf you know you love bright, tea-like coffee, 'washed' is a reliable filter; if you want jammy fruit, look for 'natural.' Our processing guides break down what each method involves."
+      },
+      {
+        "heading": "Variety and altitude",
+        "body": "Variety is the coffee plant's cultivar - Bourbon, Typica, Caturra, Geisha, SL28, and others. It nudges flavor potential without determining it: Geisha is famous for floral, tea-like delicacy, while SL28 from Kenya is associated with blackcurrant intensity, but growing conditions and processing still do most of the talking.\n\nAltitude, listed in meters above sea level, correlates with slower cherry development at cooler temperatures, which generally means denser beans and brighter, more complex cups. Above roughly 1,500 meters is often cited as high-grown territory. Like everything on the bag, it is a tendency, not a promise."
+      },
+      {
+        "heading": "Roast level, tasting notes, and the rest",
+        "body": "Roast level tells you how much of the flavor comes from the bean versus the roaster: lighter roasts preserve more origin character and acidity, darker roasts trade that for roast-driven chocolate and caramel notes. Tasting notes - 'blueberry,' 'jasmine,' 'toffee' - describe flavors naturally present in the coffee; nothing is added.\n\nLegacy grade codes like SHB or AA are size and altitude classifications rather than flavor guarantees, and certifications such as organic or fair trade signal sourcing priorities, not cup quality. Read them as context, not verdicts.\n\nPut the fields together and the label becomes a prediction tool. An Ethiopian natural, light roast, with blueberry and jasmine notes tells you to expect a bright, fruit-heavy cup best shown in a pour over; a Brazilian pulped natural, medium-dark, with chocolate and peanut notes points toward espresso or milk drinks. Ten seconds of reading replaces a blind purchase."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the most important thing on a coffee bag?",
+        "a": "The roast date. Freshness determines whether the other information still describes the coffee in the bag."
+      },
+      {
+        "q": "Do tasting notes mean flavors were added?",
+        "a": "No. They describe flavors that develop naturally from origin, variety, process, and roast."
+      },
+      {
+        "q": "What does 'washed' mean on a coffee bag?",
+        "a": "The fruit was removed before the seed dried, which typically produces a clean, bright cup."
+      },
+      {
+        "q": "Is a single origin better than a blend?",
+        "a": "Neither is better. Single origins are distinctive and seasonal; blends are built for balance and consistency."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-cost-calculator/"
+    ],
+    "related_entities": [
+      "origin/ethiopia",
+      "origin/kenya",
+      "origin/colombia",
+      "origin/brazil",
+      "variety/geisha",
+      "variety/bourbon",
+      "variety/sl28",
+      "processing-method/washed",
+      "processing-method/natural"
+    ],
+    "related_guides": [
+      "coffee-processing-methods",
+      "washed-vs-natural",
+      "coffee-freshness-and-storage"
+    ],
+    "source_ids": [
+      "src-beanbox-label",
+      "src-tapestry-label"
+    ],
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

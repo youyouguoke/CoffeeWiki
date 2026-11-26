@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import CoffeeCalculator from '../../../components/tools/CoffeeCalculator';
+---
+<BaseLayout
+  title="Coffee Calculator — Dose, Water & Ratio"
+  description="Calculate coffee dose, water amount, and coffee-to-water ratio in three modes. Transparent formulas, gram and milliliter units, ratio presets 1:15–1:17 and custom."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Coffee Calculator' }]} />
+  <section class="max-w-[920px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Tool</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Coffee Calculator</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+      Calculate coffee dose, water amount, or scale by cups. Pick a ratio preset or enter your own.
+    </p>
+
+    <CoffeeCalculator client:load />
+
+    <!-- Ratio reference -->
+    <section class="mt-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Ratio reference</h2>
+      <div class="card overflow-hidden">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-surface-container">
+              <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Ratio</th>
+              <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Character</th>
+              <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">20 g coffee → water</th>
+            </tr>
+          </thead>
+          <tbody class="tnum">
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:15</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Stronger, more concentrated cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">300 ml</td></tr>
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:16</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Balanced middle ground, common starting point</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">320 ml</td></tr>
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:17</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Lighter, more delicate cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">340 ml</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-space-sm font-body-sm text-body-sm text-text-muted">
+        These presets are common starting points, not universal standards — adjust to your taste and recipe.
+      </p>
+    </section>
+
+    <!-- Usage guide -->
+    <section class="mt-space-xl grid md:grid-cols-3 gap-gutter">
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">science</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Formula shown</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Every result displays the exact arithmetic used, so you can verify or reproduce it by hand.</p>
+      </div>
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">straighten</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Units kept honest</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Grams and milliliters are separate dimensions. The only bridge is the stated 1 g ≈ 1 ml water assumption.</p>
+      </div>
+      <div class="card p-space-lg">
+        <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">content_copy</span>
+        <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Copy &amp; go</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Copy the result summary to your notes, or reset and recalculate for the next brew.</p>
+      </div>
+    </section>
+
+    <!-- Related -->
+    <section class="mt-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/learn/coffee-to-water-ratio/" class="chip hover:bg-surface-container-high transition-colors">Guide: Coffee-to-water ratio</a>
+        <a href="/recipes/" class="chip hover:bg-surface-container-high transition-colors">Brewing recipes</a>
+        <a href="/tools/brew-timer/" class="chip hover:bg-surface-container-high transition-colors">Brew Timer</a>
+        <a href="/coffee-database/brewing/" class="chip hover:bg-surface-container-high transition-colors">Database: Brewing methods</a>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

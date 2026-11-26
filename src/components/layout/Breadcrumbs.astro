@@ -1,0 +1,36 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+const site = Astro.site ?? new URL('https://coffeewiki.org');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, site).toString() } : {}),
+  })),
+};
+---
+<nav aria-label="Breadcrumb" class="max-w-[1120px] mx-auto px-margin pt-space-md">
+  <ol class="flex flex-wrap items-center gap-1 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">
+    {crumbs.map((c, i) => (
+      <li class="flex items-center gap-1">
+        {i > 0 && <span class="material-symbols-outlined text-[12px] text-outline-variant">chevron_right</span>}
+        {c.href ? (
+          <a href={c.href} class="hover:text-primary-container transition-colors">{c.label}</a>
+        ) : (
+          <span class="text-on-surface-variant" aria-current="page">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

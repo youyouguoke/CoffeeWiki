@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page Not Found" description="The page you are looking for does not exist.">
+  <section class="max-w-[760px] mx-auto px-margin py-space-xl text-center">
+    <p class="font-label-numeric text-[80px] leading-none tnum text-crema font-medium">404</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mt-space-md mb-space-sm">This page didn't extract</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-xl">The page you are looking for doesn't exist or may have moved.</p>
+    <div class="flex flex-wrap justify-center gap-space-sm">
+      <a href="/" class="btn-primary">Back to home</a>
+      <a href="/search/" class="btn-secondary">Search CoffeeWiki</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import VerificationBadge from '../../../components/ui/VerificationBadge.astro';
+import SourceBlock from '../../../components/ui/SourceBlock.astro';
+import { entityTypes, sourcesFor, recipes } from '../../../lib/data';
+import type { Entity, RelationshipType } from '../../../lib/types';
+
+export function getStaticPaths() {
+  const paths: { params: { type: string; slug: string }; props: { entity: Entity; typeDef: (typeof entityTypes)[number] } }[] = [];
+  for (const t of entityTypes) {
+    for (const e of t.data) {
+      paths.push({ params: { type: t.key, slug: e.slug }, props: { entity: e, typeDef: t } });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  entity: Entity;
+  typeDef: (typeof entityTypes)[number];
+}
+const { entity: e, typeDef } = Astro.props;
+const sources = sourcesFor(e.source_ids);
+
+const relLabels: Record<RelationshipType, string> = {
+  GROWN_IN: 'Grown in',
+  ASSOCIATED_WITH: 'Associated with',
+  PROCESSED_BY: 'Processed by',
+  APPLIED_TO: 'Applied to',
+  USES: 'Uses',
+  REQUIRES: 'Requires',
+  RELATED_TO: 'Related to',
+  HAS_VARIATION: 'Has variation',
+  PRODUCES: 'Produces',
+  COMPARED_WITH: 'Compared with',
+};
+
+function resolveTarget(slug: string): { href: string; name: string; typeLabel: string } | null {
+  // Prefer same-type match, then any type.
+  const same = typeDef.data.find((x) => x.slug === slug);
+  if (same) return { href: `/coffee-database/${typeDef.key}/${slug}/`, name: same.name, typeLabel: typeDef.label };
+  for (const t of entityTypes) {
+    const hit = t.data.find((x) => x.slug === slug);
+    if (hit) return { href: `/coffee-database/${t.key}/${slug}/`, name: hit.name, typeLabel: t.label };
+  }
+  return null;
+}
+
+const resolved = e.relationships
+  .map((r) => ({ rel: r, target: resolveTarget(r.target_slug) }))
+  .filter((x) => x.target !== null);
+
+const relatedRecipes =
+  e.entity_type === 'brewing-method'
+    ? recipes.filter((r) => r.brewing_method === e.slug).slice(0, 3)
+    : [];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: e.name,
+  description: e.description,
+  inDefinedTermSet: 'https://coffeewiki.org/coffee-database/',
+  ...(e.aliases.length > 0 ? { alternateName: e.aliases } : {}),
+};
+---
+<BaseLayout title={`${e.name} — Coffee Database`} description={e.description.slice(0, 155)} jsonLd={jsonLd}>
+  <Breadcrumbs crumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Coffee Database', href: '/coffee-database/' },
+    { label: typeDef.label, href: `/coffee-database/${typeDef.key}/` },
+    { label: e.name },
+  ]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <div class="flex flex-wrap items-center gap-space-sm mb-space-sm">
+      <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{typeDef.type.replace(/-/g, ' ')}</span>
+      <VerificationBadge status={e.verification_status} />
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{e.name}</h1>
+    {e.aliases.length > 0 && (
+      <p class="font-body-sm text-body-sm text-text-muted mb-space-md">Also known as: {e.aliases.join(', ')}</p>
+    )}
+    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl">{e.description}</p>
+
+    <!-- Key facts -->
+    {e.key_facts.length > 0 && (
+      <section class="card p-space-lg mb-space-xl" aria-label="Key facts">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Key facts</h2>
+        <dl class="space-y-space-sm">
+          {e.key_facts.map((f) => (
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-space-md border-b border-oat-milk last:border-0 pb-space-sm last:pb-0">
+              <dt class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted sm:w-44 shrink-0">{f.label}</dt>
+              <dd class="font-body-md text-body-md text-on-surface flex-1">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    <!-- Relationships -->
+    {resolved.length > 0 && (
+      <section class="mb-space-xl" aria-label="Related entries">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related entries</h2>
+        <div class="flex flex-wrap gap-2">
+          {resolved.map(({ rel, target }) => (
+            <a href={target!.href} class="card px-4 py-3 hover:shadow-card-hover transition-all group">
+              <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel block">{relLabels[rel.type]}</span>
+              <span class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{target!.name}</span>
+              <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted block">{target!.typeLabel}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedRecipes.length > 0 && (
+      <section class="mb-space-xl" aria-label="Related recipes">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Recipes using {e.name}</h2>
+        <div class="grid sm:grid-cols-2 gap-gutter">
+          {relatedRecipes.map((r) => (
+            <a href={`/recipes/${r.method_path}/`} class="card p-space-md group hover:shadow-card-hover transition-all">
+              <p class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{r.title}</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">{r.short_description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <SourceBlock sources={sources} lastVerified={e.last_verified} />
+  </article>
+</BaseLayout>

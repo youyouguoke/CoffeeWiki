@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import VerificationBadge from '../../components/ui/VerificationBadge.astro';
+import SourceBlock from '../../components/ui/SourceBlock.astro';
+import { recipes, sourcesFor, fmtRange, fmtSeconds } from '../../lib/data';
+import type { Recipe } from '../../lib/types';
+
+export function getStaticPaths() {
+  return recipes.map((r) => ({
+    params: { path: r.method_path },
+    props: { recipe: r },
+  }));
+}
+
+interface Props {
+  recipe: Recipe;
+}
+const { recipe: r } = Astro.props;
+const sources = sourcesFor(r.source_ids);
+const related = recipes.filter((x) => x.slug !== r.slug && (x.brewing_method === r.brewing_method || x.method_path.split('/')[0] === r.method_path.split('/')[0])).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: r.title,
+  description: r.short_description,
+  author: { '@type': 'Organization', name: r.author_credit },
+  recipeCategory: 'Beverage',
+  recipeCuisine: 'Coffee',
+  ...(typeof r.total_brew_time_s === 'number' ? { totalTime: `PT${Math.round(r.total_brew_time_s / 60)}M` } : {}),
+  recipeIngredient: [
+    `${fmtRange(r.coffee_dose_g, ' g')} coffee`,
+    `${fmtRange(r.water_ml, ' ml')} water`,
+  ],
+  recipeInstructions: r.steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.title,
+    text: s.instruction,
+  })),
+};
+---
+<BaseLayout title={r.title} description={r.short_description} jsonLd={jsonLd} ogType="article">
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Recipes', href: '/recipes/' }, { label: r.title }]} />
+  <article class="max-w-[920px] mx-auto px-margin py-space-xl">
+    <div class="flex flex-wrap items-center gap-space-sm mb-space-sm">
+      <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{r.brewing_method.replace(/-/g, ' ')}</span>
+      <VerificationBadge status={r.verification_status} />
+      <span class="chip">{r.recipe_type}</span>
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{r.title}</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-md">{r.short_description}</p>
+    <p class="font-body-sm text-body-sm text-text-muted mb-space-xl">By {r.author_credit} · Updated {r.updated_at}</p>
+
+    <!-- Parameter panel -->
+    <section class="card p-space-lg mb-space-xl" aria-label="Recipe parameters">
+      <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Parameters</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-md">
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Coffee dose</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtRange(r.coffee_dose_g, ' g')}</p>
+        </div>
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtRange(r.water_ml, ' ml')}</p>
+        </div>
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{r.ratio}</p>
+        </div>
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Temperature</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{r.water_temp_c === null ? 'Not Specified' : `${fmtRange(r.water_temp_c, ' °C')}`}</p>
+        </div>
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Grind</p>
+          <p class="font-body-sm text-body-sm text-primary-container font-medium">{r.grind_size ?? 'Not Specified'}</p>
+        </div>
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Total time</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtSeconds(r.total_brew_time_s)}</p>
+        </div>
+      </div>
+      {r.equipment.length > 0 && (
+        <p class="mt-space-md pt-space-md border-t border-oat-milk font-body-sm text-body-sm text-on-surface-variant">
+          <span class="font-label-caps text-label-caps uppercase text-text-muted mr-2">Equipment</span>{r.equipment.join(' · ')}
+        </p>
+      )}
+    </section>
+
+    <!-- Actions -->
+    <div class="flex flex-wrap gap-space-sm mb-space-xl">
+      <a href={`/tools/coffee-calculator/`} class="btn-primary">
+        <span class="material-symbols-outlined text-[16px]">calculate</span>
+        <span>Adjust Recipe</span>
+      </a>
+      <a href="/tools/brew-timer/" class="btn-secondary">
+        <span class="material-symbols-outlined text-[16px]">timer</span>
+        <span>Start Brew Timer</span>
+      </a>
+    </div>
+
+    <!-- Steps -->
+    <section class="mb-space-xl" aria-label="Brewing steps">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Brewing steps</h2>
+      <ol class="space-y-space-sm">
+        {r.steps.map((s, i) => (
+          <li class="card p-space-md flex gap-space-md">
+            <span class="w-8 h-8 rounded-full bg-primary-container text-surface-bright flex items-center justify-center font-label-numeric text-label-numeric tnum shrink-0">{i + 1}</span>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-headline-sm text-headline-sm text-primary-container">{s.title}</h3>
+                <div class="flex gap-space-md font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted tnum">
+                  {typeof s.time_s === 'number' && <span>at {fmtSeconds(s.time_s)}</span>}
+                  {typeof s.water_ml === 'number' && <span>{s.water_ml} ml total</span>}
+                </div>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-1">{s.instruction}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Adjustment guide -->
+    <section class="mb-space-xl" aria-label="Adjustment guide">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Adjusting the brew</h2>
+      <p class="font-body-sm text-body-sm text-text-muted mb-space-md">General brewing guidance — not specific to this recipe's source.</p>
+      <div class="grid md:grid-cols-3 gap-gutter">
+        <div class="card p-space-lg">
+          <p class="font-label-caps text-label-caps uppercase tracking-wider text-warning mb-1">Tastes sour / under-extracted</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">{r.adjustment.sour}</p>
+        </div>
+        <div class="card p-space-lg">
+          <p class="font-label-caps text-label-caps uppercase tracking-wider text-warning mb-1">Tastes bitter / over-extracted</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">{r.adjustment.bitter}</p>
+        </div>
+        <div class="card p-space-lg">
+          <p class="font-label-caps text-label-caps uppercase tracking-wider text-warning mb-1">Tastes weak / too strong</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">{r.adjustment.weak}</p>
+        </div>
+      </div>
+    </section>
+
+    {r.notes && (
+      <section class="mb-space-xl card p-space-lg bg-surface-container-low/60">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Notes</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">{r.notes}</p>
+      </section>
+    )}
+
+    <div class="mb-space-xl">
+      <SourceBlock sources={sources} lastVerified={r.updated_at} />
+    </div>
+
+    {related.length > 0 && (
+      <section aria-label="Related recipes">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related recipes</h2>
+        <div class="grid sm:grid-cols-3 gap-gutter">
+          {related.map((x) => (
+            <a href={`/recipes/${x.method_path}/`} class="card p-space-md group hover:shadow-card-hover transition-all">
+              <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-1">{x.brewing_method.replace(/-/g, ' ')}</p>
+              <p class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{x.title}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

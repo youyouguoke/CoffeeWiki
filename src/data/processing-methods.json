@@ -1,0 +1,347 @@
+[
+  {
+    "id": "processing-method-washed",
+    "entity_type": "processing-method",
+    "slug": "washed",
+    "name": "Washed (Wet Process)",
+    "description": "In the washed (wet) process, the fruit covering the coffee beans is removed before the beans are dried; it is one of the three traditional processing methods and the coffee it yields is called washed. The International Trade Centre describes the washed method as the most common of the three and as often producing the highest quality, while noting it demands considerable skill and a great deal of water. After pulping, the remaining mucilage is removed either by the classic ferment-and-wash method or by mechanical demucilaging.",
+    "aliases": [
+      "Wet process",
+      "Washed coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "The fruit covering the beans is removed before drying; the coffee it yields is called washed.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Industry standing",
+        "value": "The International Trade Centre describes washed as the most common of the three traditional methods and as often producing the highest quality.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Mucilage removal",
+        "value": "Residual pulp is removed by ferment-and-wash (microbial breakdown of cellulose, then washing) or by mechanical demucilaging.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "natural",
+        "note": "Washed removes the fruit before drying; natural dries the whole cherry."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "honey",
+        "note": "Honey leaves mucilage on the parchment during drying; washed removes it."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "costa-rica",
+        "note": "Costa Rican coffee is washed and depulped at beneficio processing plants."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-production"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "processing-method-natural",
+    "entity_type": "processing-method",
+    "slug": "natural",
+    "name": "Natural (Dry Process)",
+    "description": "The dry (natural or unwashed) process is the oldest method of processing coffee: the whole cherry, after harvest and cleaning, is dried in the sun on tables or in thin layers on patios. It is used for about 90% of the arabica coffee produced in Brazil and most of the coffees produced in Ethiopia, Haiti and Paraguay, and almost all robustas are processed this way. It is not practical in very rainy regions, where the humidity is too high or it rains frequently during harvesting.",
+    "aliases": [
+      "Dry process",
+      "Unwashed",
+      "Natural coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "The entire cherry is cleaned and then dried in the sun on tables or in thin layers on patios; the oldest processing method.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Usage",
+        "value": "Used for about 90% of the arabica produced in Brazil and most coffees of Ethiopia, Haiti and Paraguay; almost all robustas are dry processed.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Climate constraint",
+        "value": "Not practical in very rainy regions or where humidity is too high during harvesting.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "washed",
+        "note": "Natural dries the whole cherry; washed removes the fruit first."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "ethiopia",
+        "note": "Most coffees produced in Ethiopia are dry processed."
+      },
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "brazil",
+        "note": "About 90% of Brazilian arabica is dry processed."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-production"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "processing-method-honey",
+    "entity_type": "processing-method",
+    "slug": "honey",
+    "name": "Honey (Pulped Natural)",
+    "description": "In the honey (pulped natural) process, the skin of the cherry is removed but the mucilage is left on the parchment; the beans are fermented and dried with the mucilage in place and the washing step is omitted. Depending on how much mucilage is retained, the result is described as yellow, red or black honey. It is grouped with wet-hulling as a semi-dry or semi-washed method, and honey processing is associated with fruitier-tasting coffees and enhanced body compared with washed processing.",
+    "aliases": [
+      "Pulped natural",
+      "Semi-washed"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "The skin is removed and the mucilage left on the parchment; beans are fermented and dried with it in place, and washing is omitted.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Mucilage levels",
+        "value": "Depending on how much mucilage is retained, the result is described as yellow, red or black honey.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Cup effect",
+        "value": "Honey processing results in fruitier-tasting coffees and enhances body, especially compared to washed processing.",
+        "source_ids": [
+          "src-pdg-experimental-processing"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "washed",
+        "note": "Honey omits the washing step and dries the beans with mucilage intact."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "wet-hulled",
+        "note": "Honey and wet-hulling are grouped together as semi-dry or semi-washed methods; yellow, red and black honey are mucilage-level variations."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-production",
+      "src-pdg-experimental-processing"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "processing-method-anaerobic",
+    "entity_type": "processing-method",
+    "slug": "anaerobic",
+    "name": "Anaerobic Fermentation",
+    "description": "Anaerobic fermentation processes coffee in hermetically sealed containers — such as large tanks, plastic barrels or bags — without oxygen, so microorganisms break down the sugars at a much slower rate, creating a more complex and nuanced flavor profile. It can be carried out with whole cherries (natural anaerobic, sometimes for up to 96 hours) or with depulped, washed-style coffee fermented without skin, flesh or mucilage. The resulting cups are often more intense, fruit-forward and wine-like; if variables are not tightly controlled, over-fermentation can produce off-flavors such as sour milk or rotten fruit.",
+    "aliases": [
+      "Anaerobic coffee",
+      "Anaerobic processed"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "Coffee is fermented in hermetically sealed containers in an oxygen-free environment, slowing microbial sugar breakdown.",
+        "source_ids": [
+          "src-pdg-experimental-processing"
+        ]
+      },
+      {
+        "label": "Variants",
+        "value": "Natural anaerobic uses whole cherries fermented for as long as 96 hours; washed anaerobic is fermented with no skin, flesh or mucilage on the beans.",
+        "source_ids": [
+          "src-pdg-experimental-processing"
+        ]
+      },
+      {
+        "label": "Risks",
+        "value": "When carried out incorrectly, experimental processing can produce flavors of sour milk, rotten fruit or low-quality wine.",
+        "source_ids": [
+          "src-pdg-experimental-processing"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "PRODUCES",
+        "target_slug": "fruity",
+        "note": "Anaerobic fermentation is associated with more complex, fruit-forward and wine-like flavor profiles."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "carbonic-maceration",
+        "note": "Carbonic maceration is a related technique in which tanks are flushed with carbon dioxide."
+      }
+    ],
+    "source_ids": [
+      "src-pdg-experimental-processing"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "processing-method-wet-hulled",
+    "entity_type": "processing-method",
+    "slug": "wet-hulled",
+    "name": "Wet-Hulled (Giling Basah)",
+    "description": "Wet hulling, known in Indonesia as giling basah ('wet grinding'), is used by smallholders in Sumatra, Sulawesi, Flores and Papua. Its distinctive feature is that the parchment is removed while the bean is still wet, rather than after drying. The practice is a response to Indonesia's climate: the rainy season coincides with the harvest and drying can otherwise take two to three weeks. Sumatran green coffee's distinctive bluish color is attributed to this processing method and the lack of iron in the soil.",
+    "aliases": [
+      "Giling basah",
+      "Wet hulling",
+      "Semi-washed (Indonesia)"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "The parchment is removed while the bean is still wet, rather than after drying; known in Indonesia as giling basah ('wet grinding').",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Where used",
+        "value": "Used by smallholders in Sumatra, Sulawesi, Flores and Papua.",
+        "source_ids": [
+          "src-wiki-coffee-production"
+        ]
+      },
+      {
+        "label": "Climate driver and appearance",
+        "value": "A response to the rainy harvest season (drying can otherwise take two to three weeks); Sumatran green beans have a distinctive bluish color attributed to the method and soil.",
+        "source_ids": [
+          "src-wiki-coffee-production",
+          "src-wiki-indonesia"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "APPLIED_TO",
+        "target_slug": "indonesia",
+        "note": "Characteristic of smallholder coffee in Sumatra, Sulawesi, Flores and Papua."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "washed",
+        "note": "Unlike fully washed processing, wet-hulling removes the parchment before the bean is fully dried."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-production",
+      "src-wiki-indonesia"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "processing-method-carbonic-maceration",
+    "entity_type": "processing-method",
+    "slug": "carbonic-maceration",
+    "name": "Carbonic Maceration",
+    "description": "Carbonic maceration is a technique adapted from Beaujolais winemaking in which whole, ripe coffee cherries are placed inside a hermetic stainless steel tank — flushed with carbon dioxide to remove oxygen — and left to undergo anaerobic fermentation before processing. The fermentation brings out intense aromas, with a taste profile akin to red wine and whisky, and produces a full-bodied cup. Known varieties processed with semi-carbonic maceration include red and yellow Catuai. The resulting flavors are very fruity and wine-like, with herbal, floral, tropical fruit or boozy notes also reported.",
+    "aliases": [
+      "Semi-carbonic maceration"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "Whole ripe cherries are placed in a hermetic stainless steel tank and left to undergo anaerobic fermentation; tanks are flushed with carbon dioxide to remove oxygen.",
+        "source_ids": [
+          "src-wiki-carbonic-maceration",
+          "src-pdg-experimental-processing"
+        ]
+      },
+      {
+        "label": "Cup profile",
+        "value": "Brings out intense aromas with a taste profile akin to red wine and whisky; usually produces a full-bodied cup.",
+        "source_ids": [
+          "src-wiki-carbonic-maceration"
+        ]
+      },
+      {
+        "label": "Origin of the technique",
+        "value": "Adapted from a winemaking technique associated with the French Beaujolais region; known processed varieties include red and yellow Catuai.",
+        "source_ids": [
+          "src-wiki-carbonic-maceration"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "anaerobic",
+        "note": "Carbonic maceration is similar to anaerobic fermentation but flushes the tanks with CO2."
+      },
+      {
+        "type": "PRODUCES",
+        "target_slug": "fruity",
+        "note": "Resulting flavors are very fruity and wine-like, with herbal, floral and tropical notes reported."
+      },
+      {
+        "type": "PRODUCES",
+        "target_slug": "floral",
+        "note": "Herbal and floral flavor notes are reported among the resulting profiles."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-carbonic-maceration",
+      "src-pdg-experimental-processing"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

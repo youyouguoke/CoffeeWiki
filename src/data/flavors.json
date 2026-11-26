@@ -1,0 +1,408 @@
+[
+  {
+    "id": "flavor-floral",
+    "entity_type": "flavor",
+    "slug": "floral",
+    "name": "Floral",
+    "description": "Floral is a coffee aroma descriptor reminiscent of the fragrance of flowers, associated with scents such as honeysuckle, jasmine, dandelion and nettles. It is mainly found alongside an intense fruity or green aroma and is rarely perceived at high intensity by itself. The WCR Sensory Lexicon includes Floral and Jasmine among its 110 measured coffee attributes.",
+    "aliases": [
+      "Floral notes",
+      "Flowery"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "An aroma descriptor similar to the fragrance of flowers, including honeysuckle, jasmine, dandelion and nettles.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Intensity",
+        "value": "Mainly found when an intense fruity or green aroma is perceived, and rarely found at high intensity by itself.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "Floral and Jasmine are among the 110 flavor, aroma and texture attributes in the WCR Sensory Lexicon.",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "geisha",
+        "note": "Panamanian Geisha is known for delicate floral and jasmine-like aromas, per World Coffee Research."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "fruity",
+        "note": "Floral notes often appear alongside intense fruity aromas in coffee."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-fruity",
+    "entity_type": "flavor",
+    "slug": "fruity",
+    "name": "Fruity",
+    "description": "Fruity is a coffee aroma descriptor reminiscent of the odour and taste of fruit, with the natural aroma of berries highly associated with it. The perception of high acidity in some coffees is correlated with the citrus characteristic, and tasters are cautioned not to apply the descriptor to unripe or overripe fruit. Experimental processes such as honey and anaerobic fermentation are associated with fruitier-tasting coffees.",
+    "aliases": [
+      "Fruit notes",
+      "Fruit-forward"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "An aroma reminiscent of the odour and taste of fruit; the natural aroma of berries is highly associated with this attribute.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Cupping caution",
+        "value": "Tasters are cautioned not to use this attribute to describe the aroma of unripe or overripe fruit.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Processing link",
+        "value": "Honey and anaerobic processing methods result in fruitier-tasting coffees compared to washed processing.",
+        "source_ids": [
+          "src-pdg-experimental-processing"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "HAS_VARIATION",
+        "target_slug": "citrus",
+        "note": "Citrus is the fruit sub-descriptor correlated with high acidity in coffee."
+      },
+      {
+        "type": "HAS_VARIATION",
+        "target_slug": "berry",
+        "note": "The natural aroma of berries is highly associated with the fruity descriptor."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "anaerobic",
+        "note": "Anaerobic fermentation is associated with fruit-forward flavor profiles."
+      },
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "honey",
+        "note": "Honey processing results in fruitier-tasting coffees."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-pdg-experimental-processing"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-citrus",
+    "entity_type": "flavor",
+    "slug": "citrus",
+    "name": "Citrus",
+    "description": "Citrus is a fruit-family aroma descriptor in coffee cupping, grouped with fruity notes as 'fruity/citrussy'. The perception of high acidity in some coffees is correlated with the citrus characteristic. As with other fruit descriptors, tasters are cautioned not to confuse it with the aroma of unripe or overripe fruit.",
+    "aliases": [
+      "Citrussy",
+      "Citrus notes"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Grouped with fruity aromas in cupping; reminiscent of citrus fruit character.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Acidity correlation",
+        "value": "The perception of high acidity in some coffees is correlated with the citrus characteristic.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "fruity",
+        "note": "Citrus is treated as part of the fruity descriptor family in cupping."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-chocolate",
+    "entity_type": "flavor",
+    "slug": "chocolate",
+    "name": "Chocolate",
+    "description": "Chocolate-like is a coffee aroma descriptor reminiscent of the aroma and flavor of cocoa powder and chocolate, including dark and milk chocolate, and is sometimes referred to as a sweet aroma. Sweetness in coffee is commonly associated with sweet aroma descriptors such as fruity, chocolate and caramel. Kenyan coffee aroma may include notes of cocoa.",
+    "aliases": [
+      "Chocolatey",
+      "Cocoa",
+      "Chocolate notes"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Reminiscent of the aroma and flavor of cocoa powder and chocolate (dark and milk chocolate); sometimes referred to as sweet.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Sweetness association",
+        "value": "Sweetness is commonly associated with sweet aroma descriptors such as fruity, chocolate and caramel.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Origin association",
+        "value": "Kenyan coffee is characterized by intense flavor, full body and aroma, which may include notes of cocoa.",
+        "source_ids": [
+          "src-wiki-kenya"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "ASSOCIATED_WITH",
+        "target_slug": "kenya",
+        "note": "Kenyan coffee aroma may include notes of cocoa."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "caramelized",
+        "note": "Both are grouped among sweet aroma descriptors in cupping."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "nutty",
+        "note": "Both are common sweet-leaning aroma descriptors in cupping."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-wiki-kenya"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-nutty",
+    "entity_type": "flavor",
+    "slug": "nutty",
+    "name": "Nutty",
+    "description": "Nutty is a coffee aroma descriptor reminiscent of the odour and flavor of fresh nuts, distinct from rancid nuts and not of bitter almonds. It is one of the standard aroma descriptors used by coffee tasters. The WCR Sensory Lexicon includes Almond among its measured attributes.",
+    "aliases": [
+      "Nutty notes",
+      "Nut-like"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Reminiscent of the odour and flavor of fresh nuts, distinct from rancid nuts and not of bitter almonds.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "Almond is among the attributes referenced in WCR Sensory Lexicon 2.0.",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "chocolate",
+        "note": "Both are common sweet-leaning descriptors in coffee cupping."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-caramelized",
+    "entity_type": "flavor",
+    "slug": "caramelized",
+    "name": "Caramelized",
+    "description": "Caramel is a coffee aroma descriptor reminiscent of the odour and flavor produced when caramelizing sugar without burning it. Tasters are cautioned not to use this attribute to describe a burning note. Caramel is one of the sweet aroma descriptors commonly associated with coffee sweetness.",
+    "aliases": [
+      "Caramel",
+      "Caramel notes"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Reminiscent of the odour and flavor produced when caramelizing sugar without burning it.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Cupping caution",
+        "value": "Tasters should be cautioned not to use this attribute to describe a burning note.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "chocolate",
+        "note": "Both are grouped among sweet aroma descriptors in cupping."
+      },
+      {
+        "type": "RELATED_TO",
+        "target_slug": "nutty",
+        "note": "Both are common sweet-leaning descriptors in coffee cupping."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-berry",
+    "entity_type": "flavor",
+    "slug": "berry",
+    "name": "Berry",
+    "description": "Berry describes the natural aroma of berries in coffee, which is highly associated with the fruity descriptor in cupping. Berry-like notes are among the fruit characters that coffee tasters evaluate when describing flavor. The WCR Sensory Lexicon includes specific fruit attributes such as Apple, Grape, Coconut and Pineapple among its references.",
+    "aliases": [
+      "Berry notes",
+      "Berries"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "The natural aroma of berries is highly associated with the fruity descriptor in coffee cupping.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "The WCR Sensory Lexicon includes fruit attributes such as Apple, Grape, Coconut and Pineapple among its 110 attributes.",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "fruity",
+        "note": "Berry is a fruit-family descriptor strongly associated with the general fruity note."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "flavor-spicy",
+    "entity_type": "flavor",
+    "slug": "spicy",
+    "name": "Spicy",
+    "description": "Spicy is a coffee aroma descriptor typical of the odour of sweet spices such as cloves, cinnamon and allspice. Tasters are cautioned not to use this term to describe the aroma of savoury spices such as pepper, oregano and Indian spices. The WCR Sensory Lexicon includes Brown Spice among its measured attributes.",
+    "aliases": [
+      "Spice notes",
+      "Spicy notes"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Typical of the odour of sweet spices such as cloves, cinnamon and allspice.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Cupping caution",
+        "value": "Tasters are cautioned not to use this term for savoury spices such as pepper, oregano and Indian spices.",
+        "source_ids": [
+          "src-wiki-coffee-cupping"
+        ]
+      },
+      {
+        "label": "Lexicon status",
+        "value": "Brown Spice is among the attributes referenced in WCR Sensory Lexicon 2.0.",
+        "source_ids": [
+          "src-wcr-sensory-lexicon"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "RELATED_TO",
+        "target_slug": "fruity",
+        "note": "Both are standard aroma descriptor families evaluated in coffee cupping."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-coffee-cupping",
+      "src-wcr-sensory-lexicon"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

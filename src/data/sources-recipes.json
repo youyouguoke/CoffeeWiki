@@ -1,0 +1,90 @@
+[
+  {
+    "source_id": "src-hoffmann-ultimate-v60",
+    "source_name": "The Ultimate V60 Technique (YouTube video)",
+    "publisher": "James Hoffmann",
+    "source_url": "https://www.youtube.com/watch?v=AI4ynXzkSQo",
+    "source_type": "Coffee Professional",
+    "publication_date": "2019-08-05",
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "v60", "pour-over"],
+    "reliability_notes": "James Hoffmann is a 2007 World Barista Champion and one of the most-cited coffee educators; the video page and recipe details were fetched and match the parameters recorded. Primary source for the recipe."
+  },
+  {
+    "source_id": "src-hario-expert-v60",
+    "source_name": "Expert V60 Brew Guide",
+    "publisher": "Hario UK",
+    "source_url": "https://hario.co.uk/pages/brew-guides-v60-expert",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "v60", "pour-over"],
+    "reliability_notes": "Official brewing guide from Hario, the manufacturer of the V60 dripper. Dose, water, temperature range, and timings were fetched directly from the page and match the recorded parameters."
+  },
+  {
+    "source_id": "src-hario-kasuya-46",
+    "source_name": "Hario V60 Recipe & Interview with Hario Ambassador Tetsu Kasuya",
+    "publisher": "Hario UK",
+    "source_url": "https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya",
+    "source_type": "Equipment Manufacturer",
+    "publication_date": "2022-05-10",
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "v60", "pour-over", "4:6 method"],
+    "reliability_notes": "Recipe published by Hario UK as told by Tetsu Kasuya, 2016 World Brewers Cup champion and inventor of the 4:6 method. All pour amounts and timings were fetched from the page and match the recorded parameters."
+  },
+  {
+    "source_id": "src-hoffmann-french-press",
+    "source_name": "The Ultimate French Press Technique (YouTube video)",
+    "publisher": "James Hoffmann",
+    "source_url": "https://www.youtube.com/watch?v=st571DYYTR8",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "french-press"],
+    "reliability_notes": "Primary source: Hoffmann's own video demonstrating the technique, fetched and transcribed. The 60-70 g/L recommendation and the 30 g to 500 g example brew come directly from the video; no upload date was visible on the fetched page."
+  },
+  {
+    "source_id": "src-hoffmann-aeropress",
+    "source_name": "The Ultimate AeroPress Technique (Episode #3, YouTube video)",
+    "publisher": "James Hoffmann",
+    "source_url": "https://www.youtube.com/watch?v=j6VlT_jUVPc",
+    "source_type": "Coffee Professional",
+    "publication_date": "2021-04-21",
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "aeropress"],
+    "reliability_notes": "Primary source with a written recipe summary in the video description plus full transcript; both were fetched and match the recorded parameters, including roast-dependent temperature guidance."
+  },
+  {
+    "source_id": "src-stumptown-chemex",
+    "source_name": "Brew Guide: Chemex",
+    "publisher": "Stumptown Coffee Roasters",
+    "source_url": "https://www.stumptowncoffee.com/pages/brew-guide-chemex",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "chemex", "pour-over"],
+    "reliability_notes": "Brew guide from an established specialty roaster with detailed step timings and gram targets. Fetched in full; dose, pour schedule, temperature, and total time match the recorded parameters."
+  },
+  {
+    "source_id": "src-stumptown-espresso",
+    "source_name": "Brew Guide: Espresso",
+    "publisher": "Stumptown Coffee Roasters",
+    "source_url": "https://www.stumptowncoffee.com/pages/brew-guide-espresso",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "espresso"],
+    "reliability_notes": "Brew guide from an established specialty roaster stating dose range, yield, extraction time, and dial-in tips. Fetched in full; all recorded parameters match the page."
+  },
+  {
+    "source_id": "src-counter-culture-cold-brew",
+    "source_name": "Cold Brew (Brew Guide)",
+    "publisher": "Counter Culture Coffee",
+    "source_url": "https://counterculturecoffee.com/pages/cold-brew",
+    "source_type": "Coffee Professional",
+    "publication_date": null,
+    "access_date": "2026-11-26",
+    "applicable_topics": ["recipes", "brewing-methods", "cold-brew"],
+    "reliability_notes": "Brew guide from a long-established specialty roaster, credited to regional educator Kelli Allen, using a Toddy system. Fetched in full; ratio, water split, temperatures, and minimum steep time match the recorded parameters."
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "brewing-method-v60",
+    "entity_type": "brewing-method",
+    "slug": "v60",
+    "name": "V60 Pour Over",
+    "description": "The V60 is a cone-shaped pour-over method using a dripper introduced by the Japanese company Hario in 2004. In pour-over brewing, hot water is poured over a bed of ground coffee in a paper filter and seeps through into a vessel below, producing a clear, light-bodied cup free of sediments. Typical V60 setups use a gooseneck kettle for controlled pouring and a digital scale for dosing coffee and water.",
+    "aliases": [
+      "Hario V60",
+      "V60 pour over"
+    ],
+    "key_facts": [
+      {
+        "label": "Dripper origin",
+        "value": "The V60 belongs to the paper coffee filter systems introduced by Hario in 2004.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Method",
+        "value": "Water is poured onto ground coffee and seeps through a filter, with the brewed coffee collected in a vessel below.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Cup character",
+        "value": "Brewing with a paper filter produces clear, light-bodied coffee free of sediments.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      },
+      {
+        "label": "Typical setup",
+        "value": "A V60 pour-over setup typically includes a gooseneck kettle and a digital scale.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "USES",
+        "target_slug": "v60-dripper",
+        "note": "The method is defined by the cone-shaped V60 dripper."
+      },
+      {
+        "type": "REQUIRES",
+        "target_slug": "gooseneck-kettle",
+        "note": "A gooseneck kettle is standard equipment for controlled pouring."
+      },
+      {
+        "type": "REQUIRES",
+        "target_slug": "coffee-scale",
+        "note": "A digital scale is used to dose coffee and water."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "kalita-wave",
+        "note": "Both are pour-over cone/flat-bed drippers with different flow designs."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "chemex",
+        "note": "Both are paper-filtered pour-over methods; Chemex uses thicker bonded filters."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-pour-over"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-chemex",
+    "entity_type": "brewing-method",
+    "slug": "chemex",
+    "name": "Chemex",
+    "description": "The Chemex is a manual pour-over brewing method using an hourglass-shaped glass coffeemaker invented by chemist Peter Schlumbohm in 1941. It uses proprietary bonded paper filters that are thicker than standard drip filters, removing most of the coffee oils and producing a much 'cleaner' cup. Brewing uses a coarse grind (resembling kosher salt) and hot water at 93-96 °C poured through the coffee and filter into the flask.",
+    "aliases": [
+      "Chemex Coffeemaker",
+      "Chemex brewing"
+    ],
+    "key_facts": [
+      {
+        "label": "Invention",
+        "value": "Invented by Peter Schlumbohm in 1941; manufactured by the Chemex Corporation in Chicopee, Massachusetts.",
+        "source_ids": [
+          "src-wiki-chemex"
+        ]
+      },
+      {
+        "label": "Filter system",
+        "value": "Proprietary bonded paper filters are thicker than standard drip filters and remove most of the coffee oils, making a 'cleaner' cup.",
+        "source_ids": [
+          "src-wiki-chemex",
+          "src-chemex-official"
+        ]
+      },
+      {
+        "label": "Brew parameters",
+        "value": "A coarse grind resembling kosher salt and hot water at 93-96 °C are used for the best flavor.",
+        "source_ids": [
+          "src-wiki-chemex"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "USES",
+        "target_slug": "chemex-brewer",
+        "note": "The method is defined by the hourglass-shaped Chemex glass brewer."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "v60",
+        "note": "Both are pour-over methods; Chemex uses thicker bonded paper filters."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "kalita-wave",
+        "note": "Both are pour-over methods with different filter and bed geometries."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-chemex",
+      "src-chemex-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-kalita-wave",
+    "entity_type": "brewing-method",
+    "slug": "kalita-wave",
+    "name": "Kalita Wave",
+    "description": "The Kalita Wave is a pour-over brewing method using a flat-bottomed dripper from the Japanese coffee equipment manufacturer Kalita. Kalita drippers use a proprietary three-hole bottom structure — the 'Kalita style' — designed to draw out flavor before off-flavors develop. Like other pour-over methods, it brews by percolation: hot water poured over the coffee bed passes through the grounds and filter into a server below.",
+    "aliases": [
+      "Kalita Style",
+      "Kalita Wave dripper"
+    ],
+    "key_facts": [
+      {
+        "label": "Dripper design",
+        "value": "Kalita coffee drippers use a proprietary three-hole structure, functionally designed to draw out flavor before off-flavors emerge — the so-called 'Kalita style'.",
+        "source_ids": [
+          "src-kalita-drippers"
+        ]
+      },
+      {
+        "label": "Manufacturer",
+        "value": "Kalita Co., Ltd. is a Japanese coffee equipment manufacturer headquartered in Yokohama.",
+        "source_ids": [
+          "src-kalita-drippers"
+        ]
+      },
+      {
+        "label": "Brewing principle",
+        "value": "As a pour-over method, hot water is poured onto ground coffee and seeps through the filter into a vessel below.",
+        "source_ids": [
+          "src-wiki-pour-over"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "v60",
+        "note": "Both are pour-over drippers; Kalita uses a flat bottom with three holes, V60 a cone with a single large opening."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "chemex",
+        "note": "Both are pour-over methods with different filter systems."
+      }
+    ],
+    "source_ids": [
+      "src-kalita-drippers",
+      "src-wiki-pour-over"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-french-press",
+    "entity_type": "brewing-method",
+    "slug": "french-press",
+    "name": "French Press",
+    "description": "French press is an immersion brewing method in which coffee grounds steep for a few minutes in hot water inside a cylindrical beaker, after which a mesh plunger is pressed to separate the grounds. A forerunner device was patented in France in 1852 by Henri-Otto Mayer and Jacques-Victor Delforge, and the spring-sealed filter design was patented in 1929 by Attilio Calimani and Giulio Moneta. The method is simple, and the device is compact and portable — a popular choice for camping.",
+    "aliases": [
+      "Cafetiere",
+      "Press pot",
+      "Coffee plunger"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "Grounds steep in hot water for a few minutes, then a plunger with a filter is pressed down through the beaker.",
+        "source_ids": [
+          "src-wiki-french-press"
+        ]
+      },
+      {
+        "label": "Patent history",
+        "value": "A forerunner was patented in France in 1852 by Mayer and Delforge; the modern spring-sealed press was patented in 1929 by Calimani and Moneta.",
+        "source_ids": [
+          "src-wiki-french-press"
+        ]
+      },
+      {
+        "label": "Names",
+        "value": "Known in North America as a French press or coffee press, in Britain and Ireland as a cafetiere, and in New Zealand, Australia and South Africa as a coffee plunger.",
+        "source_ids": [
+          "src-wiki-french-press"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "USES",
+        "target_slug": "french-press-brewer",
+        "note": "The method is defined by the beaker-and-plunger brewer."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "aeropress",
+        "note": "The AeroPress is marketed as a French press alternative that adds air pressure and filtration."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "cold-brew",
+        "note": "Both are immersion methods; cold brew steeps in cold water for hours instead of minutes."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-french-press"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-aeropress",
+    "entity_type": "brewing-method",
+    "slug": "aeropress",
+    "name": "AeroPress",
+    "description": "The AeroPress is a manual brewing method in which coffee steeps in a cylindrical chamber and is then forced through a paper or mesh filter by pressing a plunger with an airtight silicone seal. The manufacturer describes it as part French press, part pour-over and part espresso, using air pressure and micro-filtration to speed up the brew and produce a smooth, full-bodied cup. It can brew highly concentrated coffee comparable to espresso, as well as filter-strength coffee and cold brew, and is ready in about one minute.",
+    "aliases": [
+      "AeroPress brewing"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "Coffee is steeped in a chamber, then forced through a filter by pressing the plunger down through the chamber.",
+        "source_ids": [
+          "src-wiki-aeropress"
+        ]
+      },
+      {
+        "label": "Brewing positions",
+        "value": "The manufacturer describes the brewer as part French press, part pour-over, part espresso, using air pressure and micro-filtration.",
+        "source_ids": [
+          "src-aeropress-com"
+        ]
+      },
+      {
+        "label": "Speed and range",
+        "value": "Ready in about 1 minute; capable of brewing concentrated, espresso-comparable coffee as well as filter-strength coffee and cold brew.",
+        "source_ids": [
+          "src-aeropress-com",
+          "src-wiki-aeropress"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "USES",
+        "target_slug": "aeropress-brewer",
+        "note": "The method is defined by the chamber-and-plunger brewer."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "french-press",
+        "note": "Marketed as a French press alternative that adds pressure and micro-filtration."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "espresso",
+        "note": "Can produce highly concentrated coffee comparable to espresso."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-aeropress",
+      "src-aeropress-com"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-espresso",
+    "entity_type": "brewing-method",
+    "slug": "espresso",
+    "name": "Espresso",
+    "description": "Espresso is a concentrated form of coffee produced by forcing hot water under high pressure through finely ground coffee beans. Originating in Italy, it is characterized by a small serving size of typically 25-30 ml and a dark body topped with a lighter-colored foam called crema, with extraction usually taking 25-30 seconds. Espresso serves as the base for drinks including cappuccino, caffe latte and americano.",
+    "aliases": [
+      "Espresso coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Definition",
+        "value": "Concentrated coffee produced by forcing hot water under high pressure through finely ground coffee beans.",
+        "source_ids": [
+          "src-wiki-espresso"
+        ]
+      },
+      {
+        "label": "Serving and extraction",
+        "value": "Typical serving size is 25-30 ml with extraction usually taking 25-30 seconds, topped with crema.",
+        "source_ids": [
+          "src-wiki-espresso"
+        ]
+      },
+      {
+        "label": "History",
+        "value": "Angelo Moriondo patented a steam-driven machine in 1884; Luigi Bezzera devised improvements patented from 1901, commercialized by Desiderio Pavoni.",
+        "source_ids": [
+          "src-wiki-espresso-machine"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "USES",
+        "target_slug": "espresso-machine",
+        "note": "Espresso is defined by pressure brewing in an espresso machine."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "aeropress",
+        "note": "AeroPress can produce concentrated coffee comparable to espresso, but without an espresso machine."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "moka-pot",
+        "note": "The moka pot brews concentrated stovetop coffee but at much lower pressure than an espresso machine."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-espresso",
+      "src-wiki-espresso-machine"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-cold-brew",
+    "entity_type": "brewing-method",
+    "slug": "cold-brew",
+    "name": "Cold Brew",
+    "description": "Cold brew is the process of steeping coarsely ground coffee beans in cold or room-temperature water for an extended period, typically 4 to 24 hours, relying on time rather than thermal energy to extract flavor. The absence of heat restricts the extraction of certain acidic oils, resulting in a beverage with lower titratable acidity and reduced astringency compared to hot-brewed coffee. It is usually prepared as a dense concentrate that can be diluted before serving.",
+    "aliases": [
+      "Cold brew coffee"
+    ],
+    "key_facts": [
+      {
+        "label": "Method",
+        "value": "Coarsely ground beans are steeped in cold or room-temperature water; the steeping process typically lasts 4 to 24 hours.",
+        "source_ids": [
+          "src-wiki-cold-brew"
+        ]
+      },
+      {
+        "label": "Extraction chemistry",
+        "value": "The absence of heat restricts extraction of certain acidic oils, giving lower titratable acidity and reduced astringency than hot-brewed coffee.",
+        "source_ids": [
+          "src-wiki-cold-brew"
+        ]
+      },
+      {
+        "label": "Output",
+        "value": "Cold brew coffee involves steeping coarsely ground beans to produce a dense concentrate.",
+        "source_ids": [
+          "src-wiki-cold-brew"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "french-press",
+        "note": "Both are immersion methods; cold brew steeps for hours in cold water rather than minutes in hot."
+      },
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "espresso",
+        "note": "Cold brew extracts slowly without heat or pressure, unlike espresso's rapid pressurized extraction."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-cold-brew"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  },
+  {
+    "id": "brewing-method-moka-pot",
+    "entity_type": "brewing-method",
+    "slug": "moka-pot",
+    "name": "Moka Pot",
+    "description": "The moka pot is a stove-top or electric coffee maker that brews coffee by passing hot water, driven by vapor pressure and heat-driven gas expansion, through ground coffee into an upper collecting chamber. Named after the Yemeni city of Mokha, it was popularized by Alfonso Bialetti and his son Renato starting from 1933 and quickly became a staple of Italian culture. Moka pots come in sizes making from one to eighteen 50 ml servings, and the original design is made from aluminum with Bakelite handles.",
+    "aliases": [
+      "Moka Express",
+      "Stovetop espresso maker"
+    ],
+    "key_facts": [
+      {
+        "label": "Mechanism",
+        "value": "Hot water, driven by vapor pressure and heat-driven gas expansion, is passed through ground coffee into an upper chamber.",
+        "source_ids": [
+          "src-wiki-moka-pot"
+        ]
+      },
+      {
+        "label": "History",
+        "value": "Named after the Yemeni city of Mokha; popularized by Alfonso Bialetti and his son Renato starting from 1933; Bialetti has been 'reinventing coffee' since 1919.",
+        "source_ids": [
+          "src-wiki-moka-pot",
+          "src-bialetti-official"
+        ]
+      },
+      {
+        "label": "Sizes and materials",
+        "value": "Moka pots make from one to eighteen 50 ml servings; the original design is aluminum with Bakelite handles.",
+        "source_ids": [
+          "src-wiki-moka-pot"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "COMPARED_WITH",
+        "target_slug": "espresso",
+        "note": "Both produce concentrated coffee, but the moka pot uses vapor pressure rather than a pump-driven espresso machine."
+      },
+      {
+        "type": "USES",
+        "target_slug": "burr-grinder",
+        "note": "Fresh, evenly ground coffee from a burr grinder is standard preparation for moka pot brewing."
+      }
+    ],
+    "source_ids": [
+      "src-wiki-moka-pot",
+      "src-bialetti-official"
+    ],
+    "verification_status": "Verified",
+    "last_verified": "2026-11-26",
+    "created_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "language": "en"
+  }
+]

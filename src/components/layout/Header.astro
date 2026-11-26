@@ -1,0 +1,87 @@
+---
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Recipes', href: '/recipes/' },
+  { label: 'Coffee Database', href: '/coffee-database/' },
+  { label: 'Learn', href: '/learn/' },
+  { label: 'About', href: '/about/' },
+];
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(43,29,22,0.04)]">
+  <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
+    <a href="/" class="flex items-center gap-space-sm group" aria-label="CoffeeWiki home">
+      <div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-primary-fixed shadow-sm">
+        <span class="material-symbols-outlined text-[16px]">grain</span>
+      </div>
+      <span class="font-headline-sm text-headline-sm tracking-tight text-primary-container">CoffeeWiki</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-space-xs" aria-label="Primary">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'px-space-md py-space-xs font-label-caps text-label-caps uppercase transition-colors rounded-lg',
+            isActive(item.href)
+              ? 'bg-primary-container text-surface'
+              : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-space-sm">
+      <a
+        href="/search/"
+        aria-label="Search"
+        class="w-11 h-11 lg:w-9 lg:h-9 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary-container transition-all group"
+      >
+        <span class="material-symbols-outlined text-[19px] group-hover:scale-105 transition-transform">search</span>
+      </a>
+      <button
+        id="mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden w-11 h-11 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary-container transition-all"
+      >
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-border-warm bg-surface-container-lowest px-margin py-space-sm" role="navigation" aria-label="Mobile">
+    <nav class="flex flex-col gap-1">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'px-space-md py-3 min-h-[44px] flex items-center rounded-lg font-label-caps text-label-caps uppercase transition-colors',
+            isActive(item.href)
+              ? 'bg-primary-container text-surface'
+              : 'text-on-surface-variant hover:bg-surface-container-high',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!open));
+  });
+</script>

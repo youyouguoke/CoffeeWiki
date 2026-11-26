@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+const updated = '2026-11-26';
+---
+<BaseLayout title="Cookie Policy" description="CoffeeWiki cookie policy: what cookies and local storage the site uses and your choices.">
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Cookie Policy' }]} />
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Cookie Policy</h1>
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">Last updated: {updated}</p>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Current state: no tracking cookies</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        CoffeeWiki does not currently set any tracking or advertising cookies. The site is a static reference and works fully without cookies.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Local storage</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        Interactive tools may store non-sensitive preferences (for example, recent calculator inputs) in your browser's local storage. This data never leaves your device, is not used for tracking, and can be cleared at any time through your browser settings.
+      </p>
+    </section>
+
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">If analytics are introduced</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        If we later enable analytics that use cookies, this policy will be updated first, and where required by applicable law we will request your consent before any such cookies are set. Declining will never limit core site functionality. We will not use a consent banner that has no actual effect.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Managing cookies</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.75]">
+        You can control or delete cookies through your browser settings at any time. Blocking cookies will not affect your ability to use CoffeeWiki's tools, recipes, database, or guides.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

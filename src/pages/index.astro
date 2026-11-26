@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { recipes, learnGuides, entityTypes } from '../lib/data';
+
+const tools = [
+  { name: 'Coffee Calculator', desc: 'Calculate coffee dose, water amount, and brewing ratio in three modes.', href: '/tools/coffee-calculator/', icon: 'calculate', featured: true },
+  { name: 'Brew Timer', desc: 'Follow your brewing process with a step-by-step stage timer.', href: '/tools/brew-timer/', icon: 'timer', featured: false },
+  { name: 'Coffee Cost Calculator', desc: 'Understand the cost of each cup from bean price to brew.', href: '/tools/coffee-cost-calculator/', icon: 'payments', featured: false },
+  { name: 'All Coffee Tools', desc: 'Browse every utility in the brewing workspace.', href: '/tools/', icon: 'handyman', featured: false },
+];
+
+const recipeCards = recipes.slice(0, 6);
+const guides = learnGuides.slice(0, 3);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'CoffeeWiki',
+    url: 'https://coffeewiki.org/',
+    description: 'The coffee reference and brewing workspace: practical tools, reliable recipes, and structured coffee knowledge.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'CoffeeWiki',
+    url: 'https://coffeewiki.org/',
+  },
+];
+---
+<BaseLayout
+  title="CoffeeWiki"
+  description="Practical brewing tools, reliable recipes, and structured coffee knowledge — all in one place. Calculate ratios, follow verified recipes, and explore the coffee database."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="w-full py-space-xl lg:py-16">
+    <div class="max-w-[1120px] mx-auto px-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-6 flex flex-col items-start">
+          <div class="inline-flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container text-secondary font-label-caps text-label-caps uppercase tracking-wider mb-space-md shadow-sm">
+            <span class="material-symbols-outlined text-[14px] text-on-tertiary-container">architecture</span>
+            <span>The Coffee Reference &amp; Brewing Workspace</span>
+          </div>
+          <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-[40px] lg:leading-[46px] text-primary-container font-semibold tracking-tight mb-space-md">
+            Brew Better Coffee.<br class="hidden sm:inline" />
+            <span class="text-secondary">Understand Every Detail.</span>
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-lg max-w-lg">
+            Practical brewing tools, reliable recipes, and structured coffee knowledge — all in one place.
+          </p>
+          <div class="flex flex-wrap items-center gap-space-sm">
+            <a href="/tools/" class="btn-primary">
+              <span>Explore Coffee Tools</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+            <a href="/coffee-database/" class="btn-secondary">Explore Coffee Database</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 relative mt-space-md lg:mt-0">
+          <!-- Brewing ratio illustration (no stock photography; spec 6.1) -->
+          <div class="card p-space-lg lg:p-space-xl">
+            <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-md">Golden ratio reference</p>
+            <div class="flex items-center gap-space-lg">
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-crema text-[30px]">coffee</span>
+                </div>
+                <span class="mt-2 font-label-numeric text-label-numeric tnum text-primary-container">20 g</span>
+                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Coffee</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <span class="font-label-numeric text-[28px] leading-none tnum text-caramel font-medium">1:16</span>
+                <div class="w-full h-px bg-border-warm relative">
+                  <div class="absolute inset-x-4 -top-[3px] h-[7px] rounded-full bg-crema/60"></div>
+                </div>
+                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center border border-border-warm">
+                  <span class="material-symbols-outlined text-coffee-brown text-[30px]">water_drop</span>
+                </div>
+                <span class="mt-2 font-label-numeric text-label-numeric tnum text-primary-container">320 g</span>
+                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</span>
+              </div>
+            </div>
+            <a href="/tools/coffee-calculator/" class="mt-space-lg inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
+              <span>Calculate your own ratio</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Tools -->
+  <section class="w-full py-space-xl bg-surface-container-low/60">
+    <div class="max-w-[1120px] mx-auto px-margin">
+      <div class="flex items-end justify-between mb-space-lg">
+        <div>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Workstation</p>
+          <h2 class="font-headline-md text-headline-md text-roasted-bean">Coffee Tools</h2>
+        </div>
+        <a href="/tools/" class="hidden sm:inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
+          All tools <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        {tools.map((tool) => (
+          <a href={tool.href} class:list={['card p-space-lg group hover:shadow-card-hover transition-all flex flex-col', tool.featured && 'ring-1 ring-caramel/40']}>
+            <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-surface-bright transition-colors mb-space-md">
+              <span class="material-symbols-outlined text-[20px]">{tool.icon}</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{tool.name}</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{tool.desc}</p>
+            <span class="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary">
+              Open tool <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  {recipeCards.length > 0 && (
+    <section class="w-full py-space-xl">
+      <div class="max-w-[1120px] mx-auto px-margin">
+        <div class="flex items-end justify-between mb-space-lg">
+          <div>
+            <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Source-attributed</p>
+            <h2 class="font-headline-md text-headline-md text-roasted-bean">Explore Coffee Recipes</h2>
+          </div>
+          <a href="/recipes/" class="hidden sm:inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
+            All recipes <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+          {recipeCards.map((r) => (
+            <a href={`/recipes/${r.method_path}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+              <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-space-sm">{r.brewing_method.replace(/-/g, ' ')}</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{r.title}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{r.short_description}</p>
+              <div class="mt-space-md flex items-center gap-space-md font-label-numeric text-label-numeric tnum text-text-secondary">
+                <span>{typeof r.coffee_dose_g === 'number' ? `${r.coffee_dose_g} g` : `${r.coffee_dose_g.min}–${r.coffee_dose_g.max} g`}</span>
+                <span class="text-outline-variant">·</span>
+                <span>{typeof r.water_ml === 'number' ? `${r.water_ml} ml` : `${r.water_ml.min}–${r.water_ml.max} ml`}</span>
+                <span class="text-outline-variant">·</span>
+                <span>{r.ratio}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Coffee Database Categories -->
+  <section class="w-full py-space-xl bg-oat-milk">
+    <div class="max-w-[1120px] mx-auto px-margin">
+      <div class="mb-space-lg">
+        <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Structured knowledge</p>
+        <h2 class="font-headline-md text-headline-md text-roasted-bean">Explore the Coffee Database</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        {entityTypes.filter((t) => t.key !== 'equipment').concat(entityTypes.filter((t) => t.key === 'equipment')).map((cat) => (
+          <a href={`/coffee-database/${cat.key}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex items-start gap-space-md">
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-surface-bright transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]">{cat.icon}</span>
+            </div>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{cat.label}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mt-1">{cat.blurb}</p>
+              {cat.data.length > 0 && (
+                <p class="mt-2 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">{cat.data.length} entries</p>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Learn -->
+  {guides.length > 0 && (
+    <section class="w-full py-space-xl">
+      <div class="max-w-[1120px] mx-auto px-margin">
+        <div class="flex items-end justify-between mb-space-lg">
+          <div>
+            <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Editorial guides</p>
+            <h2 class="font-headline-md text-headline-md text-roasted-bean">Understand Your Coffee</h2>
+          </div>
+          <a href="/learn/" class="hidden sm:inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
+            All guides <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          {guides.map((g) => (
+            <a href={`/learn/${g.slug}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+              <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-space-sm">{g.category}</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{g.title}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{g.summary}</p>
+              <span class="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary">
+                Read guide <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="w-full py-space-xl bg-surface-container-low/60">
+    <div class="max-w-[1120px] mx-auto px-margin">
+      <div class="card p-space-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg">
+        <div>
+          <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-xs">Ready to dial in your daily brew?</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Start with the Coffee Calculator — three modes, transparent formulas, results in grams and milliliters.</p>
+        </div>
+        <a href="/tools/coffee-calculator/" class="btn-primary shrink-0">
+          <span>Open Coffee Calculator</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

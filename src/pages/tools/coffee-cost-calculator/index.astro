@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import CoffeeCostCalculator from '../../../components/tools/CoffeeCostCalculator';
+---
+<BaseLayout
+  title="Coffee Cost Calculator — Cost per Cup"
+  description="Estimate the cost of each cup of coffee from bean price, package weight, and dose, with optional filter, milk, and other per-brew extras. Currency selectable."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Coffee Cost Calculator' }]} />
+  <section class="max-w-[920px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Tool</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Coffee Cost Calculator</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+      From bean price to per-cup cost. Ingredient costs only — your equipment is an investment, not a per-cup line item.
+    </p>
+
+    <CoffeeCostCalculator client:load />
+
+    <section class="mt-space-xl">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/tools/coffee-calculator/" class="chip hover:bg-surface-container-high transition-colors">Coffee Calculator</a>
+        <a href="/learn/coffee-to-water-ratio/" class="chip hover:bg-surface-container-high transition-colors">Guide: Coffee-to-water ratio</a>
+        <a href="/recipes/" class="chip hover:bg-surface-container-high transition-colors">Brewing recipes</a>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
