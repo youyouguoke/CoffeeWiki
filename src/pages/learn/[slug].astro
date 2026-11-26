@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
 import { learnGuides, sourcesFor, entityTypes } from '../../lib/data';
+import { guideImage } from '../../lib/images';
 import type { LearnGuide } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -62,6 +63,11 @@ if (g.faq && g.faq.length > 0) {
     <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{g.category}</span>
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mt-1 mb-space-sm">{g.title}</h1>
     <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">{g.reading_minutes} min read · Updated {g.updated_at}</p>
+    {guideImage(g.slug) && (
+      <div class="rounded-xl overflow-hidden border border-border-warm shadow-sm mb-space-xl">
+        <img src={guideImage(g.slug)!.src} alt={guideImage(g.slug)!.alt} class="w-full h-[200px] lg:h-[300px] object-cover" width="1408" height="768" loading="lazy" />
+      </div>
+    )}
     <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl">{g.summary}</p>
 
     {g.sections.map((s) => (

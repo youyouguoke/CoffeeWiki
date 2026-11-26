@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
 import { recipes, sourcesFor, fmtRange, fmtSeconds } from '../../lib/data';
+import { methodImage } from '../../lib/images';
 import type { Recipe } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -52,6 +53,11 @@ const jsonLd = {
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{r.title}</h1>
     <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-md">{r.short_description}</p>
     <p class="font-body-sm text-body-sm text-text-muted mb-space-xl">By {r.author_credit} · Updated {r.updated_at}</p>
+    {methodImage(r.brewing_method) && (
+      <div class="rounded-xl overflow-hidden border border-border-warm shadow-sm mb-space-xl">
+        <img src={methodImage(r.brewing_method)!.src} alt={methodImage(r.brewing_method)!.alt} class="w-full h-[220px] lg:h-[320px] object-cover" width="1408" height="768" loading="lazy" />
+      </div>
+    )}
 
     <!-- Parameter panel -->
     <section class="card p-space-lg mb-space-xl" aria-label="Recipe parameters">

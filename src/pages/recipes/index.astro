@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import { recipes, methodLabels, fmtRange, fmtSeconds } from '../../lib/data';
+import { methodImage } from '../../lib/images';
 
 const groups = new Map<string, typeof recipes>();
 for (const r of recipes) {
@@ -38,7 +39,13 @@ const orderedGroups = [...groups.keys()].sort(
           <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">{methodLabels[g] ?? g}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
             {groups.get(g)!.map((r) => (
-              <a href={`/recipes/${r.method_path}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+              <a href={`/recipes/${r.method_path}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
+                {methodImage(r.brewing_method) && (
+                  <div class="h-36 overflow-hidden bg-surface-container">
+                    <img src={methodImage(r.brewing_method)!.src} alt={methodImage(r.brewing_method)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+                  </div>
+                )}
+                <div class="p-space-lg flex flex-col flex-1">
                 <div class="flex items-center justify-between mb-space-sm">
                   <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{r.brewing_method.replace(/-/g, ' ')}</span>
                   <VerificationBadge status={r.verification_status} />
@@ -60,6 +67,7 @@ const orderedGroups = [...groups.keys()].sort(
                   </div>
                 </div>
                 <p class="mt-space-sm font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Time {fmtSeconds(r.total_brew_time_s)}</p>
+                </div>
               </a>
             ))}
           </div>

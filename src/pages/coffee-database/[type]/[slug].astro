@@ -4,6 +4,7 @@ import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../../components/ui/SourceBlock.astro';
 import { entityTypes, sourcesFor, recipes } from '../../../lib/data';
+import { originImage } from '../../../lib/images';
 import type { Entity, RelationshipType } from '../../../lib/types';
 
 export function getStaticPaths() {
@@ -78,6 +79,11 @@ const jsonLd = {
       <VerificationBadge status={e.verification_status} />
     </div>
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">{e.name}</h1>
+    {typeDef.key === 'origins' && originImage(e.slug) && (
+      <div class="rounded-xl overflow-hidden border border-border-warm shadow-sm mb-space-md">
+        <img src={originImage(e.slug)!.src} alt={originImage(e.slug)!.alt} class="w-full h-[220px] lg:h-[320px] object-cover" width="1408" height="768" loading="lazy" />
+      </div>
+    )}
     {e.aliases.length > 0 && (
       <p class="font-body-sm text-body-sm text-text-muted mb-space-md">Also known as: {e.aliases.join(', ')}</p>
     )}

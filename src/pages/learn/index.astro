@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import { learnGuides } from '../../lib/data';
+import { guideImage } from '../../lib/images';
 
 const categories = [...new Set(learnGuides.map((g) => g.category))];
 ---
@@ -28,11 +29,18 @@ const categories = [...new Set(learnGuides.map((g) => g.category))];
           <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">{cat}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
             {learnGuides.filter((g) => g.category === cat).map((g) => (
-              <a href={`/learn/${g.slug}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+              <a href={`/learn/${g.slug}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
+                {guideImage(g.slug) && (
+                  <div class="h-36 overflow-hidden bg-surface-container">
+                    <img src={guideImage(g.slug)!.src} alt={guideImage(g.slug)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+                  </div>
+                )}
+                <div class="p-space-lg flex flex-col flex-1">
                 <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-space-sm">{g.category}</span>
                 <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{g.title}</h3>
                 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{g.summary}</p>
                 <p class="mt-space-md font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">{g.reading_minutes} min read</p>
+                </div>
               </a>
             ))}
           </div>

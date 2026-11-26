@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { recipes, learnGuides, entityTypes } from '../lib/data';
+import { HERO_IMAGE, methodImage, guideImage } from '../lib/images';
 
 const tools = [
   { name: 'Coffee Calculator', desc: 'Calculate coffee dose, water amount, and brewing ratio in three modes.', href: '/tools/coffee-calculator/', icon: 'calculate', featured: true },
@@ -11,26 +12,10 @@ const tools = [
 
 const recipeCards = recipes.slice(0, 6);
 const guides = learnGuides.slice(0, 3);
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'CoffeeWiki',
-    url: 'https://coffeewiki.org/',
-    description: 'The coffee reference and brewing workspace: practical tools, reliable recipes, and structured coffee knowledge.',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'CoffeeWiki',
-    url: 'https://coffeewiki.org/',
-  },
-];
 ---
 <BaseLayout
   title="CoffeeWiki"
   description="Practical brewing tools, reliable recipes, and structured coffee knowledge — all in one place. Calculate ratios, follow verified recipes, and explore the coffee database."
-  jsonLd={jsonLd}
 >
   <!-- Hero -->
   <section class="w-full py-space-xl lg:py-16">
@@ -57,36 +42,32 @@ const jsonLd = [
           </div>
         </div>
         <div class="lg:col-span-6 relative mt-space-md lg:mt-0">
-          <!-- Brewing ratio illustration (no stock photography; spec 6.1) -->
-          <div class="card p-space-lg lg:p-space-xl">
-            <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-md">Golden ratio reference</p>
-            <div class="flex items-center gap-space-lg">
+          <div class="relative rounded-xl overflow-hidden border border-border-warm shadow-md">
+            <img
+              src={HERO_IMAGE.src}
+              alt={HERO_IMAGE.alt}
+              class="w-full h-[320px] lg:h-[440px] object-cover"
+              width="1408"
+              height="768"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <!-- Floating golden-ratio readout -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto card !rounded-lg px-space-md py-space-sm flex items-center gap-space-md shadow-md">
               <div class="flex flex-col items-center">
-                <div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-crema text-[30px]">coffee</span>
-                </div>
-                <span class="mt-2 font-label-numeric text-label-numeric tnum text-primary-container">20 g</span>
+                <span class="font-label-numeric text-label-numeric tnum text-primary-container font-medium">20 g</span>
                 <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Coffee</span>
               </div>
-              <div class="flex-1 flex flex-col items-center gap-1">
-                <span class="font-label-numeric text-[28px] leading-none tnum text-caramel font-medium">1:16</span>
-                <div class="w-full h-px bg-border-warm relative">
-                  <div class="absolute inset-x-4 -top-[3px] h-[7px] rounded-full bg-crema/60"></div>
-                </div>
-                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</span>
-              </div>
+              <span class="font-label-numeric text-[22px] leading-none tnum text-caramel font-medium">1:16</span>
               <div class="flex flex-col items-center">
-                <div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center border border-border-warm">
-                  <span class="material-symbols-outlined text-coffee-brown text-[30px]">water_drop</span>
-                </div>
-                <span class="mt-2 font-label-numeric text-label-numeric tnum text-primary-container">320 g</span>
+                <span class="font-label-numeric text-label-numeric tnum text-primary-container font-medium">320 ml</span>
                 <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</span>
               </div>
+              <span class="hidden sm:block w-px h-8 bg-border-warm"></span>
+              <a href="/tools/coffee-calculator/" class="hidden sm:inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
+                Calculate <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
             </div>
-            <a href="/tools/coffee-calculator/" class="mt-space-lg inline-flex items-center gap-space-xs font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
-              <span>Calculate your own ratio</span>
-              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </a>
           </div>
         </div>
       </div>
@@ -137,7 +118,13 @@ const jsonLd = [
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
           {recipeCards.map((r) => (
-            <a href={`/recipes/${r.method_path}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+            <a href={`/recipes/${r.method_path}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
+              {methodImage(r.brewing_method) && (
+                <div class="h-36 overflow-hidden bg-surface-container">
+                  <img src={methodImage(r.brewing_method)!.src} alt={methodImage(r.brewing_method)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+                </div>
+              )}
+              <div class="p-space-lg flex flex-col flex-1">
               <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-space-sm">{r.brewing_method.replace(/-/g, ' ')}</span>
               <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{r.title}</h3>
               <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{r.short_description}</p>
@@ -147,6 +134,7 @@ const jsonLd = [
                 <span>{typeof r.water_ml === 'number' ? `${r.water_ml} ml` : `${r.water_ml.min}–${r.water_ml.max} ml`}</span>
                 <span class="text-outline-variant">·</span>
                 <span>{r.ratio}</span>
+              </div>
               </div>
             </a>
           ))}
@@ -196,13 +184,20 @@ const jsonLd = [
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
           {guides.map((g) => (
-            <a href={`/learn/${g.slug}/`} class="card p-space-lg group hover:shadow-card-hover transition-all flex flex-col">
+            <a href={`/learn/${g.slug}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
+              {guideImage(g.slug) && (
+                <div class="h-36 overflow-hidden bg-surface-container">
+                  <img src={guideImage(g.slug)!.src} alt={guideImage(g.slug)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+                </div>
+              )}
+              <div class="p-space-lg flex flex-col flex-1">
               <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-space-sm">{g.category}</span>
               <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{g.title}</h3>
               <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1">{g.summary}</p>
               <span class="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary">
                 Read guide <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
               </span>
+              </div>
             </a>
           ))}
         </div>
