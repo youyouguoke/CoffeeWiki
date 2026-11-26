@@ -214,7 +214,7 @@
     "entity_type": "origin",
     "slug": "kenya",
     "name": "Kenya",
-    "description": "Kenya's coffee industry is noted for its cooperative system of production, processing, milling, marketing and auction. About 70% of Kenyan coffee is produced on small farms that control about 75% of the land under production, with an estimated 150,000 coffee farmers as of 2012. Coffee was introduced in 1893 by French Holy Ghost Fathers from Reunion Island, and the 1933 Coffee Act established the Kenyan Coffee Board. Production fell from about 130,000 tonnes in 1987/8 to 40,000 tonnes in 2011/12.",
+    "description": "Kenya built its coffee industry around a cooperative system covering production, processing, milling, marketing and auction; cooperatives handle most smallholder output while estates produce the remainder. Coffee arrived in 1893 with French Holy Ghost Fathers from Reunion Island, and the 1933 Coffee Act created the Kenyan Coffee Board. USDA FAS forecasts production at 950,000 60-kg bags for MY 2026/27 — a 12% rise on expanded harvested area and renewed crop care after two high-price years — with exports expected at 940,000 bags. A new Coffee Act of 2026 shifts regulatory oversight to a re-established Coffee Board of Kenya.",
     "aliases": [
       "Kenyan coffee"
     ],
@@ -234,13 +234,6 @@
         ]
       },
       {
-        "label": "Production decline",
-        "value": "Production fell from about 130,000 tonnes in 1987/8 to 40,000 tonnes in 2011/12.",
-        "source_ids": [
-          "src-wiki-kenya"
-        ]
-      },
-      {
         "label": "Cup character",
         "value": "Kenyan coffee is classified as a 'Colombia Mild' type, characterized by intense flavor, full body and aroma, which may include notes of cocoa.",
         "source_ids": [
@@ -251,6 +244,13 @@
       {
         "label": "Sector regulation and trade (MY 2025/26)",
         "value": "Kenya enacted a new Coffee Act in March 2026 to regulate the coffee sector; bean exports were forecast at 840,000 60-kg bags for MY 2025/26, per USDA FAS.",
+        "source_ids": [
+          "src-fas-kenya-coffee-annual-2026"
+        ]
+      },
+      {
+        "label": "Production & exports (MY 2026/27 forecast)",
+        "value": "Kenya's coffee production is forecast at 950,000 60-kg bags for MY 2026/27 (up 12% on higher harvested area and improved crop care after two years of high prices), with exports expected at 940,000 bags, per USDA FAS Coffee Annual KE2026-0011.",
         "source_ids": [
           "src-fas-kenya-coffee-annual-2026"
         ]
@@ -360,7 +360,7 @@
     "entity_type": "origin",
     "slug": "costa-rica",
     "name": "Costa Rica",
-    "description": "Coffee production in Costa Rica began in 1779 in the Meseta Central, which had ideal soil and climate conditions for coffee plantations. As a small country, Costa Rica now provides under 1% of the world's coffee production; in 2006 coffee was the country's number three export. Eight growing regions are recognized, and the finest coffee is typically grown at altitudes of 1,200 to 1,700 meters. Processing plants where coffee is washed and depulped are called beneficios.",
+    "description": "Coffee production in Costa Rica began in 1779 in the Meseta Central, whose volcanic soil and climate suited the crop. Costa Rica today supplies under 1% of world coffee, yet punches above its weight in quality: ICAFE recognizes eight growing regions, and the finest coffees come from altitudes of 1,200 to 1,700 meters. Production reached 1,298,000 60-kg bags in MY 2024/25 (ICAFE data via USDA FAS). Local processing plants that wash and depulp coffee are known as beneficios.",
     "aliases": [
       "Costa Rican coffee"
     ],
@@ -473,7 +473,7 @@
     "entity_type": "origin",
     "slug": "panama",
     "name": "Panama",
-    "description": "Coffee production in Panama was occurring in the Boquete Valley by the early 20th century, and the International Coffee Organization groups Panamanian coffee as mild arabica. The best quality coffee in Panama is grown in Boquete, in Chiriqui province. According to FAO statistics cited for 2013, production was 10,100 tonnes on 22,400 hectares — about 0.1% of world production. Despite its small volume, Panama is internationally renowned for the Geisha variety.",
+    "description": "Commercial coffee growing in Panama dates to the early 20th century in the Boquete Valley, and the International Coffee Organization classifies Panamanian coffee as mild arabica. Quality production concentrates in the Cordillera Central highlands of Chiriqui province around the Barú Volcano, near Boquete and Volcán-Candela, where the Specialty Coffee Association of Panama counts more than 50 active exporting members. Volumes are small by world standards, but Panama is internationally renowned for the Geisha variety.",
     "aliases": [
       "Panamanian coffee",
       "Boquete coffee"
@@ -495,10 +495,10 @@
         ]
       },
       {
-        "label": "Production volume (2013)",
-        "value": "10,100 tonnes grown on 22,400 hectares in 2013, about 0.1% of world production, per FAO statistics cited in the reference.",
+        "label": "Specialty sector (current)",
+        "value": "The Specialty Coffee Association of Panama (SCAP) has more than 50 active members exporting specialty coffees, with plantations mainly in the Cordillera Central around the Barú Volcano near Boquete and Volcán-Candela.",
         "source_ids": [
-          "src-wiki-panama"
+          "src-scap-panama"
         ]
       }
     ],
@@ -585,7 +585,7 @@
     "entity_type": "origin",
     "slug": "tanzania",
     "name": "Tanzania",
-    "description": "Coffee is Tanzania's largest export crop, with annual production averaging between 30,000 and 40,000 metric tons, of which approximately 70% is arabica and 30% robusta. Coffee was introduced to the region from Ethiopia in the 16th century; the Haya tribe of the Kagera region boiled and steamed the beans with herbs as a stimulant rather than brewing them. More than 90% of output originates from small farmers. In Japan, Tanzanian coffee has maintained the 'Kilimanjaro coffee' label since the All Japan Fair Trade Council's 1991 decision.",
+    "description": "Most Tanzanian coffee comes from smallholder farms on the slopes of Mount Kilimanjaro and in the southern highlands, marketed through auctions and direct export channels. USDA FAS estimates MY 2024/25 production at 1.35 million 60-kg bags (roughly 81,000 tonnes), a blend of arabica (about 61%) and robusta (about 39%).",
     "aliases": [
       "Kilimanjaro coffee",
       "Tanzanian coffee"

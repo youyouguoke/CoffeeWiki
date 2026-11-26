@@ -38,10 +38,16 @@ const others = entityTypes.filter((t) => t.key !== typeDef.key);
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
         {typeDef.data.map((e: Entity) => (
           <a href={`/coffee-database/${typeDef.key}/${e.slug}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
-            {originImage(e.slug) && typeDef.key === 'origins' && (
-              <div class="h-36 overflow-hidden bg-surface-container">
-                <img src={originImage(e.slug)!.src} alt={originImage(e.slug)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
-              </div>
+            {typeDef.key === 'origins' && (
+              originImage(e.slug) ? (
+                <div class="h-36 overflow-hidden bg-surface-container">
+                  <img src={originImage(e.slug)!.src} alt={originImage(e.slug)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+                </div>
+              ) : (
+                <div class="h-36 bg-surface-container flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[36px] text-crema">travel_explore</span>
+                </div>
+              )
             )}
             <div class="p-space-lg flex flex-col flex-1">
             <div class="flex items-center justify-between mb-space-sm">
@@ -49,7 +55,14 @@ const others = entityTypes.filter((t) => t.key !== typeDef.key);
               <VerificationBadge status={effectiveStatus(e)} />
             </div>
             <h2 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-space-xs">{e.name}</h2>
-            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1 line-clamp-3">{e.description}</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex-1 line-clamp-2">{e.description}</p>
+            {e.key_facts.length > 0 && (
+              <div class="mt-space-sm flex flex-wrap gap-1.5">
+                {e.key_facts.slice(0, 2).map((f) => (
+                  <span class="chip !py-0.5 !px-2 !text-[11px]">{f.label.length > 26 ? f.label.slice(0, 26) + '…' : f.label}</span>
+                ))}
+              </div>
+            )}
             <span class="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary">
               View details <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
             </span>

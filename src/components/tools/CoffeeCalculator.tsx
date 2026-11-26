@@ -63,7 +63,9 @@ export default function CoffeeCalculator() {
       return {
         primary: { value: round(doseG, 1), unit: 'g', label: 'Coffee dose' },
         summary: `${round(w, 1)} ${VOL_LABEL[waterUnit]} water at 1:${ratioDenom}`,
-        formula: `Coffee dose = ${round(ml, 0)} ml ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
+        formula: waterUnit === 'g'
+          ? `Coffee dose = ${round(w, 1)} g ÷ ${ratioDenom} = ${round(doseG, 1)} g`
+          : `Coffee dose = ${round(w, 2)} ${VOL_LABEL[waterUnit]} ≈ ${round(ml, 0)} g water ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
       };
     }
     if (mode === 'water') {
@@ -72,9 +74,11 @@ export default function CoffeeCalculator() {
       const g = c * G_PER[coffeeUnit];
       const ml = g * ratioDenom;
       return {
-        primary: { value: round(ml / ML_PER[waterUnit], waterUnit === 'L' ? 2 : 0), unit: VOL_LABEL[waterUnit], label: 'Water amount' },
+        primary: { value: round(ml / ML_PER[waterUnit], waterUnit === 'L' ? 2 : waterUnit === 'floz' ? 1 : 0), unit: VOL_LABEL[waterUnit], label: 'Water amount' },
         summary: `${round(c, 1)} ${MASS_LABEL[coffeeUnit]} coffee at 1:${ratioDenom}`,
-        formula: `Water = ${round(g, 1)} g × ${ratioDenom} = ${round(ml, 0)} ml`,
+        formula: waterUnit === 'g'
+          ? `Water = ${round(g, 1)} g × ${ratioDenom} = ${round(ml, 0)} g`
+          : `Water = ${round(g, 1)} g × ${ratioDenom} = ${round(ml, 0)} g ≈ ${round(ml / ML_PER[waterUnit], waterUnit === 'L' ? 2 : 1)} ${VOL_LABEL[waterUnit]}`,
       };
     }
     const n = num(cups);

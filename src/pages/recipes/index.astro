@@ -11,7 +11,7 @@ for (const r of recipes) {
   if (!groups.has(top)) groups.set(top, []);
   groups.get(top)!.push(r);
 }
-const groupOrder = ['pour-over', 'french-press', 'aeropress', 'espresso', 'cold-brew'];
+const groupOrder = ['pour-over', 'immersion', 'espresso', 'cold-brew'];
 const orderedGroups = [...groups.keys()].sort(
   (a, b) => (groupOrder.indexOf(a) === -1 ? 99 : groupOrder.indexOf(a)) - (groupOrder.indexOf(b) === -1 ? 99 : groupOrder.indexOf(b))
 );

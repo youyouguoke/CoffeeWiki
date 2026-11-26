@@ -9,14 +9,25 @@ const presets: TimerPreset[] = [{ key: 'custom', label: 'Custom', stages: [{ nam
 for (const r of recipes) {
   const timed = r.steps.filter((s) => typeof s.time_s === 'number');
   if (timed.length >= 2) {
-    const stages = timed.map((s, i) => {
+    // Merge steps that share the same cumulative timestamp (e.g. "Prep" and
+    // "Pour 1" both at 0:00) into one stage instead of emitting zero-length stages.
+    const stages: { name: string; duration_s: number; water_ml?: number }[] = [];
+    let carryName: string | null = null;
+    for (let i = 0; i < timed.length; i++) {
+      const s = timed[i];
       const prev = i === 0 ? 0 : timed[i - 1].time_s!;
-      return {
-        name: s.title,
-        duration_s: Math.max(5, s.time_s! - prev),
+      const diff = s.time_s! - prev;
+      if (diff <= 0 && i < timed.length - 1) {
+        carryName = carryName ? `${carryName} & ${s.title}` : s.title;
+        continue;
+      }
+      stages.push({
+        name: carryName ? `${carryName} & ${s.title}` : s.title,
+        duration_s: Math.max(5, diff),
         ...(typeof s.water_ml === 'number' ? { water_ml: s.water_ml } : {}),
-      };
-    });
+      });
+      carryName = null;
+    }
     presets.push({ key: r.slug, label: r.title.length > 24 ? r.title.slice(0, 24) + '…' : r.title, stages });
   }
 }

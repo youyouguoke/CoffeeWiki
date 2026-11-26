@@ -5,7 +5,7 @@ import CoffeeCalculator from '../../../components/tools/CoffeeCalculator';
 ---
 <BaseLayout
   title="Coffee Calculator — Dose, Water & Ratio"
-  description="Calculate coffee dose, water amount, and coffee-to-water ratio in three modes. Transparent formulas, gram and milliliter units, ratio presets 1:15–1:17 and custom."
+  description="Calculate coffee dose from water, water from coffee dose, or total coffee and water by number of cups. Transparent formulas, water in grams by default, ratio presets 1:15–1:17 and custom."
 >
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Coffee Calculator' }]} />
   <section class="max-w-[920px] mx-auto px-margin py-space-xl">
@@ -26,13 +26,13 @@ import CoffeeCalculator from '../../../components/tools/CoffeeCalculator';
             <tr class="bg-surface-container">
               <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Ratio</th>
               <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Character</th>
-              <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">20 g coffee → water</th>
+              <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">20 g coffee → water (g)</th>
             </tr>
           </thead>
           <tbody class="tnum">
-            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:15</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Stronger, more concentrated cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">300 ml</td></tr>
-            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:16</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Balanced middle ground, common starting point</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">320 ml</td></tr>
-            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:17</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Lighter, more delicate cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">340 ml</td></tr>
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:15</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Stronger, more concentrated cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">300 g</td></tr>
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:16</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Balanced middle ground, common starting point</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">320 g</td></tr>
+            <tr class="border-t border-oat-milk"><td class="px-space-md py-3 font-label-numeric text-label-numeric">1:17</td><td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Lighter, more delicate cup</td><td class="px-space-md py-3 font-label-numeric text-label-numeric">340 g</td></tr>
           </tbody>
         </table>
       </div>

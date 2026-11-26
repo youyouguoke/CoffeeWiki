@@ -1,0 +1,6 @@
+# Recipe URL consolidation: /recipes/{category}/{slug}/
+/recipes/pour-over/v60/ /recipes/pour-over/v60-hoffmann/ 301
+/recipes/french-press/ /recipes/immersion/french-press/ 301
+/recipes/aeropress/ /recipes/immersion/aeropress/ 301
+/recipes/espresso/ /recipes/espresso/stumptown/ 301
+/recipes/cold-brew/ /recipes/cold-brew/counter-culture/ 301

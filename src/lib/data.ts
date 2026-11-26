@@ -83,6 +83,7 @@ export function fmtSeconds(v: { min: number; max: number } | number | null): str
 
 export const methodLabels: Record<string, string> = {
   'pour-over': 'Pour Over',
+  immersion: 'Immersion',
   'french-press': 'French Press',
   aeropress: 'AeroPress',
   espresso: 'Espresso',
