@@ -15,6 +15,24 @@ const site = Astro.site ?? new URL('https://coffeewiki.org');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
 const fullTitle = title === 'CoffeeWiki' ? title : `${title} — CoffeeWiki`;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const siteSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'CoffeeWiki',
+    url: 'https://coffeewiki.org/',
+    logo: 'https://coffeewiki.org/favicon.svg',
+    description: 'Coffee reference and brewing utility platform: brewing calculators, source-attributed recipes, a structured coffee database, and educational guides.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'CoffeeWiki',
+    url: 'https://coffeewiki.org/',
+    publisher: { '@type': 'Organization', name: 'CoffeeWiki' },
+  },
+];
+const allSchemas = Astro.url.pathname === '/' ? [...siteSchemas, ...schemas] : schemas;
 ---
 <!doctype html>
 <html lang="en">
@@ -33,7 +51,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
-    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {allSchemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class="bg-surface font-body-md text-on-surface antialiased">
     <Header currentPath={Astro.url.pathname} />

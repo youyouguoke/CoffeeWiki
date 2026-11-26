@@ -33,15 +33,28 @@ const toolLabels: Record<string, string> = {
   '/tools/coffee-cost-calculator/': 'Coffee Cost Calculator',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: g.title,
-  description: g.summary,
-  author: { '@type': 'Organization', name: 'CoffeeWiki' },
-  datePublished: g.created_at,
-  dateModified: g.updated_at,
-};
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.summary,
+    author: { '@type': 'Organization', name: 'CoffeeWiki' },
+    datePublished: g.created_at,
+    dateModified: g.updated_at,
+  },
+];
+if (g.faq && g.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: g.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
 ---
 <BaseLayout title={g.title} description={g.summary} jsonLd={jsonLd} ogType="article">
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Learn', href: '/learn/' }, { label: g.title }]} />
