@@ -392,3 +392,134 @@ export function parseCalculatorPrefill(search: string): PrefillPatch {
   }
   return patch;
 }
+
+export type StrengthPreference = 'balanced' | 'stronger' | 'lighter';
+
+export interface BrewPlanStep {
+  title: string;
+  instruction: string;
+  start_time_s?: number;
+  duration_s?: number;
+  water_mass_g?: number;
+  beverage_yield_g?: number;
+}
+
+export interface BrewPlan {
+  coffeeG: number;
+  /** Canonical water mass (g) — for espresso this equals beverage yield mass. */
+  waterG: number;
+  yieldG: number | null;
+  basis: 'brew_water' | 'beverage_yield';
+  ratioDenom: number;
+  ratioLabel: string;
+  isSourceRatio: boolean;
+  estimatedYieldG: number | null;
+  sourceRatio: string;
+  sourceRecipePath: string;
+  sourceSlug: string;
+  sourceTitle: string;
+  authorCredit: string;
+  grindSize: string;
+  waterTempLabel: string;
+  totalTimeLabel: string;
+  steps: BrewPlanStep[];
+  calculatorQuery: string;
+  timerKey: string;
+}
+
+function round1(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+/**
+ * Generate a custom brew plan from a published source recipe.
+ * - "balanced" uses the exact source ratio midpoint.
+ * - "stronger" / "lighter" stay inside published guide bounds: 1:15 / 1:17 for filter & immersion
+ *   (Coffee-to-Water Ratio guide); 1:1.5 / 1:2.0 yield for espresso (Stumptown range / ratio guide).
+ * Step cumulative water/yield targets scale proportionally with batch size. Never marks adjusted plans as Verified.
+ */
+export function generateBrewPlan(
+  recipe: {
+    slug: string;
+    title: string;
+    method_path: string;
+    author_credit: string;
+    coffee_dose_g: number | RangeLike;
+    water_mass_g?: number | RangeLike;
+    beverage_yield_g?: number | RangeLike;
+    ratio: string;
+    grind_size: string | null;
+    water_temp_c: number | RangeLike | null;
+    total_brew_time_s: number | RangeLike | null;
+    steps: BrewPlanStep[];
+  },
+  coffeeG: number,
+  strength: StrengthPreference,
+  formatTime: (v: number | RangeLike | null | undefined) => string = (v) =>
+    v === null || v === undefined ? 'Not Specified' : typeof v === 'number' ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, '0')}` : `${v.min}–${v.max}`
+): BrewPlan | null {
+  const dose = midpoint(recipe.coffee_dose_g);
+  const sourceWater = midpoint(recipe.water_mass_g);
+  const sourceYield = midpoint(recipe.beverage_yield_g);
+  const sourceTotal = sourceWater ?? sourceYield;
+  const sourceDenom = ratioDenominatorFromLabel(recipe.ratio) ?? (sourceTotal !== null && dose ? sourceTotal / dose : null);
+  if (!dose || !sourceTotal || !sourceDenom || !Number.isFinite(coffeeG) || coffeeG <= 0 || coffeeG > 1000) return null;
+
+  const basis: BrewPlan['basis'] = sourceYield !== null ? 'beverage_yield' : 'brew_water';
+  let denom = sourceDenom;
+  if (strength !== 'balanced') {
+    if (basis === 'beverage_yield') {
+      denom = strength === 'stronger' ? 1.5 : 2;
+    } else {
+      denom = strength === 'stronger' ? 15 : 17;
+    }
+  }
+  const isSourceRatio = Math.abs(denom - sourceDenom) < 1e-9;
+  const waterG = round1(coffeeG * denom);
+  const scale = waterG / sourceTotal;
+  const steps: BrewPlanStep[] = recipe.steps.map((s, idx) => {
+    const next: BrewPlanStep = { title: s.title, instruction: s.instruction };
+    if (s.start_time_s !== undefined) next.start_time_s = s.start_time_s;
+    if (s.duration_s !== undefined) next.duration_s = s.duration_s;
+    if (s.water_mass_g !== undefined) {
+      next.water_mass_g = idx === recipe.steps.length - 1 && s.water_mass_g === sourceWater ? waterG : Math.min(waterG, round1(s.water_mass_g * scale));
+    }
+    if (s.beverage_yield_g !== undefined) {
+      next.beverage_yield_g = Math.min(waterG, round1(s.beverage_yield_g * scale));
+    }
+    return next;
+  });
+
+  const params = new URLSearchParams();
+  params.set('mode', 'water');
+  params.set('coffee', String(coffeeG));
+  params.set('water', String(waterG));
+  if ((RATIO_PRESETS as readonly number[]).includes(denom)) {
+    params.set('ratio', String(denom));
+  } else {
+    params.set('ratio', 'custom');
+    params.set('customRatio', String(denom));
+  }
+
+  return {
+    coffeeG,
+    waterG,
+    yieldG: basis === 'beverage_yield' ? waterG : null,
+    basis,
+    ratioDenom: denom,
+    ratioLabel: `1:${Number.isInteger(denom) ? denom.toFixed(0) : denom}`,
+    isSourceRatio,
+    estimatedYieldG: basis === 'beverage_yield' ? waterG : estimateFilterYield(waterG, coffeeG)?.yieldG ?? null,
+    sourceRatio: recipe.ratio,
+    sourceRecipePath: `/recipes/${recipe.method_path}/`,
+    sourceSlug: recipe.slug,
+    sourceTitle: recipe.title,
+    authorCredit: recipe.author_credit,
+    grindSize: recipe.grind_size ?? 'See source recipe',
+    waterTempLabel: recipe.water_temp_c === null ? 'See source recipe' : typeof recipe.water_temp_c === 'number' ? `${recipe.water_temp_c} °C` : `${recipe.water_temp_c.min}–${recipe.water_temp_c.max} °C`,
+    totalTimeLabel: formatTime(recipe.total_brew_time_s),
+    steps,
+    calculatorQuery: params.toString(),
+    timerKey: recipe.slug,
+  };
+}

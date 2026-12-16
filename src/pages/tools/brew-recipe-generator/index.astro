@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import BrewRecipeGenerator from '../../../components/tools/BrewRecipeGenerator';
+import { recipes } from '../../../lib/data';
+import { buildTimerPreset } from '../../../lib/recipe-timing';
+
+const timerKeys = recipes.map((r) => buildTimerPreset(r)?.key).filter((k): k is string => Boolean(k));
+
+const faq = [
+  {
+    q: 'How does the Coffee Brew Recipe Generator work?',
+    a: 'Choose a brew method, a published source recipe, and your coffee dose in grams. Pick Source recipe to use the original published ratio, or choose Stronger / Lighter to stay within the 1:15–1:17 range documented in CoffeeWiki’s coffee-to-water ratio guide (1:1.5 / 1:2.0 yield for espresso).',
+  },
+  {
+    q: 'Are the generated recipes independently tested?',
+    a: 'No. Source recipe mode reproduces the published source ratio, while Stronger / Lighter modes scale the water mass and step targets mathematically within published guide ranges. Neither is marked as Independently Tested.',
+  },
+  {
+    q: 'Can I send the generated plan to the Brew Timer?',
+    a: 'Yes. When the source recipe defines explicit stage timing, the Start Brew Timer button opens the Brew Timer with that recipe’s stages preloaded. Grind, temperature, and timing details always come from the original source recipe.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Coffee Brew Recipe Generator',
+    url: 'https://coffeewiki.org/tools/brew-recipe-generator/',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Coffee Brew Recipe Generator — Custom Dose & Ratio Plan"
+  description="Generate a coffee brew plan from published source recipes: pick V60, Chemex, French press, AeroPress, espresso, or cold brew, set your dose, adjust strength, and send it to the calculator or timer."
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Brew Recipe Generator' }]} />
+  <section class="max-w-[1120px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Tool</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Coffee Brew Recipe Generator</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-space-xl">
+      Turn a published recipe into your exact batch size. Every plan keeps the original author’s grind, temperature, and steps — with ratio adjustments clearly labeled and never marked as lab-tested.
+    </p>
+
+    <BrewRecipeGenerator client:load recipes={recipes} timerKeys={timerKeys} />
+
+    <section class="mt-space-xl max-w-[760px]" aria-label="Frequently asked questions">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Frequently asked questions</h2>
+      <div class="space-y-space-sm">
+        {faq.map((f) => (
+          <details class="card p-space-md group">
+            <summary class="flex items-center justify-between cursor-pointer font-headline-sm text-headline-sm text-primary-container list-none">
+              {f.q}
+              <span class="material-symbols-outlined text-[18px] text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-sm">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-space-xl max-w-[760px]">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="/learn/brewing-guide/" class="chip hover:bg-surface-container-high transition-colors">Coffee Brewing Guide</a>
+        <a href="/recipes/" class="chip hover:bg-surface-container-high transition-colors">All source recipes</a>
+        <a href="/learn/how-to-bloom-coffee/" class="chip hover:bg-surface-container-high transition-colors">How to bloom coffee</a>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

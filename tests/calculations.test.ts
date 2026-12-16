@@ -10,6 +10,7 @@ import {
   calculateCost,
   compareHomeVsCafe,
   estimateFilterYield,
+  generateBrewPlan,
   midpoint,
   parseCalculatorPrefill,
   parsePositive,
@@ -217,4 +218,77 @@ test('scaleRecipeForCups: rejects espresso and invalid base values', () => {
   assert.equal(scaleRecipeForCups({ brewing_method: 'espresso', coffee_dose_g: 20, water_mass_g: 700 }), null);
   assert.equal(scaleRecipeForCups({ brewing_method: 'v60', coffee_dose_g: 0, water_mass_g: 320 }), null);
   assert.equal(scaleRecipeForCups({ brewing_method: 'v60', coffee_dose_g: 20 }), null);
+});
+
+// --- Brew Recipe Generator ---
+const chemexFixture = {
+  slug: 'stumptown-chemex',
+  title: 'Stumptown Chemex Brew Guide',
+  method_path: 'pour-over/chemex',
+  author_credit: 'Stumptown Coffee Roasters',
+  coffee_dose_g: 42,
+  water_mass_g: 700,
+  ratio: '1:16.7',
+  grind_size: 'Medium-coarse',
+  water_temp_c: 96,
+  total_brew_time_s: 240,
+  steps: [
+    { title: 'Bloom', instruction: 'Wet grounds', start_time_s: 0, water_mass_g: 100 },
+    { title: 'Main pour', instruction: 'Pour to 700 g', start_time_s: 45, water_mass_g: 700 },
+  ],
+};
+const v60Fixture = {
+  ...chemexFixture,
+  slug: 'hoffmann-ultimate-v60',
+  title: "James Hoffmann's Ultimate V60 Technique",
+  method_path: 'pour-over/v60-hoffmann',
+  coffee_dose_g: 30,
+  water_mass_g: 500,
+  ratio: '1:16.7',
+};
+
+test('generateBrewPlan: balanced keeps exact source ratio and scales steps', () => {
+  const plan = generateBrewPlan(chemexFixture, 28, 'balanced')!;
+  assert.equal(plan.waterG, 467.6);
+  assert.equal(plan.ratioLabel, '1:16.7');
+  assert.equal(plan.isSourceRatio, true);
+  assert.equal(plan.calculatorQuery, 'mode=water&coffee=28&water=467.6&ratio=custom&customRatio=16.7');
+  assert.equal(plan.steps[1].water_mass_g, 467.6);
+  assert.equal(plan.steps[0].water_mass_g, 66.8);
+});
+
+test('generateBrewPlan: stronger/lighter stay within published guide bounds', () => {
+  const strong = generateBrewPlan(v60Fixture, 30, 'stronger')!;
+  assert.equal(strong.waterG, 450);
+  assert.equal(strong.ratioLabel, '1:15');
+  assert.equal(strong.isSourceRatio, false);
+  assert.match(strong.calculatorQuery, /ratio=15/);
+  const light = generateBrewPlan(v60Fixture, 30, 'lighter')!;
+  assert.equal(light.waterG, 510);
+  assert.equal(light.ratioLabel, '1:17');
+});
+
+test('generateBrewPlan: espresso uses beverage yield basis without filter retention estimate', () => {
+  const esp = {
+    ...v60Fixture,
+    slug: 'stumptown-espresso',
+    brewing_method: 'espresso',
+    coffee_dose_g: { min: 19, max: 21 },
+    water_mass_g: undefined,
+    beverage_yield_g: { min: 24, max: 28 },
+    ratio: '1:1.1-1:1.5',
+    steps: [],
+  };
+  const plan = generateBrewPlan(esp, 20, 'lighter')!;
+  assert.equal(plan.basis, 'beverage_yield');
+  assert.equal(plan.yieldG, 40);
+  assert.equal(plan.estimatedYieldG, 40);
+  assert.equal(plan.waterG, 40);
+});
+
+test('generateBrewPlan: rejects invalid doses', () => {
+  assert.equal(generateBrewPlan(v60Fixture, 0, 'balanced'), null);
+  assert.equal(generateBrewPlan(v60Fixture, -10, 'balanced'), null);
+  assert.equal(generateBrewPlan(v60Fixture, NaN, 'balanced'), null);
+  assert.equal(generateBrewPlan(v60Fixture, 5000, 'balanced'), null);
 });
