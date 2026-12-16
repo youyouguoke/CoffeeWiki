@@ -275,6 +275,37 @@ export function compareHomeVsCafe(homeCostPerCup: number, cafePricePerCup: numbe
   };
 }
 
+export interface ScaledBatch {
+  cups: number;
+  waterG: number;
+  coffeeG: number;
+  estimatedYieldG: number | null;
+}
+
+/**
+ * Scale a filter/immersion recipe by number of 240 g (8 fl oz) cups, preserving the
+ * recipe's exact dose-to-water ratio (not the rounded label denominator).
+ * Espresso is excluded because it scales by shots and measures dose:yield.
+ */
+export function scaleRecipeForCups(
+  recipe: { brewing_method: string; coffee_dose_g: number | RangeLike; water_mass_g?: number | RangeLike },
+  cupCounts: number[] = [1, 2, 4],
+  cupSizeMl = 240
+): ScaledBatch[] | null {
+  if (recipe.brewing_method === 'espresso') return null;
+  const baseDose = midpoint(recipe.coffee_dose_g);
+  const baseWater = midpoint(recipe.water_mass_g);
+  if (baseDose === null || baseWater === null || parsePositive(cupSizeMl) === null) return null;
+  return cupCounts
+    .filter((c) => Number.isInteger(c) && c > 0)
+    .map((cups) => {
+      const waterG = round(cups * cupSizeMl, 0);
+      const coffeeG = round(waterG * (baseDose / baseWater), 1);
+      const yieldEst = estimateFilterYield(waterG, coffeeG);
+      return { cups, waterG, coffeeG, estimatedYieldG: yieldEst?.yieldG ?? null };
+    });
+}
+
 /** Midpoint of a numeric or { min, max } recipe range. */
 export function midpoint(v: number | RangeLike | null | undefined): number | null {
   if (v === null || v === undefined) return null;

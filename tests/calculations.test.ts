@@ -16,6 +16,7 @@ import {
   ratioDenominatorFromLabel,
   recipeToCalculatorQuery,
   resolveRatioDenom,
+  scaleRecipeForCups,
   validateCalculator,
   validateCost,
 } from '../src/lib/calculations.ts';
@@ -200,4 +201,20 @@ test('compareHomeVsCafe: allows home brewing to cost more and rejects invalid in
   assert.equal(compareHomeVsCafe(1, 0, 5), null);
   assert.equal(compareHomeVsCafe(1, 4, -1), null);
   assert.equal(compareHomeVsCafe(1, 4, 0), null);
+});
+
+// --- Recipe cup scaling ---
+test('scaleRecipeForCups: preserves exact 42:700 Chemex ratio across 1/2/4 cups', () => {
+  const rows = scaleRecipeForCups({ brewing_method: 'chemex', coffee_dose_g: 42, water_mass_g: 700 });
+  assert.deepEqual(rows, [
+    { cups: 1, waterG: 240, coffeeG: 14.4, estimatedYieldG: 211.2 },
+    { cups: 2, waterG: 480, coffeeG: 28.8, estimatedYieldG: 422.4 },
+    { cups: 4, waterG: 960, coffeeG: 57.6, estimatedYieldG: 844.8 },
+  ]);
+});
+
+test('scaleRecipeForCups: rejects espresso and invalid base values', () => {
+  assert.equal(scaleRecipeForCups({ brewing_method: 'espresso', coffee_dose_g: 20, water_mass_g: 700 }), null);
+  assert.equal(scaleRecipeForCups({ brewing_method: 'v60', coffee_dose_g: 0, water_mass_g: 320 }), null);
+  assert.equal(scaleRecipeForCups({ brewing_method: 'v60', coffee_dose_g: 20 }), null);
 });

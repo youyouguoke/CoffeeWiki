@@ -1,0 +1,49 @@
+---
+// Visual range bands reported by Honest Coffee Guide (src-honest-grind-chart),
+// matching the figures already cited in the grind-size guide. Not cross-grinder standards.
+const bands = [
+  { method: 'Espresso', min: 180, max: 380, href: '/coffee-database/brewing/espresso/' },
+  { method: 'Pour Over / V60', min: 400, max: 700, href: '/coffee-database/brewing/v60/' },
+  { method: 'Drip Machine', min: 300, max: 900, href: null },
+  { method: 'French Press', min: 690, max: 1300, href: '/coffee-database/brewing/french-press/' },
+];
+const scaleMax = 1400;
+const ticks = [0, 200, 400, 600, 800, 1000, 1200, 1400];
+---
+<figure class="card p-space-lg mb-space-xl" aria-labelledby="grind-chart-title">
+  <figcaption id="grind-chart-title" class="mb-space-md">
+    <span class="font-headline-sm text-headline-sm text-roasted-bean block">Particle-size reference bands (µm)</span>
+    <span class="font-body-sm text-body-sm text-text-muted">As reported by Honest Coffee Guide — source-dependent ranges, not cross-grinder standards.</span>
+  </figcaption>
+
+  <div class="space-y-space-md">
+    {bands.map((b) => (
+      <div>
+        <div class="flex items-baseline justify-between mb-1">
+          {b.href ? (
+            <a href={b.href} class="font-label-caps text-label-caps uppercase tracking-wider text-primary-container hover:text-secondary transition-colors">{b.method}</a>
+          ) : (
+            <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary-container">{b.method}</span>
+          )}
+          <span class="font-label-numeric text-label-numeric tnum text-text-secondary">{b.min}–{b.max} µm</span>
+        </div>
+        <div class="relative h-7 rounded-md bg-surface-container overflow-hidden" role="img" aria-label={`${b.method}: ${b.min} to ${b.max} microns`}>
+          <div
+            class="absolute top-1 bottom-1 rounded bg-caramel/80 border border-caramel"
+            style={`left: ${(b.min / scaleMax) * 100}%; width: ${((b.max - b.min) / scaleMax) * 100}%;`}
+          ></div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="relative mt-2 ml-0 h-6" aria-hidden="true">
+    <div class="flex justify-between font-label-mono-sm text-[10px] text-text-muted tnum">
+      {ticks.map((t) => <span>{t === 1400 ? '1400 µm' : t}</span>)}
+    </div>
+  </div>
+
+  <p class="mt-space-sm pt-space-sm border-t border-oat-milk font-body-sm text-body-sm text-on-surface-variant">
+    Particle size depends on measurement method (sieve vs laser diffraction, median vs distribution), burr geometry, and grinder calibration. Use your grinder's dial only as a starting point and adjust by drawdown speed and taste.
+  </p>
+</figure>

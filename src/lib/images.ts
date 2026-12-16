@@ -31,6 +31,8 @@ export const GUIDE_IMAGES: Record<string, { src: string; alt: string }> = {
   'coffee-extraction-explained': { src: '/images/learn/pour-over-viz.jpg', alt: 'Top-down view of a conical pour over brewer during extraction' },
   'how-to-bloom-coffee': { src: '/images/learn/ratio-still-life.jpg', alt: 'Close-up still life of manual pour over extraction on natural stone' },
   'reading-a-coffee-label': { src: '/images/learn/roasted-beans.jpg', alt: 'Macro close-up of whole roasted specialty coffee beans' },
+  'arabica-vs-robusta': { src: '/images/learn/roasted-beans.jpg', alt: 'Macro close-up of whole roasted specialty coffee beans' },
+  'gesha-vs-geisha': { src: '/images/learn/roasted-beans.jpg', alt: 'Macro close-up of whole roasted specialty coffee beans' },
 };
 
 export function methodImage(brewingMethod: string) {

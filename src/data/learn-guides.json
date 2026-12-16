@@ -682,5 +682,127 @@
     "created_at": "2026-11-26",
     "updated_at": "2026-11-26",
     "language": "en"
+  },
+  {
+    "slug": "arabica-vs-robusta",
+    "title": "Arabica vs Robusta: What Actually Separates the Two Coffee Species",
+    "category": "Coffee Varieties",
+    "summary": "Arabica and robusta are two distinct Coffea species with different genetics, growing conditions, and cup profiles — and quality robusta is more nuanced than the old stereotypes suggest.",
+    "reading_minutes": 4,
+    "sections": [
+      {
+        "heading": "Two species, not two grades of the same bean",
+        "body": "Arabica (Coffea arabica) and robusta (Coffea canephora) are the two coffee species commercially cultivated on a global scale. Arabica is native to Ethiopia, where the major genetic diversity of the species is found, and seeds later traveled to Yemen before spreading worldwide. Robusta originated in the humid, evergreen understory forests of central and western sub-Saharan Africa, ranging from Guinea to Uganda and Angola.\n\nGenetically, they are very different plants. Arabica is an allotetraploid carrying four sets of chromosomes (44 total), descended from an ancient hybrid of Coffea canephora and Coffea eugenioides. Robusta is a diploid with two sets of chromosomes, which is why breeders have to double robusta chromosomes chemically before crossing it with arabica."
+      },
+      {
+        "heading": "Where they grow and why farmers plant them",
+        "body": "Arabica dominates Central and South America and much of East Africa, and is generally associated with higher cup quality. It is also more vulnerable to coffee leaf rust and performs best in cooler, higher-altitude conditions.\n\nRobusta is cultivated commercially in about 20 countries, often in warmer, more humid climates at lower elevations (roughly 200 to 800 meters in typical commercial production, though wild populations grow from 50 to 1500 m). Some robusta varieties have high natural resistance to major pests and diseases, including coffee leaf rust, and typically produce higher crop yields. According to World Coffee Research, robusta has grown from about 25% to 40% of total global coffee production since the early 1990s, driven in large part by soluble (instant) coffee and espresso blends."
+      },
+      {
+        "heading": "Caffeine, sugars, and what ends up in the cup",
+        "body": "World Coffee Research summarizes the typical compositional differences: robusta beans generally contain higher levels of caffeine, lower levels of sugars, and higher levels of soluble solids than arabica.\n\nIn the cup, robusta is often described as lower in acidity, higher in bitterness, and fuller-bodied due in part to pyrazines, aromatic compounds associated with earthiness. Arabica is generally prized for brighter acidity, sweetness, and aromatic complexity. These are tendencies across a species, not a verdict on every bag: genetics, ripeness, processing, and roast level all move the cup."
+      },
+      {
+        "heading": "Is robusta always lower quality?",
+        "body": "No. While low-grade robusta has historically supplied instant coffee and commodity blends, World Coffee Research notes that when handled and processed properly, robusta can produce good cup quality, and some fine robustas are now sold on their own. Breeders are also developing arabica varieties with introgressed robusta genetics (such as the Timor Hybrid and Catimor lines) to combine rust resistance with arabica cup potential.\n\nFor brewing, treat species as one clue on the label rather than a shortcut. A washed high-altitude robusta and a natural Ethiopian arabica will behave very differently in the cup and may need different grind and ratio adjustments."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does robusta have more caffeine than arabica?",
+        "a": "Yes, as a general rule. World Coffee Research notes that robusta plants typically contain higher levels of caffeine and lower levels of sugars than arabica. Exact caffeine per cup still depends on dose, roast, and brew method."
+      },
+      {
+        "q": "Which tastes better, arabica or robusta?",
+        "a": "Arabica is generally favored for bright acidity, sweetness, and aromatic complexity, while robusta tends toward lower acidity, more bitterness, and a heavier body. Well-grown and well-processed fine robustas can be very good, especially in espresso blends."
+      },
+      {
+        "q": "Are Arabica and Colombian coffee the same thing?",
+        "a": "No. Arabica is a species of coffee plant grown in many countries. Colombian coffee refers to coffee grown in Colombia, which is predominantly arabica."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/"
+    ],
+    "related_entities": [
+      "variety/ethiopian-landrace",
+      "variety/bourbon",
+      "variety/catuai",
+      "origin/ethiopia"
+    ],
+    "related_guides": [
+      "reading-a-coffee-label",
+      "gesha-vs-geisha",
+      "washed-vs-natural"
+    ],
+    "source_ids": [
+      "src-wcr-arabica",
+      "src-wcr-robusta-history",
+      "src-wcr-geisha"
+    ],
+    "created_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "language": "en"
+  },
+  {
+    "slug": "gesha-vs-geisha",
+    "title": "Gesha vs Geisha Coffee: Same Name, Different Genetics?",
+    "category": "Coffee Varieties",
+    "summary": "Why the coffee world spells Gesha two ways, how the Peterson family made Panamanian Geisha famous in 2005, and why not every coffee labeled Gesha shares the same genetics.",
+    "reading_minutes": 3,
+    "sections": [
+      {
+        "heading": "Why are both spellings used?",
+        "body": "Gesha and Geisha refer to the same naming history, but the two spellings emphasize different parts of it. The coffee was originally collected in the 1930s in Ethiopia near a mountain whose name is most commonly rendered in English as Gesha. When the coffee was first recorded in germplasm records, however, it was spelled \"Geisha.\" Coffee researchers and germplasm banks kept that spelling for decades, so it was the spelling that spread through the coffee industry first. Many producers and roasters today prefer \"Gesha\" to reflect the Ethiopian place name.\n\nThere is no settled translation from Ethiopian dialects into English, which is why World Coffee Research treats the spellings as interchangeable in origin."
+      },
+      {
+        "heading": "From Ethiopia to CATIE to Boquete",
+        "body": "The seed line that became famous was collected in Ethiopian coffee forests in the 1930s, sent to the Lyamungu research station in Tanzania, and then brought to CATIE (Centro Agronómico Tropical de Investigación y Enseñanza) in Central America in 1953, where it was logged as accession T2722. CATIE distributed it in Panama in the 1960s because of its tolerance to coffee leaf rust, though farmers initially disliked its brittle branches and low yield.\n\nThe variety came to prominence in 2005 when the Peterson family of Boquete, Panama, separated it and entered it in the Best of Panama competition. It scored exceptionally highly and broke the green coffee auction record at the time, selling for over $20 per pound."
+      },
+      {
+        "heading": "Why \"Geisha\" on a bag does not guarantee Panamanian Geisha",
+        "body": "World Coffee Research warns that significant confusion remains because multiple genetically distinct Ethiopian plant types have been called Geisha, many sharing similar geographic origins in Ethiopia. Genetic diversity analyses by WCR confirm that Panamanian Geisha descended from accession T2722 is distinct and uniform — and that the word \"Geisha\" is often applied to other coffees that do not share those genetics.\n\nThat does not make Ethiopian Gesha coffees inferior. Ethiopia holds the widest genetic diversity of Coffea arabica, and its forest and garden populations can be extraordinary in the cup. It simply means \"Gesha\" on a label describes a variety or a regional origin, not a single global genetic standard."
+      },
+      {
+        "heading": "How to read a Gesha label as a buyer",
+        "body": "Check whether the bag lists a specific farm and lot (such as a Boquete, Panama estate) or an Ethiopian region and processing station. Panamanian Geisha grown at high altitude is known for delicate floral, jasmine, and peach-like aromas. For filter brewing, delicate floral varieties often reward a clean, even extraction: start around a 1:16 ratio with water near 92–94°C and adjust grind to keep the drawdown steady rather than stalled."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are Gesha and Geisha different varieties?",
+        "a": "Not by spelling alone — Gesha and Geisha come from the same naming history tied to the Gesha area of Ethiopia. The bigger difference is genetic: Panamanian Geisha from accession T2722 is genetically distinct from many other Ethiopian coffees also sold under the Gesha or Geisha name."
+      },
+      {
+        "q": "Is Gesha named after Japanese geisha performers?",
+        "a": "No. The name comes from the Gesha region of southwestern Ethiopia, not from Japan. Geisha was the phonetic spelling used when the coffee was first recorded in germplasm records."
+      },
+      {
+        "q": "Where did Geisha coffee originally come from?",
+        "a": "It was originally collected in the coffee forests of Ethiopia in the 1930s, later moving to research stations in Tanzania and CATIE before reaching Panama, where it became famous in 2005."
+      }
+    ],
+    "related_tools": [
+      "/tools/coffee-calculator/",
+      "/tools/brew-timer/"
+    ],
+    "related_entities": [
+      "variety/geisha",
+      "variety/ethiopian-landrace",
+      "origin/panama",
+      "origin/ethiopia"
+    ],
+    "related_guides": [
+      "arabica-vs-robusta",
+      "coffee-to-water-ratio",
+      "reading-a-coffee-label"
+    ],
+    "source_ids": [
+      "src-wcr-geisha",
+      "src-wcr-arabica"
+    ],
+    "created_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "language": "en"
   }
 ]

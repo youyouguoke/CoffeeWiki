@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
 import { recipes, sourcesFor, fmtRange, fmtSeconds } from '../../lib/data';
-import { recipeToCalculatorQuery } from '../../lib/calculations';
+import { recipeToCalculatorQuery, scaleRecipeForCups } from '../../lib/calculations';
 import { recipeWaterDisplay, recipeTotalTimeLabel } from '../../lib/recipe-timing';
 import { methodImage } from '../../lib/images';
 import type { Recipe } from '../../lib/types';
@@ -24,6 +24,10 @@ const sources = sourcesFor(r.source_ids);
 const related = recipes.filter((x) => x.slug !== r.slug && (x.brewing_method === r.brewing_method || x.method_path.split('/')[0] === r.method_path.split('/')[0])).slice(0, 3);
 const calcQuery = recipeToCalculatorQuery(r);
 const waterDisplay = recipeWaterDisplay(r);
+const scaledBatches = scaleRecipeForCups(r) ?? [];
+const ratioDenom = r.water_mass_g
+  ? Math.round(((typeof r.water_mass_g === 'number' ? r.water_mass_g : (r.water_mass_g.min + r.water_mass_g.max) / 2) / (typeof r.coffee_dose_g === 'number' ? r.coffee_dose_g : (r.coffee_dose_g.min + r.coffee_dose_g.max) / 2)) * 100) / 100
+  : null;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -151,6 +155,54 @@ const jsonLd = {
         ))}
       </ol>
     </section>
+
+    <!-- Multi-cup scaling table (filter & immersion only; mathematically scaled, not re-tested) -->
+    {scaledBatches.length > 0 && (
+      <section class="mb-space-xl" aria-label="Batch scaling table">
+        <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Batch scaling by cups</h2>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="bg-surface-container">
+                  <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Batch</th>
+                  <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Coffee</th>
+                  <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Water (mass)</th>
+                  <th class="px-space-md py-3 font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean">Est. brewed yield</th>
+                </tr>
+              </thead>
+              <tbody class="tnum">
+                <tr class="border-t border-oat-milk bg-crema/10">
+                  <td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">Source batch ({r.ratio})</td>
+                  <td class="px-space-md py-3 font-label-numeric text-label-numeric">{fmtRange(r.coffee_dose_g, ' g')}</td>
+                  <td class="px-space-md py-3 font-label-numeric text-label-numeric">{waterDisplay!.massLabel}</td>
+                  <td class="px-space-md py-3 font-body-sm text-body-sm text-text-muted">—</td>
+                </tr>
+                {scaledBatches.map((b) => (
+                  <tr class="border-t border-oat-milk">
+                    <td class="px-space-md py-3 font-body-sm text-body-sm text-on-surface-variant">
+                      {b.cups} {b.cups === 1 ? 'cup' : 'cups'} (240 g each)
+                    </td>
+                    <td class="px-space-md py-3 font-label-numeric text-label-numeric">{b.coffeeG} g</td>
+                    <td class="px-space-md py-3 font-label-numeric text-label-numeric">
+                      <a
+                        href={`/tools/coffee-calculator/?mode=water&coffee=${b.coffeeG}&water=${b.waterG}&ratio=${ratioDenom === 15 || ratioDenom === 16 || ratioDenom === 17 ? ratioDenom : 'custom'}${ratioDenom === 15 || ratioDenom === 16 || ratioDenom === 17 ? '' : `&customRatio=${ratioDenom}`}`}
+                        class="hover:text-secondary underline underline-offset-2"
+                        title="Open these amounts in the Coffee Calculator"
+                      >{b.waterG} g</a>
+                    </td>
+                    <td class="px-space-md py-3 font-label-numeric text-label-numeric text-text-secondary">≈ {b.estimatedYieldG} g</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="mt-space-sm font-body-sm text-body-sm text-text-muted">
+          Scaled mathematically from the original recipe's exact coffee-to-water ratio (1 cup = 240 g / 8 fl oz). Yield estimate assumes ~2 g water retained per 1 g grounds. Keep grind, water temperature, and pouring technique consistent; larger beds may need a slightly coarser grind or adjusted pour speed.
+        </p>
+      </section>
+    )}
 
     <!-- Adjustment guide -->
     <section class="mb-space-xl" aria-label="Adjustment guide">

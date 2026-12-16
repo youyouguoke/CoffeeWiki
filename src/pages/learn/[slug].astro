@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
+import GrindSizeChart from '../../components/learn/GrindSizeChart.astro';
 import { learnGuides, sourcesFor, entityTypes } from '../../lib/data';
 import { guideImage } from '../../lib/images';
 import type { LearnGuide } from '../../lib/types';
@@ -69,6 +70,8 @@ if (g.faq && g.faq.length > 0) {
       </div>
     )}
     <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl">{g.summary}</p>
+
+    {g.slug === 'grind-size' && <GrindSizeChart />}
 
     {g.sections.map((s) => (
       <section class="mb-space-xl">

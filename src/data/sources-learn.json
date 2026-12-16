@@ -335,5 +335,23 @@
     ],
     "reliability_notes": "Small-batch roaster's own label explainer; origin flavor profiles and altitude framing consistent with industry references.",
     "source_tier": "professional"
+  },
+  {
+    "source_id": "src-wcr-robusta-history",
+    "source_name": "History of Robusta",
+    "publisher": "World Coffee Research",
+    "source_url": "https://varieties.worldcoffeeresearch.org/robusta-2/history-of-robusta",
+    "source_type": "Industry Organization",
+    "publication_date": null,
+    "access_date": "2026-12-16",
+    "applicable_topics": [
+      "arabica",
+      "robusta",
+      "Coffea canephora",
+      "genetics",
+      "cup quality"
+    ],
+    "reliability_notes": "World Coffee Research reference essay citing peer-reviewed literature (Goldemberg et al., 2015; Leroy et al., 2006; Semmelroch & Grosch, 1995; Herrera & Lambot, 2017); fetched and checked 2026-12-16.",
+    "source_tier": "academic"
   }
 ]
