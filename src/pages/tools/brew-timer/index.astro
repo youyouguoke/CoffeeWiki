@@ -12,10 +12,40 @@ for (const r of recipes) {
   const preset = buildTimerPreset(r);
   if (preset) presets.push(preset);
 }
+
+const faq = [
+  {
+    q: 'How does the pour over timer work?',
+    a: 'Select a recipe preset or build custom stages with durations and optional cumulative water targets in grams. Press Start when you begin pouring; the timer cues each stage transition and displays the target water weight for each step.',
+  },
+  {
+    q: 'Can I keep my phone screen on while brewing coffee?',
+    a: 'Yes. Keep screen on is enabled by default and uses the Screen Wake Lock API in supported browsers while the timer is running or paused. If your browser or operating system does not support wake locks, the toggle is disabled and shows a fallback notice.',
+  },
+  {
+    q: 'Does the timer stop if I switch tabs or lock my phone?',
+    a: 'No. Elapsed time is calculated from wall-clock timestamps rather than counting intervals, so returning to the tab recovers the correct elapsed time. However, browsers may pause audio or throttle background tabs, so keeping the tab visible is recommended.',
+  },
+  {
+    q: 'Why does the French Press preset show a finish range instead of one time?',
+    a: 'Some recipes include an optional settling or steeping stage with multiple valid durations, such as 5, 7, or 8 minutes. Selecting a duration updates the estimated completion time within the full recipe range.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 <BaseLayout
-  title="Brew Timer — Stage-Based Coffee Timer"
-  description="A step-by-step coffee brewing timer with custom or recipe-driven stages, pause and resume, completion states, and optional sound cues."
+  title="Brew Timer — Coffee & Pour Over Stage Timer"
+  description="Free online coffee brew timer and pour over timer with recipe presets, custom stages, cumulative water targets in grams, screen wake lock, and sound cues."
+  jsonLd={jsonLd}
 >
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Brew Timer' }]} />
   <section class="max-w-[920px] mx-auto px-margin py-space-xl">
@@ -42,6 +72,21 @@ for (const r of recipes) {
         <span class="material-symbols-outlined text-[24px] text-caramel mb-space-sm">volume_up</span>
         <h3 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Optional sound</h3>
         <p class="font-body-sm text-body-sm text-on-surface-variant">A soft cue marks stage changes and completion. Mute anytime — visual state changes always remain.</p>
+      </div>
+    </section>
+
+    <section class="mt-space-xl" aria-label="Frequently asked questions">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Frequently asked questions</h2>
+      <div class="space-y-space-sm">
+        {faq.map((f) => (
+          <details class="card p-space-md group">
+            <summary class="flex items-center justify-between cursor-pointer font-headline-sm text-headline-sm text-primary-container list-none">
+              {f.q}
+              <span class="material-symbols-outlined text-[18px] text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-sm">{f.a}</p>
+          </details>
+        ))}
       </div>
     </section>
 

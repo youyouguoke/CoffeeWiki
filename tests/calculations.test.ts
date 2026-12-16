@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  BREW_METHOD_PRESETS,
   CALCULATOR_DEFAULTS,
   calcByCups,
   calcCoffeeDose,
   calcWaterAmount,
   calculateBrew,
   calculateCost,
+  compareHomeVsCafe,
+  estimateFilterYield,
   midpoint,
   parseCalculatorPrefill,
   parsePositive,
@@ -158,4 +161,43 @@ test('Calculator: copy/reset defaults and extreme precision', () => {
   assert.equal(calcWaterAmount(0.1, 'g', 'g', 16)?.primary.value, 2);
   assert.equal(calcWaterAmount(250, 'g', 'g', 16)?.primary.value, 4000);
   assert.equal(calculateBrew({ ...base, ratio: 'custom', customRatio: '' }), null);
+});
+
+// --- Brew method presets & filter yield estimate ---
+test('Brew method presets cover 6 methods and link only to valid recipe paths', () => {
+  assert.equal(BREW_METHOD_PRESETS.length, 6);
+  const espresso = BREW_METHOD_PRESETS.find((p) => p.key === 'espresso');
+  assert.equal(espresso?.basis, 'beverage_yield');
+  assert.equal(espresso?.ratioDenom, 2);
+  const chemex = BREW_METHOD_PRESETS.find((p) => p.key === 'chemex');
+  assert.equal(chemex?.ratioDenom, 16.7);
+  for (const p of BREW_METHOD_PRESETS) {
+    assert.match(p.recipePath ?? '', /^\/recipes\/.+\/$/);
+  }
+});
+
+test('estimateFilterYield: 320 g water with 20 g grounds retains 40 g and yields 280 g', () => {
+  assert.deepEqual(estimateFilterYield(320, 20), { retainedG: 40, yieldG: 280 });
+  assert.equal(estimateFilterYield(40, 20), null); // zero or negative beverage is unphysical
+  assert.equal(estimateFilterYield(0, 20), null);
+  assert.equal(estimateFilterYield(320, -5), null);
+});
+
+// --- Home vs Café savings comparison ---
+test('compareHomeVsCafe: computes weekly, monthly, and yearly savings at 52 weeks', () => {
+  const res = compareHomeVsCafe(1.78, 4.5, 10);
+  assert.ok(res);
+  assert.equal(res.weeklyHome, 17.8);
+  assert.equal(res.weeklyCafe, 45);
+  assert.equal(res.weeklySavings, 27.2);
+  assert.equal(res.yearlySavings, 1414.4);
+  assert.equal(res.monthlySavings, 117.87);
+});
+
+test('compareHomeVsCafe: allows home brewing to cost more and rejects invalid inputs', () => {
+  const res = compareHomeVsCafe(6, 4.5, 2);
+  assert.equal(res?.yearlySavings, -156);
+  assert.equal(compareHomeVsCafe(1, 0, 5), null);
+  assert.equal(compareHomeVsCafe(1, 4, -1), null);
+  assert.equal(compareHomeVsCafe(1, 4, 0), null);
 });

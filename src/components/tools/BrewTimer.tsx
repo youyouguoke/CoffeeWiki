@@ -33,6 +33,10 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
   const [state, setState] = useState<TimerState>('idle');
   const [elapsed, setElapsed] = useState(0); // seconds, float
   const [muted, setMuted] = useState(false);
+  const [keepAwake, setKeepAwake] = useState(true);
+  const [wakeSupported, setWakeSupported] = useState(false);
+  const [wakeActive, setWakeActive] = useState(false);
+  const wakeLockRef = useRef<WakeLockSentinel | null>(null);
   const startRef = useRef<number>(0); // timestamp when (re)started
   const accRef = useRef<number>(0); // accumulated seconds before current run
   const audioRef = useRef<AudioContext | null>(null);
@@ -86,6 +90,61 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
     }
     lastStageRef.current = activeIdx;
   }, [activeIdx, state, muted]);
+
+  // Screen Wake Lock: keep the display on during active brews where supported.
+  useEffect(() => {
+    setWakeSupported('wakeLock' in navigator && navigator.wakeLock !== undefined);
+  }, []);
+
+  useEffect(() => {
+    if (!wakeSupported) return;
+    let cancelled = false;
+
+    const releaseLock = async () => {
+      const lock = wakeLockRef.current;
+      wakeLockRef.current = null;
+      setWakeActive(false);
+      if (lock) {
+        try { await lock.release(); } catch { /* already released */ }
+      }
+    };
+
+    const requestLock = async () => {
+      if (document.visibilityState !== 'visible' || wakeLockRef.current) return;
+      try {
+        const lock = await navigator.wakeLock.request('screen');
+        if (cancelled) {
+          try { await lock.release(); } catch { /* no-op */ }
+          return;
+        }
+        wakeLockRef.current = lock;
+        setWakeActive(true);
+        lock.addEventListener('release', () => {
+          if (wakeLockRef.current === lock) wakeLockRef.current = null;
+          setWakeActive(false);
+        });
+      } catch {
+        // OS may deny wake lock (e.g. low battery or background tab).
+        setWakeActive(false);
+      }
+    };
+
+    const shouldHold = keepAwake && (state === 'running' || state === 'paused');
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible' && shouldHold) void requestLock();
+      else void releaseLock();
+    };
+
+    if (shouldHold) void requestLock();
+    else void releaseLock();
+
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      void releaseLock();
+    };
+  }, [keepAwake, state, wakeSupported]);
 
   const ensureAudio = () => {
     if (!audioRef.current) {
@@ -210,7 +269,22 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
             <button onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label={muted ? 'Unmute stage sounds' : 'Mute stage sounds'} className="btn-secondary !px-3">
               <span className="material-symbols-outlined text-[18px]">{muted ? 'volume_off' : 'volume_up'}</span>
             </button>
+            <button
+              onClick={() => setKeepAwake(!keepAwake)}
+              disabled={!wakeSupported}
+              aria-pressed={keepAwake && wakeActive}
+              aria-label={keepAwake ? 'Disable keep screen on' : 'Keep screen on'}
+              title={wakeSupported ? 'Keep screen on while brewing' : 'Screen Wake Lock is not supported in this browser'}
+              className="btn-secondary !px-3 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span className="material-symbols-outlined text-[18px]">{keepAwake && wakeActive ? 'light_mode' : 'light_off'}</span>
+            </button>
           </div>
+          <p className="mt-2 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">
+            {wakeSupported
+              ? keepAwake ? (wakeActive ? 'Screen wake lock active' : 'Screen wake on (while timer runs)') : 'Screen wake off'
+              : 'Screen wake lock not supported in this browser'}
+          </p>
           {state === 'completed' && (
             <p className="mt-space-md inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-success">
               <span className="material-symbols-outlined text-[16px]">check_circle</span> Brew complete
@@ -287,7 +361,7 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
             </div>
           )}
           <p className="mt-space-md font-body-sm text-body-sm text-text-muted">
-            Timing is measured from wall-clock time while this tab is active. Browsers may suspend timers in background tabs or when the device locks — keep the tab visible for critical pours.
+            Timing uses wall-clock time and recovers accurately when you return to this tab. With screen wake enabled, supported browsers keep the display on while brewing; background tab suspension or OS battery limits can still interrupt timers.
           </p>
         </div>
       </div>

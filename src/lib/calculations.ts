@@ -192,6 +192,89 @@ export function calculateCost(input: CostInput): CostResult | null {
   return { beanCost, extras, total: beanCost + extras, perGram: p / w, per100: (beanCost + extras) * 100 };
 }
 
+export type BrewMethodKey = 'v60' | 'french-press' | 'aeropress' | 'chemex' | 'espresso' | 'cold-brew';
+
+export interface BrewMethodPreset {
+  key: BrewMethodKey;
+  label: string;
+  ratioDenom: number;
+  /** Espresso ratios measure dose:beverage yield; others measure dose:brew water. */
+  basis: 'brew_water' | 'beverage_yield';
+  note: string;
+  recipePath?: string;
+}
+
+/** Common starting points aligned with CoffeeWiki's published recipes — not universal standards. */
+export const BREW_METHOD_PRESETS: BrewMethodPreset[] = [
+  { key: 'v60', label: 'V60 / Pour Over', ratioDenom: 16, basis: 'brew_water', note: 'Common starting point; published V60 recipes range from 1:15 to 1:16.7.', recipePath: '/recipes/pour-over/v60-hoffmann/' },
+  { key: 'french-press', label: 'French Press', ratioDenom: 15, basis: 'brew_water', note: 'Classic immersion starting point; Hoffmann’s Ultimate recipe uses 1:16.7.', recipePath: '/recipes/immersion/french-press/' },
+  { key: 'aeropress', label: 'AeroPress', ratioDenom: 15, basis: 'brew_water', note: 'Flexible by recipe; Hoffmann’s Ultimate recipe uses 1:18.2.', recipePath: '/recipes/immersion/aeropress/' },
+  { key: 'chemex', label: 'Chemex', ratioDenom: 16.7, basis: 'brew_water', note: 'Matches the Stumptown Chemex recipe (42 g coffee to 700 g water).', recipePath: '/recipes/pour-over/chemex/' },
+  { key: 'espresso', label: 'Espresso (Yield)', ratioDenom: 2, basis: 'beverage_yield', note: 'Espresso ratios are dose : beverage yield, not brew water (e.g. 18 g → 36 g in the cup).', recipePath: '/recipes/espresso/stumptown/' },
+  { key: 'cold-brew', label: 'Cold Brew (Conc.)', ratioDenom: 8, basis: 'brew_water', note: 'Matches the Counter Culture concentrate recipe (200 g coffee to 1600 g water); dilute to taste.', recipePath: '/recipes/cold-brew/counter-culture/' },
+];
+
+export interface CupSizePreset {
+  label: string;
+  value: number;
+  unit: VolUnit;
+}
+
+export const CUP_SIZE_PRESETS: CupSizePreset[] = [
+  { label: '5 fl oz', value: 5, unit: 'floz' },
+  { label: '6 fl oz', value: 6, unit: 'floz' },
+  { label: '8 fl oz', value: 8, unit: 'floz' },
+  { label: '12 fl oz', value: 12, unit: 'floz' },
+  { label: '240 g', value: 240, unit: 'g' },
+];
+
+/** Estimated dry-ground water retention in g per 1 g of coffee (common filter brewing approximation). */
+export const FILTER_RETENTION_G_PER_G = 2;
+
+export interface YieldEstimate {
+  retainedG: number;
+  yieldG: number;
+}
+
+/**
+ * Rough filter-brew beverage yield estimate: brew water minus water retained by the grounds.
+ * Not applicable to espresso (which already measures yield) or cold-brew concentrate.
+ */
+export function estimateFilterYield(waterG: number, coffeeG: number): YieldEstimate | null {
+  if (parsePositive(waterG) === null || parsePositive(coffeeG) === null) return null;
+  const retainedG = coffeeG * FILTER_RETENTION_G_PER_G;
+  const yieldG = waterG - retainedG;
+  if (yieldG <= 0) return null;
+  return { retainedG: round(retainedG, 1), yieldG: round(yieldG, 1) };
+}
+
+export interface SavingsComparison {
+  weeklyHome: number;
+  weeklyCafe: number;
+  weeklySavings: number;
+  monthlySavings: number;
+  yearlySavings: number;
+  yearlyHome: number;
+  yearlyCafe: number;
+}
+
+/** Compare home brewing vs buying at a café (52 weeks / 12 months). */
+export function compareHomeVsCafe(homeCostPerCup: number, cafePricePerCup: number, cupsPerWeek: number): SavingsComparison | null {
+  if (parseNonNegativeOrZero(homeCostPerCup) === null || parsePositive(cafePricePerCup) === null || parsePositive(cupsPerWeek) === null) return null;
+  const weeklyHome = homeCostPerCup * cupsPerWeek;
+  const weeklyCafe = cafePricePerCup * cupsPerWeek;
+  const weeklySavings = weeklyCafe - weeklyHome;
+  return {
+    weeklyHome: round(weeklyHome, 2),
+    weeklyCafe: round(weeklyCafe, 2),
+    weeklySavings: round(weeklySavings, 2),
+    monthlySavings: round(weeklySavings * 52 / 12, 2),
+    yearlySavings: round(weeklySavings * 52, 2),
+    yearlyHome: round(weeklyHome * 52, 2),
+    yearlyCafe: round(weeklyCafe * 52, 2),
+  };
+}
+
 /** Midpoint of a numeric or { min, max } recipe range. */
 export function midpoint(v: number | RangeLike | null | undefined): number | null {
   if (v === null || v === undefined) return null;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
-import { calculateCost, validateCost } from '../../lib/calculations';
+import { calculateCost, compareHomeVsCafe, parsePositive, validateCost } from '../../lib/calculations';
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY'];
 
@@ -12,6 +12,8 @@ export default function CoffeeCostCalculator() {
   const [filterCost, setFilterCost] = useState('');
   const [milkCost, setMilkCost] = useState('');
   const [otherCost, setOtherCost] = useState('');
+  const [cupsPerWeek, setCupsPerWeek] = useState('7');
+  const [cafePrice, setCafePrice] = useState('4.50');
   const [touched, setTouched] = useState(false);
 
   const num = (s: string) => {
@@ -20,7 +22,11 @@ export default function CoffeeCostCalculator() {
   };
 
   const errors: Record<string, string> = touched
-    ? validateCost({ price, weightG, doseG, filterCost, milkCost, otherCost })
+    ? {
+        ...validateCost({ price, weightG, doseG, filterCost, milkCost, otherCost }),
+        ...(parsePositive(cupsPerWeek) === null ? { cupsPerWeek: 'Enter cups per week greater than zero.' } : {}),
+        ...(parsePositive(cafePrice) === null ? { cafePrice: 'Enter a café price greater than zero.' } : {}),
+      }
     : {};
 
   const result = useMemo(
@@ -29,6 +35,10 @@ export default function CoffeeCostCalculator() {
   );
 
   const valid = result !== null && Object.keys(errors).length === 0;
+  const comparison = useMemo(
+    () => (valid ? compareHomeVsCafe(result.total, Number(cafePrice), Number(cupsPerWeek)) : null),
+    [valid, result, cafePrice, cupsPerWeek]
+  );
   const money = (v: number) =>
     new Intl.NumberFormat('en', { style: 'currency', currency }).format(v);
 
@@ -98,6 +108,25 @@ export default function CoffeeCostCalculator() {
               </div>
             </div>
           </fieldset>
+          <fieldset>
+            <legend className="font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean mb-1">Home vs café comparison</legend>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="cost-cups-week" className="block font-body-sm text-body-sm text-text-secondary mb-1">Cups per week</label>
+                <input id="cost-cups-week" type="number" min="1" step="1" inputMode="numeric" value={cupsPerWeek}
+                  onChange={(e) => setCupsPerWeek(e.target.value)} onBlur={() => setTouched(true)}
+                  className={inputCls(errors.cupsPerWeek)} aria-invalid={!!errors.cupsPerWeek} aria-describedby={errors.cupsPerWeek ? 'cost-cups-week-err' : undefined} />
+                {errors.cupsPerWeek && <p id="cost-cups-week-err" role="alert" className="mt-1 font-body-sm text-body-sm text-error">{errors.cupsPerWeek}</p>}
+              </div>
+              <div>
+                <label htmlFor="cost-cafe-price" className="block font-body-sm text-body-sm text-text-secondary mb-1">Café price per cup</label>
+                <input id="cost-cafe-price" type="number" min="0" step="any" inputMode="decimal" value={cafePrice}
+                  onChange={(e) => setCafePrice(e.target.value)} onBlur={() => setTouched(true)}
+                  className={inputCls(errors.cafePrice)} aria-invalid={!!errors.cafePrice} aria-describedby={errors.cafePrice ? 'cost-cafe-price-err' : undefined} />
+                {errors.cafePrice && <p id="cost-cafe-price-err" role="alert" className="mt-1 font-body-sm text-body-sm text-error">{errors.cafePrice}</p>}
+              </div>
+            </div>
+          </fieldset>
           <button type="button" onClick={calculate} className="btn-primary w-full">Calculate</button>
           <p className="font-body-sm text-body-sm text-text-muted">
             Ingredient costs only — equipment purchase costs are intentionally kept separate.
@@ -127,9 +156,37 @@ export default function CoffeeCostCalculator() {
                 </div>
                 <div className="flex justify-between border-b border-border-warm pb-2">
                   <span className="font-label-caps text-label-caps uppercase text-text-muted">Per 100 cups</span>
-                  <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(result.total * 100)}</span>
+                  <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(result.per100)}</span>
                 </div>
               </div>
+
+              {comparison && (
+                <div className="mt-space-md rounded-lg border border-border-warm bg-surface-container-lowest/80 p-3">
+                  <p className="font-label-caps text-label-caps uppercase text-text-secondary mb-2">At {cupsPerWeek} cup{Number(cupsPerWeek) === 1 ? '' : 's'} / week</p>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between">
+                      <span className="font-body-sm text-body-sm text-on-surface-variant">Home brewing / year</span>
+                      <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(comparison.yearlyHome)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-body-sm text-body-sm text-on-surface-variant">Café at {money(Number(cafePrice))} / year</span>
+                      <span className="font-label-numeric text-label-numeric tnum text-on-surface">{money(comparison.yearlyCafe)}</span>
+                    </div>
+                    <div className="flex justify-between border-t border-border-warm pt-1.5 mt-1">
+                      <span className="font-label-caps text-label-caps uppercase text-roasted-bean">Monthly savings</span>
+                      <span className="font-label-numeric text-label-numeric tnum text-primary-container">{money(comparison.monthlySavings)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-label-caps text-label-caps uppercase text-roasted-bean">Annual savings</span>
+                      <span className={`font-label-numeric text-label-numeric tnum ${comparison.yearlySavings >= 0 ? 'text-success' : 'text-caramel'}`}>
+                        {money(comparison.yearlySavings)}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-2 font-body-sm text-body-sm text-text-muted">52 weeks per year, ingredient costs only. Negative savings means home brewing costs more at these inputs.</p>
+                </div>
+              )}
+
               <p className="mt-space-md font-label-mono-sm text-label-mono-sm text-text-muted leading-relaxed">
                 Beans = ({money(num(price) ?? 0)} ÷ {weightG} g) × {doseG} g. Extras added at face value per brew.
               </p>

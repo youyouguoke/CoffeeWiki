@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CoffeeCalculator from '../components/tools/CoffeeCalculator';
 import { recipes, learnGuides, entityTypes } from '../lib/data';
 import { HERO_IMAGE, methodImage, guideImage } from '../lib/images';
 
@@ -17,10 +18,10 @@ const guides = learnGuides.slice(0, 3);
   description="Practical brewing tools, reliable recipes, and structured coffee knowledge — all in one place. Calculate ratios, follow verified recipes, and explore the coffee database."
 >
   <!-- Hero -->
-  <section class="w-full py-space-xl lg:py-16">
+  <section class="w-full py-space-xl lg:py-14">
     <div class="max-w-[1120px] mx-auto px-margin">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-        <div class="lg:col-span-6 flex flex-col items-start">
+        <div class="lg:col-span-5 flex flex-col items-start">
           <div class="inline-flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container text-secondary font-label-caps text-label-caps uppercase tracking-wider mb-space-md shadow-sm">
             <span class="material-symbols-outlined text-[14px] text-on-tertiary-container">architecture</span>
             <span>The Coffee Reference &amp; Brewing Workspace</span>
@@ -39,35 +40,24 @@ const guides = learnGuides.slice(0, 3);
             </a>
             <a href="/coffee-database/" class="btn-secondary">Explore Coffee Database</a>
           </div>
-        </div>
-        <div class="lg:col-span-6 relative mt-space-md lg:mt-0">
-          <div class="relative rounded-xl overflow-hidden border border-border-warm shadow-md">
+          <div class="mt-space-lg rounded-xl overflow-hidden border border-border-warm shadow-sm w-full hidden lg:block">
             <img
               src={HERO_IMAGE.src}
               alt={HERO_IMAGE.alt}
-              class="w-full h-[320px] lg:h-[440px] object-cover"
+              class="w-full h-[150px] object-cover"
               width="1408"
               height="768"
               loading="eager"
               fetchpriority="high"
             />
-            <!-- Floating golden-ratio readout -->
-            <div class="absolute bottom-4 left-4 right-4 sm:right-auto card !rounded-lg px-space-md py-space-sm flex items-center gap-space-md shadow-md">
-              <div class="flex flex-col items-center">
-                <span class="font-label-numeric text-label-numeric tnum text-primary-container font-medium">20 g</span>
-                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Coffee</span>
-              </div>
-              <span class="font-label-numeric text-[22px] leading-none tnum text-caramel font-medium">1:16</span>
-              <div class="flex flex-col items-center">
-                <span class="font-label-numeric text-label-numeric tnum text-primary-container font-medium">320 ml</span>
-                <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Water</span>
-              </div>
-              <span class="hidden sm:block w-px h-8 bg-border-warm"></span>
-              <a href="/tools/coffee-calculator/" class="hidden sm:inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-primary-container transition-colors">
-                Calculate <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-              </a>
-            </div>
           </div>
+        </div>
+        <div class="lg:col-span-7 mt-space-md lg:mt-0">
+          <div class="mb-space-sm">
+            <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Interactive Preview</p>
+            <h2 class="font-headline-md text-headline-md text-roasted-bean">Coffee Ratio Calculator</h2>
+          </div>
+          <CoffeeCalculator client:load compact />
         </div>
       </div>
     </div>
