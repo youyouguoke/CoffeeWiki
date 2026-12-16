@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
+import { recipes, brewingMethods, fmtRange } from '../../../lib/data';
+import { recipeWaterDisplay } from '../../../lib/recipe-timing';
+import { methodImage } from '../../../lib/images';
+
+const guideBySlug = (slug: string) => ({
+  ratio: { slug: 'coffee-to-water-ratio', title: 'Coffee-to-Water Ratio', href: '/learn/coffee-to-water-ratio/' },
+  grind: { slug: 'grind-size', title: 'Grind Size', href: '/learn/grind-size/' },
+  temp: { slug: 'coffee-brewing-temperature', title: 'Brewing Temperature', href: '/learn/coffee-brewing-temperature/' },
+  water: { slug: 'water-for-coffee-brewing', title: 'Brewing Water', href: '/learn/water-for-coffee-brewing/' },
+  bloom: { slug: 'how-to-bloom-coffee', title: 'How to Bloom Coffee', href: '/learn/how-to-bloom-coffee/' },
+  extraction: { slug: 'coffee-extraction-explained', title: 'Coffee Extraction', href: '/learn/coffee-extraction-explained/' },
+}[slug]!);
+
+const coreGuides = [guideBySlug('ratio'), guideBySlug('grind'), guideBySlug('temp'), guideBySlug('water'), guideBySlug('bloom'), guideBySlug('extraction')];
+const methodOrder = ['v60', 'chemex', 'french-press', 'aeropress', 'cold-brew', 'espresso'];
+const orderedRecipes = [...recipes].sort(
+  (a, b) => (methodOrder.indexOf(a.brewing_method) === -1 ? 99 : methodOrder.indexOf(a.brewing_method)) - (methodOrder.indexOf(b.brewing_method) === -1 ? 99 : methodOrder.indexOf(b.brewing_method))
+);
+
+const faq = [
+  {
+    q: 'What is a good starting coffee-to-water ratio?',
+    a: 'Most pour-over recipes on CoffeeWiki start around 1:15 to 1:16.7 by mass (for example, 30 g of coffee to 500 g of water). Check the specific recipe for your brewer, then adjust to taste.',
+  },
+  {
+    q: 'Should I measure coffee water in grams or milliliters?',
+    a: 'Use grams on a scale. CoffeeWiki stores canonical water amounts as mass (water_mass_g); when a source publishes milliliters, the original value is shown alongside it with an explicit 1 ml ≈ 1 g assumption rather than silently treating the units as identical.',
+  },
+  {
+    q: 'How fine should I grind coffee for pour over vs French press?',
+    a: 'Pour over uses a medium grind (roughly 400–700 µm in reference bands), while French press uses a coarse grind (roughly 690–1300 µm). These ranges are source-dependent starting points, not cross-grinder standards.',
+  },
+  {
+    q: 'Why does CoffeeWiki link every recipe to its source?',
+    a: 'Because recipe parameters are source-attributed, not invented. Each recipe names its original author and shows its verification status so you can trace every dose, temperature, and step back to the publisher.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Coffee Brewing Guide',
+    description: 'A step-by-step coffee brewing hub covering dose and ratio, grind size, water temperature, blooming, extraction, and source-attributed brew recipes.',
+    url: 'https://coffeewiki.org/learn/brewing-guide/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Coffee Brewing Guide: Ratio, Grind, Temp & Recipes"
+  description="Learn how to brew better coffee step by step: coffee-to-water ratio, grind size, brewing temperature, water quality, blooming, extraction, and tested-source recipes."
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Learn', href: '/learn/' }, { label: 'Brewing Guide' }]} />
+
+  <div class="max-w-[1120px] mx-auto px-margin py-space-xl">
+    <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Brewing workspace</p>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mb-space-sm">Coffee Brewing Guide</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-space-xl">
+      Four decisions control almost every cup: how much coffee you use, how finely you grind it, how hot the water is, and how you pour. Work through the steps below, then apply them with a source-attributed recipe and a stage timer.
+    </p>
+
+    <!-- Quick start -->
+    <section class="card p-space-lg bg-oat-milk mb-space-xl" aria-label="Quick start">
+      <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-sm">Quick start for your first brew</h2>
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+        <li><strong class="text-primary-container block mb-1">1. Weigh 20 g of coffee</strong> Use a 1:16 ratio by mass — about 320 g of water for pour over.</li>
+        <li><strong class="text-primary-container block mb-1">2. Grind medium-fine</strong> Aim for a texture similar to table salt for a V60 or Chemex.</li>
+        <li><strong class="text-primary-container block mb-1">3. Heat water near 92–96 °C</strong> The SCA's published filter range — go slightly cooler for darker roasts.</li>
+        <li><strong class="text-primary-container block mb-1">4. Bloom, then pour</strong> Wet all grounds, wait ~30–45 s, then follow your recipe's pour stages.</li>
+      </ol>
+    </section>
+
+    <!-- Step 1: Ratio -->
+    <section class="mb-space-xl" aria-labelledby="step-ratio">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-space-md mb-space-md">
+        <div class="w-9 h-9 rounded-lg bg-primary-container text-surface-bright flex items-center justify-center font-label-numeric shrink-0">1</div>
+        <div class="flex-1">
+          <h2 id="step-ratio" class="font-headline-md text-headline-md text-roasted-bean">Measure dose and coffee-to-water ratio</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-1">
+            Brew ratio is the mass of coffee to the mass of brewing water (for filter and immersion) or beverage yield (for espresso). Read the <a href="/learn/coffee-to-water-ratio/" class="text-primary-container underline decoration-caramel/60 underline-offset-2 hover:text-secondary">coffee-to-water ratio guide</a>, or jump straight to the <a href="/tools/coffee-calculator/" class="text-primary-container underline decoration-caramel/60 underline-offset-2 hover:text-secondary">Coffee Calculator</a> to scale any recipe by grams or cups.
+          </p>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-lg border border-oat-milk">
+        <table class="w-full text-left border-collapse min-w-[620px]">
+          <thead>
+            <tr class="bg-surface-container font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-secondary">
+              <th class="p-space-sm">Published recipe</th>
+              <th class="p-space-sm">Method</th>
+              <th class="p-space-sm">Coffee</th>
+              <th class="p-space-sm">Water / yield</th>
+              <th class="p-space-sm">Ratio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-oat-milk font-body-sm text-body-sm text-on-surface-variant">
+            {orderedRecipes.map((r) => (
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="p-space-sm"><a href={`/recipes/${r.method_path}/`} class="text-primary-container font-medium hover:text-secondary">{r.title}</a></td>
+                <td class="p-space-sm capitalize">{r.brewing_method.replace(/-/g, ' ')}</td>
+                <td class="p-space-sm tnum">{fmtRange(r.coffee_dose_g, ' g')}</td>
+                <td class="p-space-sm tnum">{r.beverage_yield_g ? `${fmtRange(r.beverage_yield_g, ' g')} yield` : recipeWaterDisplay(r)!.massLabel}</td>
+                <td class="p-space-sm tnum">{r.ratio}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 2: Grind -->
+    <section class="mb-space-xl" aria-labelledby="step-grind">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-space-md">
+        <div class="w-9 h-9 rounded-lg bg-primary-container text-surface-bright flex items-center justify-center font-label-numeric shrink-0">2</div>
+        <div class="flex-1 card p-space-lg">
+          <h2 id="step-grind" class="font-headline-md text-headline-md text-roasted-bean mb-space-sm">Match grind size to your brewer</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+            Grind controls surface area and flow rate. As a rule of thumb: finer for espresso, medium for pour over, coarse for French press and cold brew. Reference bands reported by Honest Coffee Guide (not cross-grinder standards):
+          </p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-space-md">
+            {[
+              { m: 'Espresso', r: '180–380 µm', href: '/coffee-database/brewing/espresso/' },
+              { m: 'Pour over / V60', r: '400–700 µm', href: '/coffee-database/brewing/v60/' },
+              { m: 'Drip machine', r: '300–900 µm' },
+              { m: 'French press', r: '690–1300 µm', href: '/coffee-database/brewing/french-press/' },
+            ].map((b) => (
+              <div class="bg-surface-container rounded-lg p-space-sm">
+                <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">{b.m}</p>
+                <p class="font-label-numeric text-label-numeric tnum text-primary-container mt-0.5">
+                  {b.href ? <a href={b.href} class="hover:text-secondary">{b.r}</a> : b.r}
+                </p>
+              </div>
+            ))}
+          </div>
+          <a href="/learn/grind-size/" class="font-label-caps text-label-caps uppercase text-secondary hover:underline">Read the grind size guide →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Water, temp & pouring -->
+    <section class="mb-space-xl" aria-labelledby="step-water">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-space-md">
+        <div class="w-9 h-9 rounded-lg bg-primary-container text-surface-bright flex items-center justify-center font-label-numeric shrink-0">3</div>
+        <div class="flex-1">
+          <h2 id="step-water" class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Control water, temperature, and pouring</h2>
+          <div class="grid sm:grid-cols-2 gap-gutter">
+            {coreGuides.slice(2).map((g, i) => (
+              <a href={g.href} class="card p-space-lg group hover:shadow-card-hover transition-all">
+                <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-1">{g.title}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  {i === 0 && 'What SCA standards and peer-reviewed research say about brew temperature and roast level.'}
+                  {i === 1 && 'Minerals, hardness, alkalinity, and why distilled or very hard water can both hurt extraction.'}
+                  {i === 2 && 'Why the first small pour releases CO₂ and sets up an even bed for the rest of the brew.'}
+                  {i === 3 && 'How strength and extraction yield interact — and how to diagnose sour, bitter, or weak cups.'}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Brew & time -->
+    <section class="mb-space-xl" aria-labelledby="step-recipes">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-md">
+        <div class="flex items-center gap-space-md">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-surface-bright flex items-center justify-center font-label-numeric shrink-0">4</div>
+          <h2 id="step-recipes" class="font-headline-md text-headline-md text-roasted-bean">Brew a recipe and time the stages</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/recipes/" class="btn-secondary !py-2">All recipes</a>
+          <a href="/tools/brew-timer/" class="btn-secondary !py-2">Open Brew Timer</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        {recipes.map((r) => (
+          <a href={`/recipes/${r.method_path}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">
+            {methodImage(r.brewing_method) && (
+              <div class="h-28 overflow-hidden bg-surface-container">
+                <img src={methodImage(r.brewing_method)!.src} alt={methodImage(r.brewing_method)!.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="1408" height="768" loading="lazy" />
+              </div>
+            )}
+            <div class="p-space-md flex flex-col flex-1">
+              <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-1">{r.title}</h3>
+              <p class="mt-auto pt-space-sm font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">{r.ratio} · {fmtRange(r.coffee_dose_g, ' g')}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Database methods -->
+    <section class="mb-space-xl" aria-labelledby="methods-title">
+      <h2 id="methods-title" class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Explore brewing methods</h2>
+      <div class="flex flex-wrap gap-2">
+        {brewingMethods.map((m) => (
+          <a href={`/coffee-database/brewing/${m.slug}/`} class="chip hover:bg-surface-container-high transition-colors">{m.name}</a>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-label="Brewing guide FAQ">
+      <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Common brewing questions</h2>
+      <div class="space-y-space-sm">
+        {faq.map((f) => (
+          <details class="card p-space-md group">
+            <summary class="flex items-center justify-between cursor-pointer font-headline-sm text-headline-sm text-primary-container list-none">
+              {f.q}
+              <span class="material-symbols-outlined text-[18px] text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-sm">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

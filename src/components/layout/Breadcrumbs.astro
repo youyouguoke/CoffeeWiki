@@ -8,6 +8,7 @@ interface Props {
 }
 const { crumbs } = Astro.props;
 const site = Astro.site ?? new URL('https://coffeewiki.org');
+const currentUrl = new URL(Astro.url.pathname, site).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -15,7 +16,7 @@ const jsonLd = {
     '@type': 'ListItem',
     position: i + 1,
     name: c.label,
-    ...(c.href ? { item: new URL(c.href, site).toString() } : {}),
+    item: c.href ? new URL(c.href, site).toString() : currentUrl,
   })),
 };
 ---

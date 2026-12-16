@@ -27,6 +27,17 @@ const categories = [...new Set(learnGuides.map((g) => g.category))];
       categories.map((cat) => (
         <section class="mb-space-xl">
           <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">{cat}</h2>
+          {cat === 'Brewing Fundamentals' && (
+            <a href="/learn/brewing-guide/" class="card p-space-lg mb-gutter bg-oat-milk group hover:shadow-card-hover transition-all flex flex-col sm:flex-row sm:items-center gap-space-md">
+              <span class="material-symbols-outlined text-[32px] text-caramel shrink-0">local_cafe</span>
+              <div class="flex-1">
+                <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-1">Step-by-step hub</p>
+                <h3 class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors mb-1">Coffee Brewing Guide</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Ratio, grind, temperature, water, blooming, extraction, and every published recipe in one workflow.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary shrink-0">Open guide <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+            </a>
+          )}
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
             {learnGuides.filter((g) => g.category === cat).map((g) => (
               <a href={`/learn/${g.slug}/`} class="card overflow-hidden group hover:shadow-card-hover transition-all flex flex-col">

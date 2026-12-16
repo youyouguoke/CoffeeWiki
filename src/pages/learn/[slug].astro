@@ -106,6 +106,9 @@ if (g.faq && g.faq.length > 0) {
           {g.related_tools.map((t) => (
             <a href={t} class="btn-secondary !py-2">{toolLabels[t] ?? t}</a>
           ))}
+          {['coffee-to-water-ratio', 'grind-size', 'coffee-brewing-temperature', 'water-for-coffee-brewing', 'how-to-bloom-coffee', 'coffee-extraction-explained'].includes(g.slug) && (
+            <a href="/learn/brewing-guide/" class="btn-secondary !py-2">Brewing Guide</a>
+          )}
         </div>
       </section>
     )}
