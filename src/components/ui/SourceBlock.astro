@@ -21,7 +21,7 @@ const tierMeta: Record<string, { label: string; cls: string }> = {
     </div>
     <ul class="space-y-space-sm">
       {sources.map((s) => (
-        <li class="border-b border-oat-milk last:border-0 pb-space-sm last:pb-0">
+        <li id={`source-${s.source_id}`} class="border-b border-oat-milk last:border-0 pb-space-sm last:pb-0 scroll-mt-24">
           <a href={s.source_url} target="_blank" rel="noopener noreferrer" class="font-body-sm text-body-sm text-primary-container font-medium hover:text-caramel transition-colors inline-flex items-center gap-1">
             {s.source_name}
             <span class="material-symbols-outlined text-[14px]">open_in_new</span>

@@ -130,7 +130,7 @@ const guides = learnGuides.slice(0, 3);
               <div class="mt-space-md flex items-center gap-space-md font-label-numeric text-label-numeric tnum text-text-secondary">
                 <span>{typeof r.coffee_dose_g === 'number' ? `${r.coffee_dose_g} g` : `${r.coffee_dose_g.min}–${r.coffee_dose_g.max} g`}</span>
                 <span class="text-outline-variant">·</span>
-                <span>{typeof r.water_ml === 'number' ? `${r.water_ml} ml` : `${r.water_ml.min}–${r.water_ml.max} ml`}</span>
+                <span>{typeof r.water_mass_g === 'number' ? `${r.water_mass_g} g` : `${r.water_mass_g!.min}–${r.water_mass_g!.max} g`}</span>
                 <span class="text-outline-variant">·</span>
                 <span>{r.ratio}</span>
               </div>

@@ -7,7 +7,6 @@ import {
   calcWaterAmount,
   calculateBrew,
   calculateCost,
-  mergeStepsIntoStages,
   midpoint,
   parseCalculatorPrefill,
   parsePositive,
@@ -130,7 +129,7 @@ test('Cost calculator: invalid required fields and negative extras rejected', ()
 
 // --- Recipe prefill (PRD 6.8) ---
 test('Recipe prefill: numeric recipe maps dose, water, and non-preset ratio to custom', () => {
-  const q = recipeToCalculatorQuery({ coffee_dose_g: 15, water_ml: 250, ratio: '1:16.7' });
+  const q = recipeToCalculatorQuery({ coffee_dose_g: 15, water_mass_g: 250, ratio: '1:16.7' });
   const parsed = parseCalculatorPrefill(`?${q}`);
   assert.equal(parsed.mode, 'water');
   assert.equal(parsed.coffee, '15');
@@ -153,17 +152,10 @@ test('Recipe prefill: malformed query params ignored safely', () => {
   assert.deepEqual(parseCalculatorPrefill(''), {});
 });
 
-// --- Timer stage merging (PRD 6.6 / Kasuya 4:6) ---
-test('Timer stage merge: same-timestamp steps combine names, final stage gets default 30s', () => {
-  const stages = mergeStepsIntoStages([
-    { title: 'Prep', time_s: 0 },
-    { title: 'Pour 1', time_s: 0 },
-    { title: 'Pour 2', time_s: 45 },
-    { title: 'Pour 3', time_s: 90 },
-  ]);
-  assert.deepEqual(stages, [
-    { name: 'Prep & Pour 1', duration_s: 45 },
-    { name: 'Pour 2', duration_s: 45 },
-    { name: 'Pour 3', duration_s: 30 },
-  ]);
+test('Calculator: copy/reset defaults and extreme precision', () => {
+  assert.equal(calculateBrew(CALCULATOR_DEFAULTS)?.primary.value, 20);
+  assert.equal(calcCoffeeDose(333, 'g', 16.7)?.primary.value, 19.9);
+  assert.equal(calcWaterAmount(0.1, 'g', 'g', 16)?.primary.value, 2);
+  assert.equal(calcWaterAmount(250, 'g', 'g', 16)?.primary.value, 4000);
+  assert.equal(calculateBrew({ ...base, ratio: 'custom', customRatio: '' }), null);
 });

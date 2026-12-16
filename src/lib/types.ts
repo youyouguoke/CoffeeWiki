@@ -48,11 +48,24 @@ export interface Range {
   max: number;
 }
 
+export type StatisticValueType = 'Actual' | 'Estimate' | 'Forecast';
+
 export interface RecipeStep {
   title: string;
   instruction: string;
-  water_ml?: number; // cumulative target at end of this step, when specified
-  time_s?: number; // target time (seconds from start) when specified
+  /** Canonical cumulative water mass target (g) at the end of this step. */
+  water_mass_g?: number;
+  /** Cumulative beverage yield mass (g) — espresso only. */
+  beverage_yield_g?: number;
+  /** Explicit start timestamp in seconds from brew start, when stated by the source. */
+  start_time_s?: number;
+  /** Explicit stage duration in seconds, when stated by the source. Never inferred from narrative text. */
+  duration_s?: number;
+  /** Optional / configurable settling or wait stage bounds. */
+  min_duration_s?: number;
+  max_duration_s?: number;
+  duration_options_s?: number[];
+  is_optional?: boolean;
 }
 
 export interface Recipe {
@@ -63,8 +76,12 @@ export interface Recipe {
   method_path: string; // route under /recipes/, e.g. "pour-over/v60"
   short_description: string;
   coffee_dose_g: Range | number;
-  /** Brew water for filter/immersion methods. Omit for espresso. */
-  water_ml?: Range | number;
+  /** Canonical brew water mass (g) for filter/immersion methods. Omit for espresso. */
+  water_mass_g?: Range | number;
+  /** Original source water figure and unit when the source stated ml rather than g. */
+  original_water_value?: Range | number;
+  original_water_unit?: 'ml' | 'g';
+  water_conversion_note?: string;
   /** Espresso only: final beverage mass in grams — brew ratio = dose : yield. */
   beverage_yield_g?: Range | number;
   ratio: string; // e.g. "1:16.5" — must match dose/water
@@ -88,6 +105,12 @@ export interface KeyFact {
   label: string;
   value: string;
   source_ids: string[];
+  /** Reporting period for time-bound statistics, e.g. "MY 2025/26". */
+  period?: string;
+  /** Whether the figure is an Actual, Estimate, or Forecast. */
+  value_type?: StatisticValueType;
+  /** Separate historical/superseded statistics from the current snapshot. */
+  group?: 'current' | 'historical';
 }
 
 export interface Relationship {

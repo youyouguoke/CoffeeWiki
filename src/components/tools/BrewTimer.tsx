@@ -1,16 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
+import { validateTimerStages, type TimerPreset, type TimerStage } from '../../lib/recipe-timing';
 
-export interface TimerStage {
-  name: string;
-  duration_s: number;
-  water_ml?: number;
-}
-export interface TimerPreset {
-  key: string;
-  label: string;
-  stages: TimerStage[];
-}
+export type { TimerPreset, TimerStage };
 
 type TimerState = 'idle' | 'running' | 'paused' | 'completed';
 
@@ -18,6 +10,10 @@ function fmt(s: number) {
   const m = Math.floor(s / 60);
   const sec = Math.floor(s % 60);
   return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+function fmtMin(s: number) {
+  return `${Math.round(s / 60)}m`;
 }
 
 function beep(ctx: AudioContext) {
@@ -50,6 +46,15 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
       return acc;
     });
   }, [stages]);
+
+  // Expected completion range for presets with configurable wait stages (e.g. French press 9:00–12:00).
+  const completionRange = useMemo(() => {
+    const lo = stages.reduce((a, s) => a + (s.min_duration_s ?? (s.duration_s || 0)), 0);
+    const hi = stages.reduce((a, s) => a + (s.max_duration_s ?? (s.duration_s || 0)), 0);
+    return lo !== hi ? { min: lo, max: hi } : null;
+  }, [stages]);
+
+  const stageErrors = useMemo(() => validateTimerStages(stages), [stages]);
 
   const activeIdx = useMemo(() => {
     if (state === 'completed') return stages.length - 1;
@@ -91,6 +96,7 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
   };
 
   const start = () => {
+    if (stageErrors.length > 0) return;
     ensureAudio();
     startRef.current = Date.now();
     accRef.current = 0;
@@ -177,7 +183,11 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
           <p className={`font-label-numeric tnum text-[72px] leading-none font-medium ${state === 'completed' ? 'text-success' : 'text-primary-container'}`} aria-live="polite">
             {fmt(elapsed)}
           </p>
-          <p className="mt-1 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted tnum">Total target {fmt(total)}</p>
+          <p className="mt-1 font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted tnum">
+            {completionRange
+              ? `Est. finish ${fmt(completionRange.min)}–${fmt(completionRange.max)}`
+              : `Total target ${fmt(total)}`}
+          </p>
 
           {/* progress bar */}
           <div className="w-full max-w-xs h-2 rounded-full bg-surface-container-high mt-space-lg overflow-hidden" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
@@ -186,7 +196,7 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
 
           <div className="flex flex-wrap justify-center gap-2 mt-space-lg">
             {state === 'idle' && (
-              <button onClick={start} className="btn-primary min-w-[120px]"><span className="material-symbols-outlined text-[16px]">play_arrow</span>Start</button>
+              <button onClick={start} disabled={stageErrors.length > 0} className="btn-primary min-w-[120px] disabled:opacity-50 disabled:cursor-not-allowed"><span className="material-symbols-outlined text-[16px]">play_arrow</span>Start</button>
             )}
             {state === 'running' && (
               <button onClick={pause} className="btn-primary min-w-[120px]"><span className="material-symbols-outlined text-[16px]">pause</span>Pause</button>
@@ -235,19 +245,35 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
                     </button>
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-3 pl-8">
+                    {s.duration_options_s && s.duration_options_s.length > 0 ? (
+                      <div className="flex items-center gap-1 font-label-mono-sm text-label-mono-sm uppercase text-text-muted" role="group" aria-label={`Stage ${i + 1} wait duration`}>
+                        {s.duration_options_s.map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => updateStage(i, { duration_s: opt })}
+                            aria-pressed={s.duration_s === opt}
+                            className={`min-h-[36px] px-2.5 rounded-lg border tnum transition-colors ${s.duration_s === opt ? 'border-caramel bg-caramel text-white' : 'border-border-warm bg-surface-container-lowest hover:border-caramel'}`}
+                          >
+                            {fmtMin(opt)}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <label className="flex items-center gap-1 font-label-mono-sm text-label-mono-sm uppercase text-text-muted">
+                        <input type="number" min={1} step={5} value={s.duration_s}
+                          onChange={(e) => updateStage(i, { duration_s: Math.max(1, parseInt(e.target.value) || 0) })}
+                          aria-label={`Stage ${i + 1} duration seconds`}
+                          className="w-20 h-9 px-2 rounded-lg border border-border-warm bg-surface-container-lowest tnum font-label-numeric text-label-numeric focus:border-caramel focus:outline-none" />
+                        sec
+                      </label>
+                    )}
                     <label className="flex items-center gap-1 font-label-mono-sm text-label-mono-sm uppercase text-text-muted">
-                      <input type="number" min={5} step={5} value={s.duration_s}
-                        onChange={(e) => updateStage(i, { duration_s: Math.max(5, parseInt(e.target.value) || 0) })}
-                        aria-label={`Stage ${i + 1} duration seconds`}
+                      <input type="number" min={0} step={5} value={s.water_g ?? ''} placeholder="—"
+                        onChange={(e) => updateStage(i, { water_g: e.target.value === '' ? undefined : Math.max(0, parseInt(e.target.value) || 0) })}
+                        aria-label={`Stage ${i + 1} cumulative water g (optional)`}
                         className="w-20 h-9 px-2 rounded-lg border border-border-warm bg-surface-container-lowest tnum font-label-numeric text-label-numeric focus:border-caramel focus:outline-none" />
-                      sec
-                    </label>
-                    <label className="flex items-center gap-1 font-label-mono-sm text-label-mono-sm uppercase text-text-muted">
-                      <input type="number" min={0} step={5} value={s.water_ml ?? ''} placeholder="—"
-                        onChange={(e) => updateStage(i, { water_ml: e.target.value === '' ? undefined : Math.max(0, parseInt(e.target.value) || 0) })}
-                        aria-label={`Stage ${i + 1} cumulative water ml (optional)`}
-                        className="w-20 h-9 px-2 rounded-lg border border-border-warm bg-surface-container-lowest tnum font-label-numeric text-label-numeric focus:border-caramel focus:outline-none" />
-                      ml total
+                      g total
                     </label>
                     <span className="font-label-mono-sm text-label-mono-sm uppercase text-text-muted tnum">ends {fmt(bounds[i])}</span>
                   </div>
@@ -255,6 +281,11 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
               );
             })}
           </ol>
+          {stageErrors.length > 0 && (
+            <div className="mt-space-md rounded-lg border border-error/40 bg-error/5 p-3 font-body-sm text-body-sm text-error" role="alert">
+              {stageErrors.map((err) => <p key={err}>{err}</p>)}
+            </div>
+          )}
           <p className="mt-space-md font-body-sm text-body-sm text-text-muted">
             Timing is measured from wall-clock time while this tab is active. Browsers may suspend timers in background tabs or when the device locks — keep the tab visible for critical pours.
           </p>

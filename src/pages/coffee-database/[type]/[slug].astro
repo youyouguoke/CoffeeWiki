@@ -52,6 +52,31 @@ const resolved = e.relationships
   .map((r) => ({ rel: r, target: resolveTarget(r.target_slug) }))
   .filter((x) => x.target !== null);
 
+// Reciprocal links derived from existing verified relationships (never new claims).
+const inverseLabels: Partial<Record<RelationshipType, string>> = {
+  GROWN_IN: 'Grown in this origin',
+  PROCESSED_BY: 'Origin using this process',
+  APPLIED_TO: 'Origin using this process',
+  ASSOCIATED_WITH: 'Origin connection',
+  RELATED_TO: 'Related entry',
+};
+const existingKeys = new Set(e.relationships.map((r) => `${r.type}:${r.target_slug}`));
+const reciprocal = e.entity_type === 'origin' || e.entity_type === 'variety' || e.entity_type === 'processing-method'
+  ? entityTypes.flatMap((t) =>
+      t.data.flatMap((other) =>
+        other.slug === e.slug
+          ? []
+          : other.relationships
+              .filter((r) => r.target_slug === e.slug && inverseLabels[r.type] && !existingKeys.has(`${r.type}:${other.slug}`))
+              .map((r) => ({ label: inverseLabels[r.type]!, href: `/coffee-database/${t.key}/${other.slug}/`, name: other.name, typeLabel: t.label, note: r.note }))
+      )
+    )
+  : [];
+
+const currentFacts = e.key_facts.filter((f) => f.group !== 'historical');
+const historicalFacts = e.key_facts.filter((f) => f.group === 'historical');
+const sourceIndex = new Map(sources.map((s, i) => [s.source_id, i + 1]));
+
 const relatedRecipes =
   e.entity_type === 'brewing-method'
     ? recipes.filter((r) => r.brewing_method === e.slug).slice(0, 3)
@@ -90,14 +115,51 @@ const jsonLd = {
     <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl">{e.description}</p>
 
     <!-- Key facts -->
-    {e.key_facts.length > 0 && (
+    {currentFacts.length > 0 && (
       <section class="card p-space-lg mb-space-xl" aria-label="Key facts">
         <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-space-md">Key facts</h2>
         <dl class="space-y-space-sm">
-          {e.key_facts.map((f) => (
+          {currentFacts.map((f) => (
             <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-space-md border-b border-oat-milk last:border-0 pb-space-sm last:pb-0">
               <dt class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted sm:w-44 shrink-0">{f.label}</dt>
-              <dd class="font-body-md text-body-md text-on-surface flex-1">{f.value}</dd>
+              <dd class="font-body-md text-body-md text-on-surface flex-1">
+                {f.value}
+                <span class="inline-flex flex-wrap items-center gap-1.5 ml-1 align-middle">
+                  {f.period && <span class="chip !py-0 !px-1.5 text-[10px] normal-case">{f.period}</span>}
+                  {f.value_type && (
+                    <span class={`chip !py-0 !px-1.5 text-[10px] normal-case ${f.value_type === 'Forecast' ? 'bg-crema/40 text-coffee-brown' : 'bg-success/10 text-success'}`}>
+                      {f.value_type}
+                    </span>
+                  )}
+                  {f.source_ids.map((sid) => sourceIndex.get(sid)).filter(Boolean).map((n) => (
+                    <a href={`#source-${f.source_ids.find((sid) => sourceIndex.get(sid) === n)}`} class="font-label-mono-sm text-[10px] text-secondary hover:text-primary-container underline" aria-label={`Jump to source ${n}`}>[{n}]</a>
+                  ))}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {historicalFacts.length > 0 && (
+      <section class="card p-space-lg mb-space-xl bg-surface-container-low/50" aria-label="Historical statistics">
+        <h2 class="font-headline-sm text-headline-sm text-roasted-bean mb-1">Historical production statistics</h2>
+        <p class="font-body-sm text-body-sm text-text-muted mb-space-md">Earlier reporting periods and superseded forecasts are kept separate from the current estimate above.</p>
+        <dl class="space-y-space-sm">
+          {historicalFacts.map((f) => (
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-space-md border-b border-oat-milk last:border-0 pb-space-sm last:pb-0">
+              <dt class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted sm:w-44 shrink-0">{f.label}</dt>
+              <dd class="font-body-md text-body-md text-on-surface-variant flex-1">
+                {f.value}
+                <span class="inline-flex flex-wrap items-center gap-1.5 ml-1 align-middle">
+                  {f.period && <span class="chip !py-0 !px-1.5 text-[10px] normal-case">{f.period}</span>}
+                  {f.value_type && <span class="chip !py-0 !px-1.5 text-[10px] normal-case">{f.value_type}</span>}
+                  {f.source_ids.map((sid) => sourceIndex.get(sid)).filter(Boolean).map((n) => (
+                    <a href={`#source-${f.source_ids.find((sid) => sourceIndex.get(sid) === n)}`} class="font-label-mono-sm text-[10px] text-secondary hover:text-primary-container underline" aria-label={`Jump to source ${n}`}>[{n}]</a>
+                  ))}
+                </span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -105,7 +167,7 @@ const jsonLd = {
     )}
 
     <!-- Relationships -->
-    {resolved.length > 0 && (
+    {(resolved.length > 0 || reciprocal.length > 0) && (
       <section class="mb-space-xl" aria-label="Related entries">
         <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Related entries</h2>
         <div class="flex flex-wrap gap-2">
@@ -114,6 +176,13 @@ const jsonLd = {
               <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel block">{relLabels[rel.type]}</span>
               <span class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{target!.name}</span>
               <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted block">{target!.typeLabel}</span>
+            </a>
+          ))}
+          {reciprocal.map((r) => (
+            <a href={r.href} title={r.note} class="card px-4 py-3 hover:shadow-card-hover transition-all group border-dashed">
+              <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted block">{r.label} · linked</span>
+              <span class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{r.name}</span>
+              <span class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted block">{r.typeLabel}</span>
             </a>
           ))}
         </div>

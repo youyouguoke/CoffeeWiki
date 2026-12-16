@@ -65,15 +65,15 @@
       "src-foodnetwork-pourover"
     ],
     "created_at": "2026-11-26",
-    "updated_at": "2026-11-26",
+    "updated_at": "2026-12-16",
     "language": "en"
   },
   {
     "slug": "grind-size",
     "title": "Coffee Grind Size: A Practical Guide for Every Brew Method",
     "category": "Grind Size",
-    "summary": "What grind size actually controls, how to match the grind to your brewer, and how to fix sour or bitter coffee by adjusting the grind.",
-    "reading_minutes": 3,
+    "summary": "What grind size controls, how to match the grind to your brewer, and how grind interacts with temperature, flow, and roast when dialing in.",
+    "reading_minutes": 4,
     "sections": [
       {
         "heading": "What grind size controls",
@@ -81,15 +81,15 @@
       },
       {
         "heading": "Matching grind to brew method",
-        "body": "The longer water and coffee stay in contact, the coarser the grind should be. Independent grind research from the Honest Coffee Guide puts espresso in a narrow band of roughly 180 to 380 microns, pour over brewers like the V60 around 400 to 700 microns, drip machines around 300 to 900 microns, and French press around 690 to 1300 microns. Cold brew, which steeps for many hours, uses a similarly coarse grind.\n\nAs a tactile reference, espresso grind feels like fine table salt, pour over grind like sand, and French press grind like coarse sea salt. These are ranges, not targets - your grinder, your coffee, and your taste decide the exact point inside them."
+        "body": "The longer water and coffee stay in contact, the coarser the grind generally needs to be. As a source-dependent reference, the Honest Coffee Guide reports particle-size bands of roughly 180 to 380 microns for espresso, 400 to 700 microns for pour over brewers like the V60, 300 to 900 microns for drip machines, and 690 to 1300 microns for French press. Cold brew, which steeps for many hours, uses a similarly coarse grind.\n\nThese figures are one publisher's measured reference ranges, not universal standards: reported micron values depend on the measurement method (sieve vs laser diffraction, median vs distribution), burr geometry, and how a specific grinder is calibrated. Two grinders set to the same nominal number can produce noticeably different particles. Use tactile cues only as a rough check - espresso like fine table salt, pour over like sand, French press like coarse sea salt - and dial in by taste and flow."
       },
       {
         "heading": "Why contact time is the deciding factor",
         "body": "Percolation methods (pour over, drip, espresso) push water through a bed of coffee, so contact time depends partly on how fast water can flow through the grounds. Immersion methods (French press, cold brew, cupping) let coffee sit in water, so contact time is set by you.\n\nThis is why immersion methods are forgiving: a French press brewed for four minutes works with a coarse grind, and steeping longer lets you compensate somewhat for a slightly finer one. It is also why espresso is unforgiving: contact time is short, so only a fine, consistent grind extracts enough in 25 to 30 seconds without choking the machine.\n\nA useful mental model: grind size and brew time are interchangeable dials for the same goal. You can reach a similar extraction with a fine grind and short contact, or a coarse grind and long contact. What you cannot do is pair a coarse grind with a short brew - the water simply passes through before it can dissolve enough, and the cup tastes sour and weak no matter how much coffee you add."
       },
       {
-        "heading": "Dialing in: fixing sour and bitter cups",
-        "body": "Grind adjustment is the main tool for fixing extraction problems. If your coffee tastes sour, sharp, or salty, it is likely under-extracted - grind finer to give the water more surface area to work with. If it tastes bitter, harsh, or drying, it is likely over-extracted - grind coarser.\n\nChange one step at a time and taste the result. Keep dose, water, and temperature constant while you dial in, or you will not know what caused the change. In pour over, use your drawdown time as feedback: if the water races through, go finer; if it stalls, go coarser. Our brew timer helps you track that consistently."
+        "heading": "Dialing in: using sour and bitter as clues, not verdicts",
+        "body": "Grind adjustment is a common tool when dialing in, but sourness and bitterness are not proof of a single cause. A sour, sharp, or salty cup often points to under-extraction, yet it can also come from very light roasts (which are harder to extract and naturally high in acidity), water that is too cool, a ratio that is too concentrated, or uneven flow and channeling that leave part of the bed under-extracted. Likewise, a bitter, harsh, or drying cup often reflects over-extraction, but dark roasts naturally taste more bitter and soluble, too high a dose or too much agitation can add harshness, and stale or poor-quality coffee can taste unpleasant at any extraction yield.\n\nBefore changing the grind, check the basics: confirm your dose and water weight, use an appropriate temperature for the roast (hotter for light roasts, slightly cooler for dark roasts), and check for channeling or stalled drawdown in pour over. If extraction still looks low or high, change the grind one small step at a time while keeping dose, water, and temperature constant. Our brew timer helps you track drawdown consistently."
       },
       {
         "heading": "Consistency matters as much as size",
@@ -99,19 +99,19 @@
     "faq": [
       {
         "q": "What grind size should I use for a V60?",
-        "a": "Start around medium-fine, roughly 400-700 microns, and adjust by taste and drawdown speed."
+        "a": "Start around medium-fine, using 400-700 microns only as a source-dependent reference range, and adjust by taste and drawdown speed on your grinder."
       },
       {
         "q": "What grind size is best for French press?",
-        "a": "Coarse, roughly 690-1300 microns, for a standard four-minute steep."
+        "a": "Start coarse (around 690-1300 microns in Honest Coffee Guide's reference chart) for a standard four-minute steep, then adjust for your grinder and taste."
       },
       {
         "q": "My coffee tastes sour. What should I change?",
-        "a": "Grind finer. Sourness usually signals under-extraction."
+        "a": "Sourness is a common clue of under-extraction, but light roast acidity, low water temperature, or uneven flow can also cause it. Check ratio and temperature first, then try grinding slightly finer."
       },
       {
         "q": "My coffee tastes bitter. What should I change?",
-        "a": "Grind coarser. Bitterness and harshness usually signal over-extraction."
+        "a": "Bitterness can come from over-extraction, but dark roasts, excessive agitation, or high dose can also taste bitter. Check roast level and recipe parameters before grinding coarser."
       }
     ],
     "related_tools": [
@@ -134,7 +134,7 @@
       "src-prima-grind-guide"
     ],
     "created_at": "2026-11-26",
-    "updated_at": "2026-11-26",
+    "updated_at": "2026-12-16",
     "language": "en"
   },
   {

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import { recipes, methodLabels, fmtRange, fmtSeconds } from '../../lib/data';
+import { recipeWaterDisplay, recipeTotalTimeLabel } from '../../lib/recipe-timing';
 import { methodImage } from '../../lib/images';
 
 const groups = new Map<string, typeof recipes>();
@@ -59,14 +60,19 @@ const orderedGroups = [...groups.keys()].sort(
                   </div>
                   <div>
                     <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Yield' : 'Water'}</p>
-                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">{r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : fmtRange(r.water_ml!, ' ml')}</p>
+                    <p class="font-label-numeric text-label-numeric tnum text-primary-container">
+                      {r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : recipeWaterDisplay(r)!.massLabel}
+                    </p>
+                    {recipeWaterDisplay(r)?.sourceLabel && (
+                      <p class="font-label-mono-sm text-[10px] text-text-muted normal-case">{recipeWaterDisplay(r)!.sourceLabel}</p>
+                    )}
                   </div>
                   <div>
                     <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">Ratio</p>
                     <p class="font-label-numeric text-label-numeric tnum text-primary-container">{r.ratio}</p>
                   </div>
                 </div>
-                <p class="mt-space-sm font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Time {fmtSeconds(r.total_brew_time_s)}</p>
+                <p class="mt-space-sm font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted">Time {recipeTotalTimeLabel(r)}</p>
                 </div>
               </a>
             ))}

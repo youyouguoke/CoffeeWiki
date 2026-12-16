@@ -71,19 +71,48 @@ for (const r of recipes) {
   if (!Array.isArray(r.source_ids) || r.source_ids.length === 0) errors.push(`${at}: no sources`);
   for (const sid of r.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: unknown source_id ${sid}`);
   // ratio consistency: water(or yield)/dose should be within 5% of ratio denominator
-  const d = mid(r.coffee_dose_g), w = mid(r.water_ml ?? r.beverage_yield_g);
+  const d = mid(r.coffee_dose_g), w = mid(r.water_mass_g ?? r.beverage_yield_g);
   if (r.brewing_method === 'espresso') {
     if (!r.beverage_yield_g) errors.push(`${at}: espresso recipe must use beverage_yield_g`);
-    if (r.water_ml) errors.push(`${at}: espresso recipe must not use water_ml (use beverage_yield_g)`);
-  } else if (!r.water_ml) {
-    errors.push(`${at}: missing water_ml`);
+    if (r.water_mass_g) errors.push(`${at}: espresso recipe must not use water_mass_g (use beverage_yield_g)`);
+  } else if (!r.water_mass_g) {
+    errors.push(`${at}: missing water_mass_g`);
   }
   const m = /^1:(\d+(?:\.\d+)?)$/.exec(r.ratio ?? '');
   if (d && w && m) {
     const declared = parseFloat(m[1]);
     const actual = w / d;
     if (Math.abs(actual - declared) / declared > 0.05)
-      errors.push(`${at}: ratio ${r.ratio} inconsistent with dose ${d}g / water ${w}ml (actual 1:${actual.toFixed(1)})`);
+      errors.push(`${at}: ratio ${r.ratio} inconsistent with dose ${d}g / water ${w}g (actual 1:${actual.toFixed(1)})`);
+  }
+  if (r.original_water_value !== undefined && !r.original_water_unit)
+    errors.push(`${at}: original_water_value requires original_water_unit`);
+  // Timing semantics: explicit start/duration only, chronological, monotonic water
+  let lastStart = -1, prevWater = 0;
+  for (const s of r.steps ?? []) {
+    if (s.water_ml !== undefined || s.time_s !== undefined)
+      errors.push(`${at} step "${s.title}": legacy water_ml/time_s not allowed (use water_mass_g/start_time_s)`);
+    if (s.start_time_s !== undefined) {
+      if (!Number.isFinite(s.start_time_s) || s.start_time_s < 0) errors.push(`${at} step "${s.title}": negative start_time_s`);
+      if (s.start_time_s < lastStart) errors.push(`${at} step "${s.title}": start_time_s out of chronological order`);
+      lastStart = s.start_time_s;
+    }
+    if (s.duration_s !== undefined && (!Number.isFinite(s.duration_s) || s.duration_s <= 0))
+      errors.push(`${at} step "${s.title}": duration_s must be > 0`);
+    if (s.water_mass_g !== undefined) {
+      if (s.water_mass_g < prevWater) errors.push(`${at} step "${s.title}": cumulative water_mass_g decreases`);
+      prevWater = Math.max(prevWater, s.water_mass_g);
+    }
+    if (s.beverage_yield_g !== undefined && r.brewing_method !== 'espresso')
+      errors.push(`${at} step "${s.title}": beverage_yield_g is espresso-only`);
+    if (s.duration_options_s) {
+      if (!Array.isArray(s.duration_options_s) || s.duration_options_s.some((x) => !Number.isFinite(x) || x <= 0))
+        errors.push(`${at} step "${s.title}": invalid duration_options_s`);
+      if (s.min_duration_s && Math.min(...s.duration_options_s) < s.min_duration_s)
+        errors.push(`${at} step "${s.title}": option below min_duration_s`);
+      if (s.max_duration_s && Math.max(...s.duration_options_s) > s.max_duration_s)
+        errors.push(`${at} step "${s.title}": option above max_duration_s`);
+    }
   }
 }
 
@@ -115,7 +144,13 @@ for (const e of entities) {
       errors.push(`${at}: source ${sid} has invalid tier ${t}`);
   }
   if (!Array.isArray(e.key_facts) || e.key_facts.length < 2) warnings.push(`${at}: fewer than 2 key facts`);
-  for (const f of e.key_facts ?? []) for (const sid of f.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: key fact unknown source_id ${sid}`);
+  for (const f of e.key_facts ?? []) {
+    if (f.source_ids?.length === 0) errors.push(`${at}: key fact "${(f.label ?? '').slice(0, 40)}" has no source`);
+    if (f.value_type !== undefined) {
+      if (!['Actual', 'Estimate', 'Forecast'].includes(f.value_type)) errors.push(`${at}: invalid value_type ${f.value_type}`);
+      if (!f.period) errors.push(`${at}: key fact "${f.label}" has value_type without period`);
+    }
+  }
   for (const sid of e.source_ids ?? []) if (!sourceIds.has(sid)) errors.push(`${at}: unknown source_id ${sid}`);
   for (const rel of e.relationships ?? []) {
     if (!REL_TYPES.includes(rel.type)) errors.push(`${at}: bad relationship type ${rel.type}`);

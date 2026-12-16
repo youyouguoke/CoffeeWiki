@@ -5,6 +5,7 @@ import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
 import { recipes, sourcesFor, fmtRange, fmtSeconds } from '../../lib/data';
 import { recipeToCalculatorQuery } from '../../lib/calculations';
+import { recipeWaterDisplay, recipeTotalTimeLabel } from '../../lib/recipe-timing';
 import { methodImage } from '../../lib/images';
 import type { Recipe } from '../../lib/types';
 
@@ -22,6 +23,7 @@ const { recipe: r } = Astro.props;
 const sources = sourcesFor(r.source_ids);
 const related = recipes.filter((x) => x.slug !== r.slug && (x.brewing_method === r.brewing_method || x.method_path.split('/')[0] === r.method_path.split('/')[0])).slice(0, 3);
 const calcQuery = recipeToCalculatorQuery(r);
+const waterDisplay = recipeWaterDisplay(r);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +38,7 @@ const jsonLd = {
     `${fmtRange(r.coffee_dose_g, ' g')} coffee`,
     ...(r.beverage_yield_g
       ? [`${fmtRange(r.beverage_yield_g, ' g')} beverage yield`]
-      : [`${fmtRange(r.water_ml!, ' ml')} water`]),
+      : [`${fmtRange(r.water_mass_g!, ' g')} water`]),
   ],
   recipeInstructions: r.steps.map((s, i) => ({
     '@type': 'HowToStep',
@@ -72,8 +74,13 @@ const jsonLd = {
           <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtRange(r.coffee_dose_g, ' g')}</p>
         </div>
         <div>
-          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Beverage yield' : 'Water'}</p>
-          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : fmtRange(r.water_ml!, ' ml')}</p>
+          <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Beverage yield' : 'Water (mass)'}</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">
+            {r.beverage_yield_g ? fmtRange(r.beverage_yield_g, ' g') : waterDisplay!.massLabel}
+          </p>
+          {waterDisplay?.sourceLabel && (
+            <p class="font-label-mono-sm text-[10px] text-text-muted normal-case">{waterDisplay.sourceLabel} (≈ 1 ml/g)</p>
+          )}
         </div>
         <div>
           <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Brew ratio (dose : yield)' : 'Ratio'}</p>
@@ -89,9 +96,14 @@ const jsonLd = {
         </div>
         <div>
           <p class="font-label-mono-sm text-label-mono-sm uppercase text-text-muted">{r.beverage_yield_g ? 'Extraction time' : 'Total time'}</p>
-          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{fmtSeconds(r.total_brew_time_s)}</p>
+          <p class="font-label-numeric text-label-numeric tnum text-primary-container text-[17px]">{recipeTotalTimeLabel(r)}</p>
         </div>
       </div>
+      {waterDisplay?.conversionNote && (
+        <p class="mt-space-md pt-space-md border-t border-oat-milk font-body-sm text-body-sm text-on-surface-variant">
+          <span class="font-label-caps text-label-caps uppercase text-text-muted mr-2">Unit note</span>{waterDisplay.conversionNote}
+        </p>
+      )}
       {r.equipment.length > 0 && (
         <p class="mt-space-md pt-space-md border-t border-oat-milk font-body-sm text-body-sm text-on-surface-variant">
           <span class="font-label-caps text-label-caps uppercase text-text-muted mr-2">Equipment</span>{r.equipment.join(' · ')}
@@ -121,9 +133,16 @@ const jsonLd = {
             <div class="flex-1">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="font-headline-sm text-headline-sm text-primary-container">{s.title}</h3>
-                <div class="flex gap-space-md font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted tnum">
-                  {typeof s.time_s === 'number' && <span>at {fmtSeconds(s.time_s)}</span>}
-                  {typeof s.water_ml === 'number' && <span>{s.water_ml} ml total</span>}
+                <div class="flex flex-wrap gap-space-md font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted tnum">
+                  {typeof s.start_time_s === 'number' && <span>at {fmtSeconds(s.start_time_s)}</span>}
+                  {typeof s.duration_s === 'number' && (
+                    <span>
+                      {s.duration_options_s ? `${s.duration_options_s.map((d) => fmtSeconds(d)).join(' / ')}` : fmtSeconds(s.duration_s)}
+                      {s.is_optional ? ' (settling)' : ''}
+                    </span>
+                  )}
+                  {typeof s.water_mass_g === 'number' && <span>{s.water_mass_g} g total</span>}
+                  {typeof s.beverage_yield_g === 'number' && <span>{s.beverage_yield_g} g yield</span>}
                 </div>
               </div>
               <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-1">{s.instruction}</p>

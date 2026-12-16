@@ -227,11 +227,11 @@ export interface PrefillPatch {
 /** Build calculator URL query params from a published recipe. */
 export function recipeToCalculatorQuery(recipe: {
   coffee_dose_g: number | RangeLike;
-  water_ml?: number | RangeLike;
+  water_mass_g?: number | RangeLike;
   ratio: string;
 }): string {
   const dose = midpoint(recipe.coffee_dose_g);
-  const water = midpoint(recipe.water_ml);
+  const water = midpoint(recipe.water_mass_g);
   const denom = ratioDenominatorFromLabel(recipe.ratio);
   const params = new URLSearchParams();
   if (dose !== null) {
@@ -277,27 +277,4 @@ export function parseCalculatorPrefill(search: string): PrefillPatch {
     }
   }
   return patch;
-}
-
-export interface StageLike {
-  title: string;
-  time_s?: number;
-}
-
-/** Merge recipe steps that share the same start timestamp into a single timer stage. */
-export function mergeStepsIntoStages(steps: StageLike[]): { name: string; duration_s: number }[] {
-  const timed = steps.filter((s): s is { title: string; time_s: number } => typeof s.time_s === 'number' && s.time_s >= 0);
-  const groups: { name: string; time_s: number }[] = [];
-  for (const s of timed) {
-    const last = groups[groups.length - 1];
-    if (last && last.time_s === s.time_s) {
-      last.name = `${last.name} & ${s.title}`;
-    } else {
-      groups.push({ name: s.title, time_s: s.time_s });
-    }
-  }
-  return groups.map((g, i) => ({
-    name: g.name,
-    duration_s: i + 1 < groups.length ? Math.max(1, groups[i + 1].time_s - g.time_s) : 30,
-  }));
 }
