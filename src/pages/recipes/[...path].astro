@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
 import VerificationBadge from '../../components/ui/VerificationBadge.astro';
 import SourceBlock from '../../components/ui/SourceBlock.astro';
 import { recipes, sourcesFor, fmtRange, fmtSeconds } from '../../lib/data';
+import { recipeToCalculatorQuery } from '../../lib/calculations';
 import { methodImage } from '../../lib/images';
 import type { Recipe } from '../../lib/types';
 
@@ -20,6 +21,7 @@ interface Props {
 const { recipe: r } = Astro.props;
 const sources = sourcesFor(r.source_ids);
 const related = recipes.filter((x) => x.slug !== r.slug && (x.brewing_method === r.brewing_method || x.method_path.split('/')[0] === r.method_path.split('/')[0])).slice(0, 3);
+const calcQuery = recipeToCalculatorQuery(r);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -46,7 +48,7 @@ const jsonLd = {
 ---
 <BaseLayout title={r.title} description={r.short_description} jsonLd={jsonLd} ogType="article">
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Recipes', href: '/recipes/' }, { label: r.title }]} />
-  <article class="max-w-[920px] mx-auto px-margin py-space-xl">
+  <article class="max-w-[920px] mx-auto px-margin py-space-xl" data-recipe-slug={r.slug} data-brewing-method={r.brewing_method}>
     <div class="flex flex-wrap items-center gap-space-sm mb-space-sm">
       <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{r.brewing_method.replace(/-/g, ' ')}</span>
       <VerificationBadge status={r.verification_status} />
@@ -99,11 +101,11 @@ const jsonLd = {
 
     <!-- Actions -->
     <div class="flex flex-wrap gap-space-sm mb-space-xl">
-      <a href={`/tools/coffee-calculator/`} class="btn-primary">
+      <a id="adjust-recipe-btn" href={`/tools/coffee-calculator/${calcQuery ? `?${calcQuery}` : ''}`} class="btn-primary">
         <span class="material-symbols-outlined text-[16px]">calculate</span>
         <span>Adjust Recipe</span>
       </a>
-      <a href="/tools/brew-timer/" class="btn-secondary">
+      <a href={`/tools/brew-timer/?preset=${r.slug}`} class="btn-secondary">
         <span class="material-symbols-outlined text-[16px]">timer</span>
         <span>Start Brew Timer</span>
       </a>
@@ -212,3 +214,16 @@ const jsonLd = {
     )}
   </article>
 </BaseLayout>
+
+<script>
+  import { trackEvent } from '../../lib/analytics';
+  const article = document.querySelector<HTMLElement>('article[data-recipe-slug]');
+  const slug = article?.dataset.recipeSlug ?? '';
+  const brewingMethod = article?.dataset.brewingMethod ?? '';
+  if (slug) {
+    trackEvent('recipe_open', { recipe_slug: slug, brewing_method: brewingMethod });
+    document.getElementById('adjust-recipe-btn')?.addEventListener('click', () => {
+      trackEvent('recipe_adjust', { recipe_slug: slug, brewing_method: brewingMethod });
+    });
+  }
+</script>

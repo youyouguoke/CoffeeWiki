@@ -1,0 +1,1 @@
+import{t as e}from"./analytics.CAsPbFDi.js";var t=document.querySelector(`article[data-guide-slug]`)?.dataset.guideSlug??``;t&&(e(`learn_article_open`,{guide_slug:t}),document.querySelectorAll(`[data-further-learning]`).forEach(n=>{n.addEventListener(`click`,()=>{e(`further_learning_click`,{from_guide:t,target_guide:n.dataset.furtherLearning??``})})}));

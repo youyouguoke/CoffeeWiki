@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
+import { calculateCost, validateCost } from '../../lib/calculations';
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY'];
 
@@ -18,23 +19,14 @@ export default function CoffeeCostCalculator() {
     return Number.isFinite(v) ? v : null;
   };
 
-  const errors: Record<string, string> = {};
-  if (touched) {
-    if (!num(price) || num(price)! <= 0) errors.price = 'Enter the package price (greater than zero).';
-    if (!num(weightG) || num(weightG)! <= 0) errors.weight = 'Enter the package weight in grams (greater than zero).';
-    if (!num(doseG) || num(doseG)! <= 0) errors.dose = 'Enter the dose per brew in grams (greater than zero).';
-    for (const [k, v] of [['filter', filterCost], ['milk', milkCost], ['other', otherCost]] as const) {
-      if (v !== '' && (num(v) === null || num(v)! < 0)) errors[k] = 'Enter zero or a positive amount.';
-    }
-  }
+  const errors: Record<string, string> = touched
+    ? validateCost({ price, weightG, doseG, filterCost, milkCost, otherCost })
+    : {};
 
-  const result = useMemo(() => {
-    const p = num(price), w = num(weightG), d = num(doseG);
-    if (!p || p <= 0 || !w || w <= 0 || !d || d <= 0) return null;
-    const beanCost = (p / w) * d;
-    const extras = (num(filterCost) ?? 0) + (num(milkCost) ?? 0) + (num(otherCost) ?? 0);
-    return { beanCost, extras, total: beanCost + extras, perGram: p / w };
-  }, [price, weightG, doseG, filterCost, milkCost, otherCost]);
+  const result = useMemo(
+    () => calculateCost({ price, weightG, doseG, filterCost, milkCost, otherCost }),
+    [price, weightG, doseG, filterCost, milkCost, otherCost]
+  );
 
   const valid = result !== null && Object.keys(errors).length === 0;
   const money = (v: number) =>

@@ -1,0 +1,1 @@
+import{t as e}from"./analytics.CAsPbFDi.js";var t=document.querySelector(`article[data-recipe-slug]`),n=t?.dataset.recipeSlug??``,r=t?.dataset.brewingMethod??``;n&&(e(`recipe_open`,{recipe_slug:n,brewing_method:r}),document.getElementById(`adjust-recipe-btn`)?.addEventListener(`click`,()=>{e(`recipe_adjust`,{recipe_slug:n,brewing_method:r})}));

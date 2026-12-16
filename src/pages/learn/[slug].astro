@@ -59,7 +59,7 @@ if (g.faq && g.faq.length > 0) {
 ---
 <BaseLayout title={g.title} description={g.summary} jsonLd={jsonLd} ogType="article">
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Learn', href: '/learn/' }, { label: g.title }]} />
-  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl" data-guide-slug={g.slug}>
     <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{g.category}</span>
     <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:text-headline-lg lg:font-headline-lg text-roasted-bean mt-1 mb-space-sm">{g.title}</h1>
     <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-text-muted mb-space-xl">{g.reading_minutes} min read · Updated {g.updated_at}</p>
@@ -127,7 +127,7 @@ if (g.faq && g.faq.length > 0) {
         <h2 class="font-headline-md text-headline-md text-roasted-bean mb-space-md">Keep reading</h2>
         <div class="grid sm:grid-cols-3 gap-gutter">
           {relatedGuides.map((x) => (
-            <a href={`/learn/${x.slug}/`} class="card p-space-md group hover:shadow-card-hover transition-all">
+            <a href={`/learn/${x.slug}/`} data-further-learning={x.slug} class="card p-space-md group hover:shadow-card-hover transition-all">
               <p class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel mb-1">{x.category}</p>
               <p class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors">{x.title}</p>
             </a>
@@ -137,3 +137,17 @@ if (g.faq && g.faq.length > 0) {
     )}
   </article>
 </BaseLayout>
+
+<script>
+  import { trackEvent } from '../../lib/analytics';
+  const article = document.querySelector<HTMLElement>('article[data-guide-slug]');
+  const slug = article?.dataset.guideSlug ?? '';
+  if (slug) {
+    trackEvent('learn_article_open', { guide_slug: slug });
+    document.querySelectorAll<HTMLElement>('[data-further-learning]').forEach((el) => {
+      el.addEventListener('click', () => {
+        trackEvent('further_learning_click', { from_guide: slug, target_guide: el.dataset.furtherLearning ?? '' });
+      });
+    });
+  }
+</script>

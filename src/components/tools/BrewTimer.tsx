@@ -98,6 +98,9 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
     setElapsed(0);
     setState('running');
     trackEvent('timer_start', { tool_name: 'brew_timer', preset: presetKey });
+    if (presetKey !== 'custom') {
+      trackEvent('recipe_timer_start', { tool_name: 'brew_timer', recipe_slug: presetKey });
+    }
   };
   const pause = () => {
     accRef.current = elapsed;
@@ -121,6 +124,15 @@ export default function BrewTimer({ presets }: { presets: TimerPreset[] }) {
     setStages(p.stages.map((s) => ({ ...s })));
     reset();
   };
+
+  // Apply ?preset=<recipe-slug> from a recipe's "Start Brew Timer" action
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get('preset');
+    if (key && presets.some((p) => p.key === key)) {
+      applyPreset(key);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const updateStage = (i: number, patch: Partial<TimerStage>) => {
     setStages((prev) => prev.map((s, j) => (j === i ? { ...s, ...patch } : s)));

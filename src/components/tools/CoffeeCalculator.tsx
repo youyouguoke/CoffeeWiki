@@ -1,98 +1,52 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
-
-type Mode = 'coffee' | 'water' | 'cups';
-type VolUnit = 'g' | 'ml' | 'L' | 'floz';
-type MassUnit = 'g' | 'oz';
-
-// Water mass in grams is the primary brewing unit; ml uses the stated 1 g ≈ 1 ml approximation.
-const ML_PER: Record<VolUnit, number> = { g: 1, ml: 1, L: 1000, floz: 29.5735 };
-const G_PER: Record<MassUnit, number> = { g: 1, oz: 28.3495 };
-const VOL_LABEL: Record<VolUnit, string> = { g: 'g', ml: 'ml', L: 'L', floz: 'US fl oz' };
-const MASS_LABEL: Record<MassUnit, string> = { g: 'g', oz: 'oz' };
-
-const RATIO_PRESETS = [15, 16, 17];
-
-function round(v: number, dp = 1) {
-  const f = 10 ** dp;
-  return Math.round(v * f) / f;
-}
+import {
+  CALCULATOR_DEFAULTS,
+  MASS_LABEL,
+  RATIO_PRESETS,
+  VOL_LABEL,
+  calculateBrew,
+  parseCalculatorPrefill,
+  resolveRatioDenom,
+  validateCalculator,
+  type CalculatorMode,
+  type MassUnit,
+  type VolUnit,
+} from '../../lib/calculations';
 
 export default function CoffeeCalculator() {
-  const [mode, setMode] = useState<Mode>('coffee');
-  const [water, setWater] = useState('320');
-  const [waterUnit, setWaterUnit] = useState<VolUnit>('g');
-  const [coffee, setCoffee] = useState('20');
-  const [coffeeUnit, setCoffeeUnit] = useState<MassUnit>('g');
-  const [cups, setCups] = useState('2');
-  const [serving, setServing] = useState('240');
-  const [servingUnit, setServingUnit] = useState<VolUnit>('g');
-  const [ratio, setRatio] = useState('16');
-  const [customRatio, setCustomRatio] = useState('');
+  const [mode, setMode] = useState<CalculatorMode>(CALCULATOR_DEFAULTS.mode);
+  const [water, setWater] = useState(CALCULATOR_DEFAULTS.water);
+  const [waterUnit, setWaterUnit] = useState<VolUnit>(CALCULATOR_DEFAULTS.waterUnit);
+  const [coffee, setCoffee] = useState(CALCULATOR_DEFAULTS.coffee);
+  const [coffeeUnit, setCoffeeUnit] = useState<MassUnit>(CALCULATOR_DEFAULTS.coffeeUnit);
+  const [cups, setCups] = useState(CALCULATOR_DEFAULTS.cups);
+  const [serving, setServing] = useState(CALCULATOR_DEFAULTS.serving);
+  const [servingUnit, setServingUnit] = useState<VolUnit>(CALCULATOR_DEFAULTS.servingUnit);
+  const [ratio, setRatio] = useState(CALCULATOR_DEFAULTS.ratio);
+  const [customRatio, setCustomRatio] = useState(CALCULATOR_DEFAULTS.customRatio);
   const [copied, setCopied] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
 
-  const ratioDenom = useMemo(() => {
-    const r = ratio === 'custom' ? parseFloat(customRatio) : parseFloat(ratio);
-    return Number.isFinite(r) && r > 0 ? r : null;
-  }, [ratio, customRatio]);
+  // Apply recipe prefill from ?mode=...&coffee=...&ratio=... (client-only to avoid SSR mismatch)
+  useEffect(() => {
+    const patch = parseCalculatorPrefill(window.location.search);
+    if (Object.keys(patch).length === 0) return;
+    if (patch.mode) setMode(patch.mode);
+    if (patch.water !== undefined) setWater(patch.water);
+    if (patch.coffee !== undefined) setCoffee(patch.coffee);
+    if (patch.cups !== undefined) setCups(patch.cups);
+    if (patch.serving !== undefined) setServing(patch.serving);
+    if (patch.ratio !== undefined) setRatio(patch.ratio);
+    if (patch.customRatio !== undefined) setCustomRatio(patch.customRatio);
+    setPrefilled(true);
+  }, []);
 
-  const num = (s: string) => {
-    const v = parseFloat(s);
-    return Number.isFinite(v) ? v : null;
-  };
-
-  const errors: Record<string, string> = {};
-  if (touched) {
-    if (mode === 'coffee' && (!num(water) || num(water)! <= 0)) errors.water = 'Enter a water amount greater than zero.';
-    if (mode === 'water' && (!num(coffee) || num(coffee)! <= 0)) errors.coffee = 'Enter a coffee amount greater than zero.';
-    if (mode === 'cups') {
-      if (!num(cups) || num(cups)! <= 0) errors.cups = 'Enter the number of cups (greater than zero).';
-      if (!num(serving) || num(serving)! <= 0) errors.serving = 'Enter a serving size greater than zero.';
-    }
-    if (ratio === 'custom' && (!num(customRatio) || num(customRatio)! <= 0)) errors.ratio = 'Enter a custom ratio denominator greater than zero (e.g. 16 for 1:16).';
-  }
-
-  const result = useMemo(() => {
-    if (!ratioDenom) return null;
-    if (mode === 'coffee') {
-      const w = num(water);
-      if (!w || w <= 0) return null;
-      const ml = w * ML_PER[waterUnit];
-      const doseG = ml / ratioDenom;
-      return {
-        primary: { value: round(doseG, 1), unit: 'g', label: 'Coffee dose' },
-        summary: `${round(w, 1)} ${VOL_LABEL[waterUnit]} water at 1:${ratioDenom}`,
-        formula: waterUnit === 'g'
-          ? `Coffee dose = ${round(w, 1)} g ÷ ${ratioDenom} = ${round(doseG, 1)} g`
-          : `Coffee dose = ${round(w, 2)} ${VOL_LABEL[waterUnit]} ≈ ${round(ml, 0)} g water ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
-      };
-    }
-    if (mode === 'water') {
-      const c = num(coffee);
-      if (!c || c <= 0) return null;
-      const g = c * G_PER[coffeeUnit];
-      const ml = g * ratioDenom;
-      return {
-        primary: { value: round(ml / ML_PER[waterUnit], waterUnit === 'L' ? 2 : waterUnit === 'floz' ? 1 : 0), unit: VOL_LABEL[waterUnit], label: 'Water amount' },
-        summary: `${round(c, 1)} ${MASS_LABEL[coffeeUnit]} coffee at 1:${ratioDenom}`,
-        formula: waterUnit === 'g'
-          ? `Water = ${round(g, 1)} g × ${ratioDenom} = ${round(ml, 0)} g`
-          : `Water = ${round(g, 1)} g × ${ratioDenom} = ${round(ml, 0)} g ≈ ${round(ml / ML_PER[waterUnit], waterUnit === 'L' ? 2 : 1)} ${VOL_LABEL[waterUnit]}`,
-      };
-    }
-    const n = num(cups);
-    const s = num(serving);
-    if (!n || n <= 0 || !s || s <= 0) return null;
-    const totalMl = n * s * ML_PER[servingUnit];
-    const doseG = totalMl / ratioDenom;
-    return {
-      primary: { value: round(doseG, 1), unit: 'g', label: 'Total coffee dose' },
-      secondary: { value: round(totalMl / ML_PER[waterUnit], waterUnit === 'L' ? 2 : 0), unit: VOL_LABEL[waterUnit], label: 'Total water' },
-      summary: `${n} cup${n === 1 ? '' : 's'} × ${s} ${VOL_LABEL[servingUnit]} at 1:${ratioDenom}`,
-      formula: `Water = ${n} × ${round(s * ML_PER[servingUnit], 0)} g = ${round(totalMl, 0)} g · Coffee = ${round(totalMl, 0)} g ÷ ${ratioDenom} = ${round(doseG, 1)} g`,
-    };
-  }, [mode, water, waterUnit, coffee, coffeeUnit, cups, serving, servingUnit, ratioDenom, waterUnit]);
+  const input = { mode, water, waterUnit, coffee, coffeeUnit, cups, serving, servingUnit, ratio, customRatio };
+  const ratioDenom = resolveRatioDenom(ratio, customRatio);
+  const errors = touched ? validateCalculator(input) : {};
+  const result = useMemo(() => calculateBrew(input), [mode, water, waterUnit, coffee, coffeeUnit, cups, serving, servingUnit, ratio, customRatio]);
 
   const valid = result !== null && Object.keys(errors).length === 0;
 
@@ -120,12 +74,12 @@ export default function CoffeeCalculator() {
   };
 
   const reset = () => {
-    setWater('320'); setWaterUnit('g'); setCoffee('20'); setCoffeeUnit('g');
-    setCups('2'); setServing('240'); setServingUnit('g');
-    setRatio('16'); setCustomRatio(''); setTouched(false); setCopied(false);
+    setWater(CALCULATOR_DEFAULTS.water); setWaterUnit(CALCULATOR_DEFAULTS.waterUnit); setCoffee(CALCULATOR_DEFAULTS.coffee); setCoffeeUnit(CALCULATOR_DEFAULTS.coffeeUnit);
+    setCups(CALCULATOR_DEFAULTS.cups); setServing(CALCULATOR_DEFAULTS.serving); setServingUnit(CALCULATOR_DEFAULTS.servingUnit);
+    setRatio(CALCULATOR_DEFAULTS.ratio); setCustomRatio(CALCULATOR_DEFAULTS.customRatio); setTouched(false); setCopied(false); setPrefilled(false);
   };
 
-  const modes: { key: Mode; label: string }[] = [
+  const modes: { key: CalculatorMode; label: string }[] = [
     { key: 'coffee', label: 'Calculate Coffee' },
     { key: 'water', label: 'Calculate Water' },
     { key: 'cups', label: 'Calculate by Cups' },
@@ -156,6 +110,11 @@ export default function CoffeeCalculator() {
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Inputs */}
         <div className="p-space-lg space-y-space-md">
+          {prefilled && (
+            <p className="rounded-lg bg-crema/30 border border-crema px-3 py-2 font-body-sm text-body-sm text-roasted-bean">
+              Recipe parameters loaded — adjust any value to recalculate.
+            </p>
+          )}
           {mode === 'coffee' && (
             <div>
               <label htmlFor="cc-water" className="block font-label-caps text-label-caps uppercase tracking-wider text-roasted-bean mb-1">Water amount</label>

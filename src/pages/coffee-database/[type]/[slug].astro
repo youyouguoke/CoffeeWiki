@@ -73,7 +73,7 @@ const jsonLd = {
     { label: typeDef.label, href: `/coffee-database/${typeDef.key}/` },
     { label: e.name },
   ]} />
-  <article class="max-w-[760px] mx-auto px-margin py-space-xl">
+  <article class="max-w-[760px] mx-auto px-margin py-space-xl" data-entity-slug={e.slug} data-entity-type={e.entity_type}>
     <div class="flex flex-wrap items-center gap-space-sm mb-space-sm">
       <span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider text-caramel">{typeDef.type.replace(/-/g, ' ')}</span>
       <VerificationBadge status={effectiveStatus(e)} />
@@ -137,3 +137,14 @@ const jsonLd = {
     <SourceBlock sources={sources} lastVerified={e.last_verified} />
   </article>
 </BaseLayout>
+
+<script>
+  import { trackEvent } from '../../../lib/analytics';
+  const article = document.querySelector<HTMLElement>('article[data-entity-slug]');
+  if (article?.dataset.entitySlug) {
+    trackEvent('database_entity_open', {
+      entity_slug: article.dataset.entitySlug,
+      entity_type: article.dataset.entityType ?? '',
+    });
+  }
+</script>

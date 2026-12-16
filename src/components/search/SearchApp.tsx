@@ -103,13 +103,13 @@ export default function SearchApp() {
           <h2 className="font-label-caps text-label-caps uppercase tracking-wider text-text-muted mb-space-sm">{g.type}s</h2>
           <div className="space-y-space-sm">
             {g.items.map((d) => (
-              <a key={d.href} href={d.href} class="card p-space-md flex items-start gap-space-md hover:shadow-card-hover transition-all group block">
-                <span class={`chip shrink-0 mt-0.5 ${g.type === 'Tool' ? '!bg-crema/40' : ''}`}>{d.type}</span>
-                <span class="flex-1">
-                  <span class="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors block">{d.title}</span>
-                  <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5 line-clamp-2">{d.desc}</span>
+              <a key={d.href} href={d.href} className="card p-space-md flex items-start gap-space-md hover:shadow-card-hover transition-all group block">
+                <span className={`chip shrink-0 mt-0.5 ${g.type === 'Tool' ? '!bg-crema/40' : ''}`}>{d.type}</span>
+                <span className="flex-1">
+                  <span className="font-headline-sm text-headline-sm text-primary-container group-hover:text-on-tertiary-container transition-colors block">{d.title}</span>
+                  <span className="font-body-sm text-body-sm text-on-surface-variant block mt-0.5 line-clamp-2">{d.desc}</span>
                 </span>
-                <span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-primary-container group-hover:translate-x-0.5 transition-all shrink-0 mt-1">arrow_forward</span>
+                <span className="material-symbols-outlined text-[18px] text-text-muted group-hover:text-primary-container group-hover:translate-x-0.5 transition-all shrink-0 mt-1">arrow_forward</span>
               </a>
             ))}
           </div>

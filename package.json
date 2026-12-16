@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
+    "test": "node --test tests/*.test.ts",
     "prebuild": "node scripts/validate-data.mjs",
     "build": "astro build",
     "preview": "astro preview"

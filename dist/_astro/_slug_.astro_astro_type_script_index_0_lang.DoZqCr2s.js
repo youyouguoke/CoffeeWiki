@@ -1,0 +1,1 @@
+import{t as e}from"./analytics.CAsPbFDi.js";var t=document.querySelector(`article[data-entity-slug]`);t?.dataset.entitySlug&&e(`database_entity_open`,{entity_slug:t.dataset.entitySlug,entity_type:t.dataset.entityType??``});
