@@ -50,6 +50,12 @@ const allSchemas = Astro.url.pathname === '/' ? [...siteSchemas, ...schemas] : s
     <meta property="og:url" content={canonicalUrl} />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232B1D16'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23D9B98C'/%3E%3C/svg%3E" />
     <link href="/fonts/fonts.css" rel="stylesheet" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MQZ9J44K"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     {allSchemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <script defer src="https://feedback-hub.youyouguoke.workers.dev/widget.js" data-site-id="coffeewiki" data-lang="en"></script>
   </head>
