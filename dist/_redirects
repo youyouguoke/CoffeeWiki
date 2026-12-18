@@ -1,3 +1,6 @@
+# Sitemap alias: @astrojs/sitemap outputs /sitemap-index.xml
+/sitemap.xml /sitemap-index.xml 301
+
 # Recipe URL consolidation: /recipes/{category}/{slug}/
 /recipes/pour-over/v60/ /recipes/pour-over/v60-hoffmann/ 301
 /recipes/french-press/ /recipes/immersion/french-press/ 301
